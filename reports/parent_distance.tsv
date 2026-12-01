@@ -1,0 +1,698 @@
+id	points	nprem	proven	available	unknown	file	available_premise_ids
+L-goldbach-cut-7c2f4dd8c39fb126e1b53829	685	2	1	1	0	Cut45ba46ea1bb7d2b014d939d8.lean	L-goldbach-cut-19f1c98ff690e706a6948d0c
+L-goldbach-cut-bce67d4a088a33fc40a0cd0d	651	2	1	1	0	Cut27d3f36d0ca2f22b806295de.lean	L-goldbach-cut-4500435977e217e50278ce90
+L-goldbach-cut-8a27856cbd25c11eb711fa61	649	2	1	1	0	Cut089bd328b21d9d3500392eec.lean	L-goldbach-cut-9c7eadfe76b67148b8f7899f
+L-goldbach-cut-56d0ab61ccd5b0fa2ddef0d1	582	2	1	1	0	Cutb08a8abc609522d208f1dad1.lean	L-goldbach-cut-cf9ddd268acbbe8832b4cebc
+L-goldbach-cut-6f4432f045fadf98e84ed099	547	2	1	1	0	Cut51cdd220110745cf535f5dbc.lean	L-goldbach-cut-42c06f9ff1d7c2077486027b
+L-goldbach-cut-546f72845d950eebca16af53	546	2	1	1	0	Cut31000198f089defe81b164c1.lean	L-goldbach-cut-5849cb4f8bb999baaae4abf3
+L-goldbach-cut-a93f61f6c3eb4d1d76468480	539	2	1	1	0	Cut0076ac40c2c13a9f771af960.lean	L-goldbach-cut-6aedbdd980c1abb1b018a02e
+L-goldbach-cut-4e83d4ee7fad93e328f54d70	538	2	1	1	0	Cut01501d16c1a92a47ea8895d4.lean	L-goldbach-cut-6cc45a99c22ef7553891b682
+L-goldbach-cut-6d4cac5dc2204777d92a5307	413	2	1	1	0	Cut808be034f24f3b582fcb0f19.lean	L-goldbach-cut-29eef1db5fbd281a0f1a843c
+L-goldbach-cut-670f9d4e3ff2b80ff35d23ed	411	2	1	1	0	Cut2ab976c555c548a339c2edbd.lean	L-goldbach-cut-808f31130c35963e4b525f94
+L-goldbach-cut-cd71c51cdbfbdf9fba0354aa	411	2	1	1	0	Cut935074c50fbcd07b3fb25c36.lean	L-goldbach-cut-ffbcf027af838c0e7f50ad0c
+L-goldbach-cut-a94d632967570e9e5d4aeac8	396	2	1	1	0	Cut638b110aea6c072bddd6f5f7.lean	L-goldbach-cut-a48869ceee23c3f6d0b5034a
+L-goldbach-cut-8e2288900462483d83978c86	377	2	1	1	0	Cut05cfac67290f2de57deecd1d.lean	L-goldbach-cut-f8910e63b4de16ec99366be4
+L-goldbach-cut-3d77fe474a6aca66963d9621	315	2	1	1	0	Cut454b075ab3cc10a5eb6c8cd3.lean	L-goldbach-cut-7e5ff2005703b9a02b246dae
+L-goldbach-cut-ade2510f1bc14ad0c890343c	828	2	0	2	0	Cut096831effef1169e51534c87.lean	L-goldbach-cut-d9b6a064844a1caea12f65f6 L-goldbach-cut-f709765ec243cb176aa4e934
+L-goldbach-cut-d429e7b28059c4a46a93e82e	824	2	0	2	0	Cut11500361ad634c153e47b23d.lean	L-goldbach-cut-4965c3c4fedf336e1b44af7d L-goldbach-cut-e20ff8148525ea6221275622
+L-goldbach-cut-6fbd0269e655c6778d9e1985	767	2	0	2	0	Cut47be1ab5af84e9c8f0890739.lean	L-goldbach-cut-09d6deb0cd8ac6095c15f4bf L-goldbach-cut-ae6c37084cd335336bd8e620
+L-goldbach-cut-e49204be9dc2b8e0f603dc79	664	2	0	2	0	Cut2b6eb662ffbb5881e52fdef9.lean	L-goldbach-cut-6a1c12320ac72a840e2ad4a7 L-goldbach-cut-36b957809c90ab73bc92b1a0
+L-goldbach-cut-537846ad8751342a8dcae98d	649	2	0	2	0	Cutd42083e259d68d7dfbda2ffe.lean	L-goldbach-cut-0c1e7654fb0f02318c37df62 L-goldbach-cut-16a175ba4f0eaf2aabd6cf45
+L-goldbach-cut-000cdd76013c03af172c1ea9	594	2	0	2	0	Cut7cb3d97be555401c15cc74fd.lean	L-goldbach-cut-afbf366ef0003b16d3e1e0e4 L-goldbach-cut-6692165cc8d1578a1f18fde8
+L-goldbach-cut-79e31153082f60dc62ee49b0	581	2	0	2	0	Cut373fd425e1ff4b3368cd47d0.lean	L-goldbach-cut-006e54c2a983d9b0016ea6f6 L-goldbach-cut-644146d13e2a49153dafa48d
+L-goldbach-cut-644146d13e2a49153dafa48d	544	2	0	2	0	Cut19385a72bc2f6987ab22c339.lean	L-goldbach-cut-1237ef4b01e4e1d51b71f01b L-goldbach-cut-49562f55ceaf3164fb89b51a
+L-goldbach-cut-7f13ea231801a253532c4c73	539	2	0	2	0	Cutb7b36932354b3038e42ade99.lean	L-goldbach-cut-e6eab5319642a8453c53c335 L-goldbach-cut-d2c086b5e72b2fd858fc88d5
+L-goldbach-cut-c68c5d2627c08d3935572c5c	535	2	0	2	0	Cutd1533440d54b51babd3089b7.lean	L-goldbach-cut-369a7ef54fc51f740f18db80 L-goldbach-cut-a6b044f03f377dca4f339ede
+L-goldbach-cut-9c7eadfe76b67148b8f7899f	534	2	0	2	0	Cut189de367f8babcb7870a8f15.lean	L-goldbach-cut-38ee8dfebe36ac6e2613b8ab L-goldbach-cut-6cc45a99c22ef7553891b682
+L-goldbach-cut-e20ff8148525ea6221275622	531	2	0	2	0	Cut8103b80720469a75928d6d50.lean	L-goldbach-cut-10977f96488db8504a37009c L-goldbach-cut-d01ea712b82c5962ce2d67a1
+L-goldbach-cut-f6cbb0302d163f2812cd76cc	530	2	0	2	0	Cut0e832ee148f435dd8a120160.lean	L-goldbach-cut-96fb34718004c3bdbcba67e5 L-goldbach-cut-53cfbfce238b7a952e2f3f8c
+L-goldbach-cut-2e9a920ef909dde91dceb5be	530	2	0	2	0	Cut2e58509b50a150764c644e8b.lean	L-goldbach-cut-5c4a1528349d772047b750ac L-goldbach-cut-7870ffe2372d10775afdb134
+L-goldbach-cut-e8199691f14adfc221677f07	524	2	0	2	0	Cutd1467bea9b7a452e03cd2ecc.lean	L-goldbach-cut-04df4eba61dbdc71c27274b7 L-goldbach-cut-9735a555a6e03c94a8c560af
+L-goldbach-cut-a288cdcb9b13dd799c31e530	512	2	0	2	0	Cuta48ab1cc0295abff0b38236e.lean	L-goldbach-cut-e4c40d6a3d36cc6570746e82 L-goldbach-cut-e0184e7f409fd5939210ad12
+L-goldbach-cut-2118c34df6241d5a6027e038	512	2	0	2	0	Cutf072dd7949ed0f926fceb18f.lean	L-goldbach-cut-fc99b64fc4d76bb790caf42c L-goldbach-cut-8c02877d14fffa321b17f855
+L-goldbach-cut-2c9b03df984d9012afda8f0d	511	2	0	2	0	Cut7b23d8eec81b54344586961a.lean	L-goldbach-cut-f71f8c3d84b8363f6f2a7975 L-goldbach-cut-7dee3ef443c6e4b9035e78b3
+L-goldbach-cut-9735a555a6e03c94a8c560af	509	2	0	2	0	Cut247f73b20ca26662288ede1f.lean	L-goldbach-cut-525253c7f9544942e8f95d65 L-goldbach-cut-2dad397333b0e307623aa420
+L-goldbach-cut-04df4eba61dbdc71c27274b7	509	2	0	2	0	Cutb437a1ba4a92d9fa202b3425.lean	L-goldbach-cut-845e45376bef9f780647ba13 L-goldbach-cut-205278aa2a17617033c3bd76
+L-goldbach-cut-e4c40d6a3d36cc6570746e82	495	2	0	2	0	Cut4e2fd7b21848f88dbba0bf13.lean	L-goldbach-cut-f65de6732a207cbd5d722dd2 L-goldbach-cut-6603fcbda3ce2c6ade3ec859
+L-goldbach-cut-e0184e7f409fd5939210ad12	495	2	0	2	0	Cute56be1add769c2d62694e409.lean	L-goldbach-cut-1244051226c122061f4b3ec3 L-goldbach-cut-e2fa1784786a076297930b27
+L-goldbach-cut-8a0bbbc3f8f71d343d073b03	494	3	0	3	0	Cut073de2c0fec866e4000ced7c.lean	L-goldbach-cut-006e54c2a983d9b0016ea6f6 L-goldbach-cut-b3dbd833b3b9ff4ba6387037 L-goldbach-cut-ebf511cdc6b71fc3dcca84cd
+L-goldbach-cut-3034fd8e483ce423767f8842	494	3	0	3	0	Cutae837e0af3d96b8a4f9d6617.lean	L-goldbach-cut-e0184e7f409fd5939210ad12 L-goldbach-cut-fb1d3b3602e949b7d39cc64c L-goldbach-cut-f6cbb0302d163f2812cd76cc
+L-goldbach-cut-845e45376bef9f780647ba13	490	2	0	2	0	Cut2a0aae6a1a8e72500bd88562.lean	L-goldbach-cut-0591a6f08ab0a403450af054 L-goldbach-cut-006e54c2a983d9b0016ea6f6
+L-goldbach-cut-ea7100b166f4a977582acbb0	483	2	0	2	0	Cut738ab211d94fcfad85d29df9.lean	L-goldbach-cut-fd1bfeefe576e2700cc35623 L-goldbach-cut-1dc9bdfadde6ea6a8820229c
+L-goldbach-cut-d12cfc41af0d20716e1651ac	468	2	0	2	0	Cut936ac936737e08f6f918a9ac.lean	L-goldbach-cut-b15f88eeb9895ccb81db8704 L-goldbach-cut-38f34598d950b939207a8b78
+L-goldbach-cut-b15f88eeb9895ccb81db8704	464	2	0	2	0	Cut17c0f1639ba7e9ac6839da54.lean	L-goldbach-cut-cb2efceaab0c6b10c9ac7c5a L-goldbach-cut-8e22f8057913be06456fe6e8
+L-goldbach-cut-cb2efceaab0c6b10c9ac7c5a	461	2	0	2	0	Cut58c544f33a4d814bdca237eb.lean	L-goldbach-cut-51749383e6acd2aa8290d939 L-goldbach-cut-920fdcf058dd8e3d5e40eeab
+L-goldbach-cut-9e6934976343c25c1739f883	461	2	0	2	0	Cuta8cae035ba30e0cb9cafbb6e.lean	L-goldbach-cut-6dc132d919d50426d5825acc L-goldbach-cut-58f4662b4705462cd6da6211
+L-goldbach-cut-e43e34b9192c7154c45cd3ab	458	2	0	2	0	Cut7faec2da708a70f92116c981.lean	L-goldbach-cut-f4519b86b2d5b3e5c8bfcc8e L-goldbach-cut-9e665313f511e04926555456
+L-goldbach-cut-51749383e6acd2aa8290d939	457	2	0	2	0	Cut5fff84e200d91dd11a1c417a.lean	L-goldbach-cut-ebb9a168e09321ccec8c0966 L-goldbach-cut-3e68ee284d0a81171f0e3246
+L-goldbach-cut-2157a709fa0b3dc3b1657a59	436	2	0	2	0	Cut1d68dd97247065b730ec1937.lean	L-goldbach-cut-d62a771143b1a1050296f08b L-goldbach-cut-3b94f6d8541dd1b6c18f38d5
+L-goldbach-cut-9f013fa21da88fdc30aa3261	417	2	0	2	0	Cut3719d5ac56475964d7b51ffb.lean	L-goldbach-cut-bae69ead3f01988b1d051b0c L-goldbach-cut-c8aeaad38bcfa8fd2f2a1749
+L-goldbach-cut-2c2b9bef3d96eeb4f95bb28d	407	2	0	2	0	Cut26c34379b11f264e773b06bf.lean	L-goldbach-cut-8156daaade8bff544b80e442 L-goldbach-cut-75a9244d2cfbb2f46f5db6b7
+L-goldbach-cut-91a8ad148caf1a6b191f20ca	405	2	0	2	0	Cut92d16a4cd5dc86320d945ee7.lean	L-goldbach-cut-c6498fe956c98a261585a195 L-goldbach-cut-228a41dc12bdea27707c9d9c
+L-goldbach-cut-ffbcf027af838c0e7f50ad0c	404	2	0	2	0	Cut7075cf83ed520ba331e6dc2b.lean	L-goldbach-cut-8e2288900462483d83978c86 L-goldbach-cut-e52d4b4893257a7012912e88
+L-goldbach-cut-bdf3c09c7b4bccdde1298b7c	402	2	0	2	0	Cut41a6c598be123e73278565df.lean	L-goldbach-cut-7c492909635718c9eca0ecc7 L-goldbach-cut-5a292751a069c7838a2f91ec
+L-goldbach-cut-369a7ef54fc51f740f18db80	401	2	0	2	0	Cut12638e8206b1a45def03433e.lean	L-goldbach-cut-fc99b64fc4d76bb790caf42c L-goldbach-cut-6c244478ba4713d1c83341a3
+L-goldbach-cut-a6b044f03f377dca4f339ede	401	2	0	2	0	Cut237b4653ce15d39a3899480a.lean	L-goldbach-cut-deb9d32d046dbefdd6e85339 L-goldbach-cut-29a8d5f040854d5918f0232a
+L-goldbach-cut-30d6167cb5bef8095cb37ba3	400	2	0	2	0	Cut58e2c131e6c2c953b593565e.lean	L-goldbach-cut-142d229b0119cc0dfcb68b4a L-goldbach-cut-290016e4489b4d76e13ed94e
+L-goldbach-cut-1dc9bdfadde6ea6a8820229c	399	2	0	2	0	Cut98ac0861c43673edd5e69c84.lean	L-goldbach-cut-c462be1c087ae5be0f360e2b L-goldbach-cut-b36b10faaacd3eb712512f75
+L-goldbach-cut-808f31130c35963e4b525f94	398	2	0	2	0	Cut9fd90eb720110cf26ba8e5af.lean	L-goldbach-cut-a6e50b492bf9a8829d1790f1 L-goldbach-cut-bf45fabd0b83a6587310b175
+L-goldbach-cut-9f24f4a2a517fbf954004386	395	2	0	2	0	Cutedb005000381681e6b0e6ed8.lean	L-goldbach-cut-4cd80d5d861f6a465e889b89 L-goldbach-cut-0a91116ada5cb3f110a24b13
+L-goldbach-cut-6c244478ba4713d1c83341a3	391	2	0	2	0	Cut107ba1851062e2d8d2fa48fb.lean	L-goldbach-cut-8c02877d14fffa321b17f855 L-goldbach-cut-e4c40d6a3d36cc6570746e82
+L-goldbach-cut-74d80f4a3dc6aafad15e1b2b	390	2	0	2	0	Cut399c7d170c4b4dc4bb2820d3.lean	L-goldbach-cut-b5d93e724e331801cf5f4a53 L-goldbach-cut-d93fefa9679d7e614ea9d7f6
+L-goldbach-cut-8ee887b3d92e71b72a9fbd09	383	2	0	2	0	Cut1e2d4359fe05a438a261b0dc.lean	L-goldbach-cut-c27cac43f8f4bdd17e27ee6b L-goldbach-cut-0cef4a41363f1e5eb3243203
+L-goldbach-cut-0cef4a41363f1e5eb3243203	380	2	0	2	0	Cutf0767a6b2d3565b868d8af7b.lean	L-goldbach-cut-69d1586d9c71267262615c56 L-goldbach-cut-c970eabf441444d74f9a5fff
+L-goldbach-cut-656a6caa09625d69e11d0884	379	2	0	2	0	Cut7e8352af644c413a66f83c17.lean	L-goldbach-cut-73efa3fe67144a41bc1e7ad8 L-goldbach-cut-65bd841390246846e2e0e7cf
+L-goldbach-cut-b6d76c238037b44b1f695498	379	2	0	2	0	Cutb903333c6f1c6c88df5f49e0.lean	L-goldbach-cut-6dd9c5671c5150dd94a2badd L-goldbach-cut-000ca2ccf10ec88f4dacb1f7
+L-goldbach-cut-c3dda1d93c025e50695754b6	369	2	0	2	0	Cut91d205d67ef033900470e486.lean	L-goldbach-cut-8b74fab952887cc361b3050a L-goldbach-cut-17c761e18e79f6d930e43c05
+L-goldbach-cut-4d80f3eb77da87dbefecfa79	354	2	0	2	0	Cut3e0fd5f3d3ade9fa91c279b0.lean	L-goldbach-cut-cc06f2117ef76f499077bcc3 L-goldbach-cut-ebf511cdc6b71fc3dcca84cd
+L-goldbach-cut-e5014302f7e442842586aba0	354	2	0	2	0	Cut4d31eb56a5e40e49463a7aa5.lean	L-goldbach-cut-4fcb5826562a9dab3e08fcec L-goldbach-cut-1a5a2eb9a0aba45e92aea7ec
+L-goldbach-cut-21f722346401bff929a3538b	354	2	0	2	0	Cut64b14d4e519a7862d95c3a46.lean	L-goldbach-cut-97f2c085ab74510f28eebdc0 L-goldbach-cut-772eda261d7e50c322099863
+L-goldbach-cut-6603fcbda3ce2c6ade3ec859	353	2	0	2	0	Cutd79e3a7be0a26039c02815a3.lean	L-goldbach-cut-bf99458b63cd7d88a67f5614 L-goldbach-cut-af6b70c951568623abfc80d0
+L-goldbach-cut-8495951d3809b9582da6b3aa	341	4	0	4	0	Cut729a7df68065967a825e455f.lean	L-goldbach-cut-681a28b6adf32291eb4fa680 L-goldbach-cut-6b059c26693b9a6165ac540a L-goldbach-cut-a1214a1477da2165aea11ed4 L-goldbach-cut-410d76b6ae6ed1ecea38f4f3
+L-goldbach-cut-4fcb5826562a9dab3e08fcec	338	2	0	2	0	Cut980cc940d7cc6320f36a2f0d.lean	L-goldbach-cut-61479c61b516db709cb61184 L-goldbach-cut-58410a859e61ded7e20734cb
+L-goldbach-cut-f95600596f931707dc7c07cd	334	2	0	2	0	Cut2193697447a34883feb7f94e.lean	L-goldbach-cut-25585ce02bc9c835920df467 L-goldbach-cut-7d04a6b41b8702da8dbd47c5
+L-goldbach-cut-6a9f17c7684bbd0ea37dee19	315	2	0	2	0	Cut7494ac699ba5e87cafc5cfcb.lean	L-goldbach-cut-69bf9ed2e4d2814782b983b3 L-goldbach-cut-ce118ba595c8acdefcfb4802
+L-goldbach-cut-38ee8dfebe36ac6e2613b8ab	313	2	0	2	0	Cutb52dac84b1bd5ab40da7e4ca.lean	L-goldbach-cut-d484db132394829625bad094 L-goldbach-cut-6f57ef9694c01b2eca192144
+L-goldbach-cut-50704961094d2c982424f4c5	238	2	0	2	0	Cut40dbfd93fa3ee66183d369a3.lean	L-goldbach-cut-fb8c9d71c1bef02355cc8046 L-goldbach-cut-ff33afb52859eb3c3f708d6b
+L-goldbach-cut-3108449d1cfe2185ea7eb10e	228	2	0	2	0	Cut57f5f02f5ede21cb3510957c.lean	L-goldbach-cut-1d64a38b52884a2a6ffc9516 L-goldbach-cut-15ed229a7157d1f236313b9e
+L-goldbach-cut-88ec8160eaa4aec16456c5da	828	2	1	0	1	Cut83a540eae9549210c4dd9465.lean	
+L-goldbach-cut-f4329697d080a9cd3944119f	755	2	1	0	1	Cut180d9599ca2b8456704ddeea.lean	
+L-goldbach-cut-3be71a113399988b27353280	719	2	1	0	1	Cut348cd4db03d1d006a3b9c31f.lean	
+L-goldbach-cut-6f0166e278a8eef5cc989f3e	650	2	1	0	1	Cut2d5da34d786d0915c056442a.lean	
+L-goldbach-cut-02aab4ac77906f1936d14042	612	2	1	0	1	Cut3d79a12fc7c9aa5d7961905d.lean	
+L-goldbach-cut-991fba3dc9691a61bf8f6a62	601	2	1	0	1	Cut61ece3df85de79c7540e1054.lean	
+L-goldbach-cut-614e842c8edf999bfa1fd511	342	2	1	0	1	Cut155a87644caabf3fc870e215.lean	
+L-goldbach-cut-3f695e49556e5693ec83d50f	335	2	1	0	1	Cut37a547fd660c0ba70b640d59.lean	
+L-goldbach-cut-050e4f199a18793c70ac7e25	310	2	1	0	1	Cutd9b6e7a8b18e5a39afa28799.lean	
+L-goldbach-cut-007943dc2739b326e8938530	303	2	1	0	1	Cutdce85b4395ecd2b9a464076f.lean	
+L-goldbach-cut-04af190025ef49e8eed1805a	779	2	0	1	1	Cut685b4a454c6c7a0e560d8dc8.lean	L-goldbach-cut-74a628f397f78655d9d36f91
+L-goldbach-cut-ccf7b5ffa2a528df92f758d9	688	2	0	1	1	Cut40726c89f6d452d7aefb298b.lean	L-goldbach-cut-f488507aea050735db78964c
+L-goldbach-cut-431ec0143b0a411f3d49e5fe	684	2	0	1	1	Cutfdfa1293b57603c4da6bfd99.lean	L-goldbach-cut-5ea8347b6c2f2f2dec16a20c
+L-goldbach-cut-6233a0d22567b49de206b862	681	2	0	1	1	Cut2347ac49ec805b472a1bc779.lean	L-goldbach-cut-e69e6d767a1789e6bccfdef2
+L-goldbach-cut-04c3953c82beae04df1b7b15	653	2	0	1	1	Cut211f1094a6dc440ff6f3366b.lean	L-goldbach-cut-ba968ab79140251f77a66a24
+L-goldbach-cut-0591a6f08ab0a403450af054	649	2	0	1	1	Cut2f448c04278b9f40345dfcd1.lean	L-goldbach-cut-4254a37fe4d0e17c3e4053b7
+L-goldbach-cut-c4f950b2042f7284b79759c8	642	2	0	1	1	Cut2918b0c3abf04ea5dba8c4ec.lean	L-goldbach-cut-ba968ab79140251f77a66a24
+L-goldbach-cut-2f402ff23dc64550ab2f25a7	597	2	0	1	1	Cut166b9423493dbb9968b78ffe.lean	L-goldbach-cut-d0ca8235da31cfd96b75a04f
+L-goldbach-cut-e3fd73016ffe2702a766b4a3	588	2	0	1	1	Cut358694d32044628f51532179.lean	L-goldbach-cut-beb0a2ac68700a43ff11315b
+L-goldbach-cut-618043cbdda5c1b23cb67848	584	2	0	1	1	Cuta4428bea4941f18f1b179f73.lean	L-goldbach-cut-b8a8850df22ecf689ecca274
+L-goldbach-cut-b5b9f08cf196c1ca06feef33	581	2	0	1	1	Cut1472355624bee8a2ad3cced3.lean	L-goldbach-cut-c05ea3fc074a9968e056d0a4
+L-goldbach-cut-491c4b64024117f967ce2b67	580	2	0	1	1	Cut56d855778f89b89b2d29f879.lean	L-goldbach-cut-ade2510f1bc14ad0c890343c
+L-goldbach-cut-c9e0e509d15967feb5f688e4	580	2	0	1	1	Cut8cb76c2f4a24ec74ea36b51a.lean	L-goldbach-cut-ade2510f1bc14ad0c890343c
+L-goldbach-cut-beaa3a0a527076665a66aeb0	539	2	0	1	1	Cut7e4b1b970d9e48ec868e33d8.lean	L-goldbach-cut-3d77fe474a6aca66963d9621
+L-goldbach-cut-5b88371bafb71c83e4030c3e	539	2	0	1	1	Cut7f9b2cd105101bf0c206b7d3.lean	L-goldbach-cut-3aec08a6b4a84fa39edeaee5
+L-goldbach-cut-0ad5a18435e0ebaf3f939c32	531	2	0	1	1	Cut2268f27e60d73ed0d3ec9cf2.lean	L-goldbach-cut-82797e53d80c4a459f42c31b
+L-goldbach-cut-62a7d6af88024a3646d5edd4	523	2	0	1	1	Cutbc9fbd419194e4dd2ac76e2b.lean	L-goldbach-cut-040d8d8f2816e8f815aa3f05
+L-goldbach-cut-6aedbdd980c1abb1b018a02e	521	2	0	1	1	Cut03d122dfd638967b18254c1f.lean	L-goldbach-cut-f4668fac2076ce0c1029ce04
+L-goldbach-cut-9713908c04b90cc6f650479d	520	2	0	1	1	Cut41cbb412b2a5099f0a77486f.lean	L-goldbach-cut-da667fd712ba58ef7afb08f7
+L-goldbach-cut-15e4e6eb57fe3e2ae70f23a0	520	2	0	1	1	Cut976d81a0fc92d94f29ba3207.lean	L-goldbach-cut-8e37576b7ffd1e8942a78919
+L-goldbach-cut-c1e9ee5bea81cca90ce3166c	507	2	0	1	1	Cut1783fbaaf6b8f0811ccd4a16.lean	L-goldbach-cut-a123c32f5187ee3c1b326881
+L-goldbach-cut-b1c9f20984505ab9d6f41ad1	507	2	0	1	1	Cut7b645680053dd176337bdcc9.lean	L-goldbach-cut-e82add5d162f6b1361c1aa9d
+L-goldbach-cut-06dcbd3963a8741c19660af3	505	2	0	1	1	Cut29f799767afba9b921d384a3.lean	L-goldbach-cut-e4ac785c476f83335ee1c9f4
+L-goldbach-cut-601166c75b136066768c6290	505	2	0	1	1	Cut8018625f8e504d8f9209a148.lean	L-goldbach-cut-05e9327b945ca13cb66bcb77
+L-goldbach-cut-388db3aa983ee245ed3ff9b0	505	2	0	1	1	Cutc6da099a56a122457a8b084c.lean	L-goldbach-cut-c83fcd7a65be97e2bbaf87e7
+L-goldbach-cut-dae3f4581b89277b153768f8	502	2	0	1	1	Cut1377acdec7d3073d2c80979d.lean	L-goldbach-cut-718de49786fa3d18a7ea8fc4
+L-goldbach-cut-fc99b64fc4d76bb790caf42c	497	2	0	1	1	Cut0c64475a78f95eb499a6db28.lean	L-goldbach-cut-70efadc0fd4c627e103bd08e
+L-goldbach-cut-8c02877d14fffa321b17f855	497	2	0	1	1	Cut98ceb8221cfe8e7fa19e1cd9.lean	L-goldbach-cut-74d80f4a3dc6aafad15e1b2b
+L-goldbach-cut-5548fc4218fc1bb1b9ad60bf	415	2	0	1	1	Cutb16552ffeb4fe96add9dc356.lean	L-goldbach-cut-8a0bbbc3f8f71d343d073b03
+L-goldbach-cut-d8a6bcb973c9aec80249f00f	403	2	0	1	1	Cut8473e850f6b800343b523efc.lean	L-goldbach-cut-b6ae12e39c90361601d9cbc3
+L-goldbach-cut-b3b941e870d78b9f73bbe9f9	400	2	0	1	1	Cut63e0752d5a3b0e6739e50a8c.lean	L-goldbach-cut-c68c5d2627c08d3935572c5c
+L-goldbach-cut-b3dbd833b3b9ff4ba6387037	380	2	0	1	1	Cut6833dd84199fa4d4c4b390ed.lean	L-goldbach-cut-8c02877d14fffa321b17f855
+L-goldbach-cut-09a0b38a6358e1313c919989	355	2	0	1	1	Cut3ca788e2c8573747948287b6.lean	L-goldbach-cut-0c2a6a36bd15e7e42d80ef89
+L-goldbach-cut-64593aae4c5e6ff3f00285d4	355	2	0	1	1	Cut7341bad8ffd17f00326ac892.lean	L-goldbach-cut-2d754ffef25ac2f21d30f6f7
+L-goldbach-cut-9f3743acc9edf847f2def5fc	340	2	0	1	1	Cut527d31b21a9922b5bad27671.lean	L-goldbach-cut-13a644f13680834761747a0d
+L-goldbach-cut-8953c8c1f6b4925fa6164614	335	2	0	1	1	Cut62047a9a9bc22ac007b78099.lean	L-goldbach-cut-70efadc0fd4c627e103bd08e
+L-goldbach-cut-8ad20b50f23b0177733da610	331	2	0	1	1	Cuteaaee8347b664a9b42914466.lean	L-goldbach-cut-e0184e7f409fd5939210ad12
+L-goldbach-cut-d1a0655de05f4b03e80615bb	317	2	0	1	1	Cut957b77d5ebe20414f6c7da92.lean	L-goldbach-cut-6afea168d6b09ab0fa7dc834
+L-goldbach-cut-79fe79e77dfbd0c56793ec98	288	2	0	1	1	Cut6c414e49e2af4f712ab7ee78.lean	L-goldbach-cut-95468217d652731da2c29b74
+L-goldbach-cut-475f91a02177d685d2f65c36	254	2	0	1	1	Cut4fd60479a8bc6af25e6b0e99.lean	L-goldbach-cut-100ecdc67cb82f1c5aa88ff2
+L-goldbach-cut-902043ca991c5f6f0160a854	246	2	0	1	1	Cuta13144b9d303bab846df4c52.lean	L-goldbach-cut-0b87ebedfa63e360be39db47
+L-goldbach-cut-b3ebe222a82bb84cd3a8d927	221	4	2	0	2	Cutb0863664b9704b01cfaa3707.lean	
+L-goldbach-cut-13a644f13680834761747a0d	312	4	1	1	2	Cutf9903e1cd953e96a2af6d8e3.lean	L-goldbach-cut-ce6cc01e9bc1a9a10a9939b6
+L-goldbach-cut-2bf0463f1c785284c5617ea5	295	3	1	0	2	Cuta6667a4b6bc7207764e68f89.lean	
+L-goldbach-cut-de939e786df445d4e8d0faf9	850	2	0	0	2	Cut773622e29b7acddc3fa3491f.lean	
+L-goldbach-cut-9e510890f78b98c699cd88c9	850	2	0	0	2	Cut87ceac68c5ca1d87af01bcc2.lean	
+L-goldbach-cut-4884ab4a0ee99099642d4c8d	841	2	0	0	2	Cut86b9d38f433c3cf0e0cc7aaf.lean	
+L-goldbach-cut-1d51ebd1d22728a5823d93de	840	2	0	0	2	Cutf1c554b63ca61a6f078411eb.lean	
+L-goldbach-cut-27305a17163572cfdaf1ad79	829	2	0	0	2	Cut08b43455b23d803a75bd7144.lean	
+L-goldbach-cut-bb8db5539ca5b38ddea50e89	829	2	0	0	2	Cut2432e52ebb299fb461c14e52.lean	
+L-goldbach-cut-89dfc7f72cb5cca004c0d14f	829	2	0	0	2	Cutbed920111890b82947102ead.lean	
+L-goldbach-cut-3a77d17524277fc98ccf1d96	829	2	0	0	2	Cutd76a3e12647d8fe28f0e3af9.lean	
+L-goldbach-cut-10d8cb571e4f3e4c6642a706	824	2	0	0	2	Cut972d76b6d30d5ef888aa193b.lean	
+L-goldbach-cut-2ba004c9e42a7e3e2dd2da00	823	2	0	0	2	Cut67ede9d8e95b72b36fbd1098.lean	
+L-goldbach-cut-fffb7eb7e6eec207cada90da	818	2	0	0	2	Cutcede28725f6641acfd2c99ec.lean	
+L-goldbach-cut-d449e57c05c626021de41f56	808	2	0	0	2	Cut038b91fe7ecc6e7fe6083eb4.lean	
+L-goldbach-cut-b62b3b50721d14457d8c8ba3	804	2	0	0	2	Cut16acbf60f47495ba1c74d2b0.lean	
+L-goldbach-cut-bbc0081abcf7c8039dc972f6	803	2	0	0	2	Cut2b026e5bbfeac200e8412ccb.lean	
+L-goldbach-cut-d114212d6c52bf3acc0a2d0c	794	2	0	0	2	Cut31cbbe60380011dea3f7571c.lean	
+L-goldbach-cut-2dfccb3db4c7921d4e294589	794	2	0	0	2	Cut584ede169c1cf43f6e5d85b1.lean	
+L-goldbach-cut-3aec08a6b4a84fa39edeaee5	786	2	0	0	2	Cut12597a6c4a20ccf593bac248.lean	
+L-goldbach-cut-ee65927f1e161cd7bc31d1be	785	2	0	0	2	Cuta6c277fc7a64fefd92d0da5b.lean	
+L-goldbach-cut-beb0a2ac68700a43ff11315b	782	2	0	0	2	Cut0ab03249576c7eec1f497ff3.lean	
+L-goldbach-cut-d0ca8235da31cfd96b75a04f	779	2	0	0	2	Cut5aef1a9e061e13576454dc3c.lean	
+L-goldbach-cut-7ad1ddb7038655069c8644ac	778	2	0	0	2	Cutae2f2c76df4a751d0b376747.lean	
+L-goldbach-cut-6944b43b41bba1c895117f7b	770	2	0	0	2	Cut4648e380cc6be6fab09b21b4.lean	
+L-goldbach-cut-f8f016fca762c9d0805afa65	767	2	0	0	2	Cut238aed9a58612ce6ca6680be.lean	
+L-goldbach-cut-cfc4456e5e267b2e38aabc8b	761	2	0	0	2	Cut0ae49e271beae608b9606a27.lean	
+L-goldbach-cut-dbce9deb1697cb317caaf91b	757	2	0	0	2	Cut195a2450f81b2839e82b94c0.lean	
+L-goldbach-cut-bfd5e93dd97137f1eca6a48e	757	2	0	0	2	Cut5947aca05c25f70c8e7ed3a7.lean	
+L-goldbach-cut-3e346f15a42966fc1001fcc5	756	2	0	0	2	Cut6de284a821be1ca6082c45e7.lean	
+L-goldbach-cut-ba968ab79140251f77a66a24	734	2	0	0	2	Cut5b34d37235fe7901eb4eb4c2.lean	
+L-goldbach-cut-756d10db76cd43da7f0162e7	718	2	0	0	2	Cut0c73c851528142595afc9e84.lean	
+L-goldbach-cut-92a44ec356e7ed586ba15e5c	717	2	0	0	2	Cut2c82d6d2f3601886e4e10a7b.lean	
+L-goldbach-cut-48996f71fa6b527989d29f48	717	2	0	0	2	Cut345f02e0bf68da58402c196f.lean	
+L-goldbach-cut-96d2f5bb548dc5db07d16d34	714	2	0	0	2	Cut1128d6352429ee3bf0af6ab2.lean	
+L-goldbach-cut-3205ff2d5b38013902bd26f0	714	2	0	0	2	Cut11bd1da5a11b508117c9ece2.lean	
+L-goldbach-cut-b28740182821c85a05fe0d39	712	2	0	0	2	Cut56ce5d3156b547e79af89244.lean	
+L-goldbach-cut-0e40b95553cacbef3f8043d1	712	2	0	0	2	Cut837e5b51aa37b18b829b3a1a.lean	
+L-goldbach-cut-cf31ee0035dd0c15996af01a	710	2	0	0	2	Cuta2498c0e1bc340513802b356.lean	
+L-goldbach-cut-16532aa2f1447a9534adc137	708	2	0	0	2	Cut17411c554a33be18ec3f71f5.lean	
+L-goldbach-cut-7513c7187b2b03799955c892	708	2	0	0	2	Cute110884460d6a66ba7379b52.lean	
+L-goldbach-cut-6853587e4ce0c24fa2092d4b	707	2	0	0	2	Cut1f84ba7c942555fbd3abc1f0.lean	
+L-goldbach-cut-2f12f42eb3492649260d27c9	696	2	0	0	2	Cut3bad1b9dc881b44bf03d0e26.lean	
+L-goldbach-cut-e19459ba0d775995868d5178	696	2	0	0	2	Cut77887f154118d323a6a895db.lean	
+L-goldbach-cut-ca2db0bf80409e025099ab43	696	2	0	0	2	Cutdb262f6f9e1d2995eb43bdc1.lean	
+L-goldbach-cut-cb05175110d0b50e62ebef22	693	2	0	0	2	Cut0a45b2c9be53c6ba62e18084.lean	
+L-goldbach-cut-b57665748e94e3a59cc01c8f	692	2	0	0	2	Cut07c284deae92aa99df4807b6.lean	
+L-goldbach-cut-e3eb66cc0faa223b633988fa	692	2	0	0	2	Cut116dfc07c95d7922058eb2f1.lean	
+L-goldbach-cut-c8d70b2db725a7550a998aa7	692	2	0	0	2	Cut1dd1f4a183e592bc5b9ff744.lean	
+L-goldbach-cut-ed80da70d3c644513f4027b1	692	2	0	0	2	Cutb181543dd9f80f87a6dcb6b8.lean	
+L-goldbach-cut-623eb52cdf1bd37a88d7d4b7	692	2	0	0	2	Cutb341ad22506acd46cccc8b33.lean	
+L-goldbach-cut-4c0b2a791d8064029ecc35c2	684	2	0	0	2	Cut9ff1ca9d2ad303cd001d1551.lean	
+L-goldbach-cut-7245c8f087808c2c997a00a6	684	2	0	0	2	Cutc366760e346d523d1412605b.lean	
+L-goldbach-cut-c4ef01351dec9446e6565ab1	683	2	0	0	2	Cut1944c403c7bd2fe930931db2.lean	
+L-goldbach-cut-5eb70d35d0d67d8ffb2800d9	683	2	0	0	2	Cutc48badfc3a71fa24b4a3e086.lean	
+L-goldbach-cut-e902bc0fc6b0fec771fbe49c	677	2	0	0	2	Cut42586ab5771a221205c1c96f.lean	
+L-goldbach-cut-f59822225344d48a70aa20eb	676	2	0	0	2	Cut080e3922c4dcc34d1b6f3c44.lean	
+L-goldbach-cut-a2d150b759fafe53121927d1	676	2	0	0	2	Cut171f1be5ea0e049a9cb21886.lean	
+L-goldbach-cut-73f1b6c935ac7655feb030ce	676	2	0	0	2	Cut7d910f98ba74c0cfdead4b20.lean	
+L-goldbach-cut-06b70cb961b56615eafad36b	675	2	0	0	2	Cut09f08ddc204c2ee3d1970303.lean	
+L-goldbach-cut-1a9440c032dad8895d89bc0e	674	2	0	0	2	Cut8c9adfb40dff769b5de92d28.lean	
+L-goldbach-cut-6a20d180faa8b7ab9edfa35d	673	2	0	0	2	Cut0813581c868bb11d9ce4296b.lean	
+L-goldbach-cut-c324835e7d094a04dcfb958b	673	2	0	0	2	Cut19cfa8db9e69d22964038b26.lean	
+L-goldbach-cut-ef1c9219e04f076f20f9d009	673	2	0	0	2	Cut73282a106b2c3e455d23ded9.lean	
+L-goldbach-cut-0d216ac305b48f09fe95bd67	672	2	0	0	2	Cut115444a0a5c98ef3e18d8291.lean	
+L-goldbach-cut-fa76d3f5212899596b866b79	672	2	0	0	2	Cut2a2b1cff1988659bf69cf413.lean	
+L-goldbach-cut-f77b387e345845a9cd2b6a15	670	2	0	0	2	Cut482d20508941a20f57eb4bb2.lean	
+L-goldbach-cut-b0bff4117ca08b95a747eab6	669	2	0	0	2	Cut319862eaba9687bf50c4308d.lean	
+L-goldbach-cut-ab872f599af50ddc9a8212ff	664	2	0	0	2	Cut1049b1975fb936728639eec5.lean	
+L-goldbach-cut-110f8ec1eedb468a4b32f7d1	664	2	0	0	2	Cut10bd00d944f291101d6781a9.lean	
+L-goldbach-cut-15aca350dd6927857b709c4b	664	2	0	0	2	Cut3bf2a39f960ac694b41aead9.lean	
+L-goldbach-cut-4379276139ff6eb74dfd05fc	663	2	0	0	2	Cut1c2fc293041c2e95a3f03c41.lean	
+L-goldbach-cut-24c1502b8b1369c263f938b0	661	2	0	0	2	Cut03c1e9207359dd8884a38c29.lean	
+L-goldbach-cut-25fdf1cc2597522008bace5c	661	2	0	0	2	Cut18a996b6881606f6eaab3d96.lean	
+L-goldbach-cut-e4616dff33c8318f3f093a3a	661	2	0	0	2	Cut3ecc9e2b5217be2acdac94b8.lean	
+L-goldbach-cut-8535988d94c474ae7c4b1e9d	661	2	0	0	2	Cut3f12ded8648e1de9e20ab723.lean	
+L-goldbach-cut-40c3028e42775952983f6668	659	2	0	0	2	Cut09933061b73e0c0a98acc0c2.lean	
+L-goldbach-cut-8a362d9d0893f8702fc3aac6	658	2	0	0	2	Cut04910b38f4b8346dd4814304.lean	
+L-goldbach-cut-598fb96fc5c6a885fcb810bb	658	2	0	0	2	Cut197c7f0f2b4a79988867d6ec.lean	
+L-goldbach-cut-00d8203ec3951bd1b1ea9803	658	2	0	0	2	Cut4630eb0d87d42d3bde0ee990.lean	
+L-goldbach-cut-2af9a8793fd8df8dd7f25015	657	2	0	0	2	Cut9e9e8aab601ededa1cddaa20.lean	
+L-goldbach-cut-912c938106b5c25f04a60345	656	2	0	0	2	Cut50ce4f2e60aff01fef6dd224.lean	
+L-goldbach-cut-faa55fdfe2bfc4277c4b1e15	655	2	0	0	2	Cut06d176b2665145f3df408c24.lean	
+L-goldbach-cut-0b02ca3700e31d4afbb81558	655	2	0	0	2	Cut20fcdeb156193574ac11c6e4.lean	
+L-goldbach-cut-286cff235156ee4a7deeaa2c	655	2	0	0	2	Cut288bc465d8ea73e0d4ae617c.lean	
+L-goldbach-cut-d444bba869fbec5fe5a581a6	653	2	0	0	2	Cut1bae2deb1f2f62d3607f4a26.lean	
+L-goldbach-cut-7c3e45f31346eb82de601873	653	2	0	0	2	Cut22add4bd8d3f315a886f60a7.lean	
+L-goldbach-cut-c1e72977907f3459186eaed4	652	2	0	0	2	Cut2415bbeb8170771566a6cac5.lean	
+L-goldbach-cut-25227af4b08d825909a14616	652	2	0	0	2	Cut7995a49e279d3b38aa2813e2.lean	
+L-goldbach-cut-b7a7347d29213033ff6791b9	650	2	0	0	2	Cut32e1b50d02ba3a5373563424.lean	
+L-goldbach-cut-a7333324bc5804e5d42aeece	650	2	0	0	2	Cut56d913cf174b5cbdf389953b.lean	
+L-goldbach-cut-1a4f0528ab7da705f3aa3906	650	2	0	0	2	Cutee9bc2d9648648dae643e8f5.lean	
+L-goldbach-cut-4b8929eb85d42486a34efa46	649	2	0	0	2	Cut0c0c59a5e13c3e707921109c.lean	
+L-goldbach-cut-873df04f1331378f9cb3b435	649	2	0	0	2	Cut454bb8927050f004a2786545.lean	
+L-goldbach-cut-12d3c02167c2602dbf388c6e	645	2	0	0	2	Cut561806a6a2617823cd8d2605.lean	
+L-goldbach-cut-b12df3b123a2259a582bc35f	644	2	0	0	2	Cut30d9c483a637f688fbb3332f.lean	
+L-goldbach-cut-6ac670cba2f0ee02c5dadb0f	644	2	0	0	2	Cut890ba4fd6b00c367bb41ba0f.lean	
+L-goldbach-cut-32e7c66956e0698cadb0b43e	643	2	0	0	2	Cut0c2a3ad620be6e143a46818b.lean	
+L-goldbach-cut-310babaafab1119669c9f29b	642	2	0	0	2	Cut66cc4fd09719feaf5af761a2.lean	
+L-goldbach-cut-76cf8a3d7d185dceeacad756	642	2	0	0	2	Cut7e8b782932c7798ba06aa692.lean	
+L-goldbach-cut-f8cbe73a92e051eca60afd81	641	2	0	0	2	Cut24b5c7e316966af2272c3e1b.lean	
+L-goldbach-cut-db37fed14c3ae7a60e30791f	641	2	0	0	2	Cut424b3cee2c70eb500b1209bb.lean	
+L-goldbach-cut-39a7c9bfd1028e263cc3e532	641	2	0	0	2	Cut6f8d27190b160d9b93afff47.lean	
+L-goldbach-cut-7e2611df8d15610ba31960b9	641	2	0	0	2	Cut76097a8762a44399a034e678.lean	
+L-goldbach-cut-fc46cbd85d9332a71220e591	640	2	0	0	2	Cut1e86e3ade979b3862728d0b2.lean	
+L-goldbach-cut-6ec80692b1ed09dd47ea56b6	640	2	0	0	2	Cut68b613a136f783e39607537d.lean	
+L-goldbach-cut-4a6a74cea6a44b6b11720817	640	2	0	0	2	Cut7a523e703d49d144a0dc0044.lean	
+L-goldbach-cut-18e1257e2e2d6413c6f218e9	640	2	0	0	2	Cutb000691da1e915e24dbc85ee.lean	
+L-goldbach-cut-c2aabd276da2171adc65041a	639	2	0	0	2	Cut1fda7bcba3209429a773eeb1.lean	
+L-goldbach-cut-95d01ddad63a110d63484440	639	2	0	0	2	Cut330dd8d9925b368d9f3c43a0.lean	
+L-goldbach-cut-586f88a31fda3e961e000440	639	2	0	0	2	Cut6184bce9da0dbab8778c0e05.lean	
+L-goldbach-cut-17d45da824584481b71077bd	639	2	0	0	2	Cuta48960d219085f556e4889e6.lean	
+L-goldbach-cut-1360f41c3e4915140a2214f1	639	2	0	0	2	Cutcb0671997925546724cff070.lean	
+L-goldbach-cut-51398934dcf76242850edc32	638	2	0	0	2	Cut1242f1fde3bd1924dd6f0f7e.lean	
+L-goldbach-cut-253ebea30a38e47ea036bc3e	638	2	0	0	2	Cut19a63fe3d7b3a7bb46ebc367.lean	
+L-goldbach-cut-862b4e0246a73b64b31a8975	638	2	0	0	2	Cut2118bc34506878d05e78e0cd.lean	
+L-goldbach-cut-c14b9bc500dd29d540343781	638	2	0	0	2	Cut220a8c2ac957ddfe693f7759.lean	
+L-goldbach-cut-0a0425c6d9b408a87bd89540	638	2	0	0	2	Cut2bd8fb039a49cfe1313ec90a.lean	
+L-goldbach-cut-bd41b4a60f50c301d8006d5b	636	2	0	0	2	Cut0a9ef6ef37b7a05528f5d052.lean	
+L-goldbach-cut-034e8e0f372f7536196a1f81	636	2	0	0	2	Cut2857ace22d659f05660a2a4d.lean	
+L-goldbach-cut-98afca3ccac5a6b30a698c64	635	2	0	0	2	Cut20e26a8b03dd7de3402dd59c.lean	
+L-goldbach-cut-f792acea50a2537bef66fa14	632	2	0	0	2	Cut918f5093c30f3d37bae4832f.lean	
+L-goldbach-cut-6e19167a14dd121b82e53b0f	622	2	0	0	2	Cut0b87e02395761940d73cb7af.lean	
+L-goldbach-cut-1b3436f019d83e4616916c27	622	2	0	0	2	Cut944229f64c1baf5a834510b5.lean	
+L-goldbach-cut-51eeb0ffeb393e63e129c6b5	620	2	0	0	2	Cutdc0865bba41ae67e0f04e4e5.lean	
+L-goldbach-cut-11776d1bdfc86a939720139b	619	2	0	0	2	Cut357647dbc61100c2d79d4957.lean	
+L-goldbach-cut-5cc021679356f45c4050e429	617	2	0	0	2	Cut1c3f1ee99e7ea997c67efa37.lean	
+L-goldbach-cut-23f45784cd5bd1d5849dceef	617	2	0	0	2	Cut666e513abe144dbbfa976571.lean	
+L-goldbach-cut-dea4b3881ad28d0974de1a33	616	2	0	0	2	Cut6bc1f9142f3b88a15c0539ce.lean	
+L-goldbach-cut-d61a2bdc7a2a62133ca653d3	615	2	0	0	2	Cut2599411351a4c27fbcd19d18.lean	
+L-goldbach-cut-d7c6a71fd8ede82d3cf647d1	614	2	0	0	2	Cuta539a634588af8987c4859e8.lean	
+L-goldbach-cut-faf7a3f63284dea7220001c5	613	2	0	0	2	Cut050671dc2edf4e5c6a78837c.lean	
+L-goldbach-cut-a7139871ace81aa46d790b67	613	2	0	0	2	Cut2b6bced88bb052af3c0a17cd.lean	
+L-goldbach-cut-8a750399e442fdf80c7a5682	610	2	0	0	2	Cut8ab727a78cd07198ef97785f.lean	
+L-goldbach-cut-7dc1be85f7402789f0f59e4d	609	2	0	0	2	Cut5129df6e3892b12fbbe11b14.lean	
+L-goldbach-cut-26431696e1c27a34f0cf0fca	609	2	0	0	2	Cut577176147e8ffbb3f69487c6.lean	
+L-goldbach-cut-50a40513c436e24f66c452da	606	2	0	0	2	Cutbc11616cd6441eec77e3d878.lean	
+L-goldbach-cut-e22dd774be5a51f8205056d1	605	2	0	0	2	Cutdb6a29504e9bdcb3b77d309a.lean	
+L-goldbach-cut-9b7f7e6adc47a52cd6384eb9	603	2	0	0	2	Cut033e0a7ef635a271e4a70108.lean	
+L-goldbach-cut-4094335db2babeed7cd0ca1e	603	2	0	0	2	Cut0b60ba430dd81678925c6a70.lean	
+L-goldbach-cut-77d90a3a07baf27fc3b61559	603	2	0	0	2	Cut481354cb2e61fb93adea7c58.lean	
+L-goldbach-cut-3411fa448630d0c8dacb1773	600	2	0	0	2	Cuteae26450c3b698acb0706fda.lean	
+L-goldbach-cut-f999588d6b321c4744ef9482	599	2	0	0	2	Cut451d628dd8c5ba0874f232d9.lean	
+L-goldbach-cut-6291bd64563e89d9798a8943	599	2	0	0	2	Cut64f1cbada482918c4f936cc7.lean	
+L-goldbach-cut-45d648a90cb7e15a0716df28	598	2	0	0	2	Cut0fa22421de6333c539f19ff2.lean	
+L-goldbach-cut-11a9f43dfdc210065ed143cf	598	2	0	0	2	Cut1a02f612b35e74104c7f50c6.lean	
+L-goldbach-cut-759a0ee7f6e84185be9fcd56	598	2	0	0	2	Cut5a67958f1fbca37f52b37832.lean	
+L-goldbach-cut-c106d5542170955c4df9f75f	598	2	0	0	2	Cut60a40a4321e6d63a2622301e.lean	
+L-goldbach-cut-91bc15b62d7349cc9ea2a30e	598	2	0	0	2	Cut7a3c1bc6c5854216dc4f5210.lean	
+L-goldbach-cut-fa5dd8a08e5aaf2b8a7d80f2	597	2	0	0	2	Cut26b5969800f029ebac5dd97b.lean	
+L-goldbach-cut-722ab0786297ac8fa4092766	597	2	0	0	2	Cut5d2b787c4f71a94f8abeaf62.lean	
+L-goldbach-cut-d388b4d4704c5d6d8f3b43da	596	2	0	0	2	Cut23b6c9b9671c72bbcaa304a3.lean	
+L-goldbach-cut-b1330cef5d873641de43b34d	596	2	0	0	2	Cut2a05b6c81fc024ba9c342491.lean	
+L-goldbach-cut-667935a6d7527be3ee921f31	596	2	0	0	2	Cut4c7531778980e5d7668be3f1.lean	
+L-goldbach-cut-cec2d8d81f75593ed1335124	596	2	0	0	2	Cut8adbb5c3d2941a249467c806.lean	
+L-goldbach-cut-cbc86ab94ab099799958268e	595	2	0	0	2	Cut716db121643adce9396c373e.lean	
+L-goldbach-cut-19b04fac3280ad8fa6b00a0b	594	2	0	0	2	Cut1c1e72dd7cabfcb1d57fb389.lean	
+L-goldbach-cut-3f153d6d2ee00a2de9073927	590	2	0	0	2	Cutb6f8ffe8d2f8e68dd3062328.lean	
+L-goldbach-cut-a7364fde84990749937a83b9	588	2	0	0	2	Cutd022d8a35557001ada158f51.lean	
+L-goldbach-cut-41abc43041f207f79fe32397	581	2	0	0	2	Cut160befaa5cee76b7e3a6c856.lean	
+L-goldbach-cut-d251c217e9e11d2465a7bac4	577	2	0	0	2	Cut43ad1339b5f2eeea5c9113d2.lean	
+L-goldbach-cut-6692165cc8d1578a1f18fde8	576	2	0	0	2	Cut0f45b7975b8aa985cbdc24e5.lean	
+L-goldbach-cut-afbf366ef0003b16d3e1e0e4	576	2	0	0	2	Cut2f1a40fe599bd0ecc347704c.lean	
+L-goldbach-cut-13b3d3b4b95ca79b453fa5b1	575	2	0	0	2	Cut47ff275e7945951a06ee793c.lean	
+L-goldbach-cut-c9633939e320379822103498	574	2	0	0	2	Cut458d31a01ddd46ff992178ec.lean	
+L-goldbach-cut-7bf5d6a4a15fbb32e6ccbab3	574	2	0	0	2	Cut6a27d20831b939903d5f5227.lean	
+L-goldbach-cut-657b2c9ed8353c9e3bdd4b87	572	2	0	0	2	Cut89d566b052481f7b3b3245b2.lean	
+L-goldbach-cut-5b2ad03634b34f437fdf550f	564	2	0	0	2	Cutf2b85537c046ed961f514aa2.lean	
+L-goldbach-cut-f2e1d99d2108bf7813732130	563	2	0	0	2	Cut185af80d772a57430d2b30c6.lean	
+L-goldbach-cut-18e2796d5b1f02703e2a8091	563	2	0	0	2	Cut46c352f1fa90e81e4753338c.lean	
+L-goldbach-cut-7e07b37901f8cfb12fa6bb45	556	2	0	0	2	Cut1908973b8efcfefc1b8cf9fc.lean	
+L-goldbach-cut-de91ed182d22bbc7baa19e0a	556	2	0	0	2	Cutca8ac0f577cd1b5b219572c7.lean	
+L-goldbach-cut-47d0aca2ea0a7c6a11464fda	555	2	0	0	2	Cut3d6beac38c12da055ed44f3e.lean	
+L-goldbach-cut-22f1e5d4b3cb7b6c705bd772	555	2	0	0	2	Cut59ed124d2c5777b66639e6ea.lean	
+L-goldbach-cut-0bd618e7ccb28ef21fdf6501	555	2	0	0	2	Cut7e29c46ad7bf3c370d70c25c.lean	
+L-goldbach-cut-8c2588ce9c88304b525894e5	554	2	0	0	2	Cut3d8d22fb055f91ac65e38c72.lean	
+L-goldbach-cut-489a40c6a852ca12aefaa364	554	2	0	0	2	Cutceb38fc4a03ef2c0bb9c4ccb.lean	
+L-goldbach-cut-c5a66d65be2faf3e7350a95a	553	2	0	0	2	Cut0e5d2de24cde5c70b1a3344e.lean	
+L-goldbach-cut-0ebe889fe532a33107b04311	552	2	0	0	2	Cutc903f01f608f77a43609d234.lean	
+L-goldbach-cut-58bd11b56d9ab16f5b0c3796	551	2	0	0	2	Cut29b9ea5faf59501ce053c24d.lean	
+L-goldbach-cut-a91cd63239655a5ee2fc51ea	549	2	0	0	2	Cut0187eb9fb092167faf96cab0.lean	
+L-goldbach-cut-ebedc5e04774649371b73715	549	2	0	0	2	Cut30e63d97913deb3470de7fc4.lean	
+L-goldbach-cut-bf1ad1e82726d356b34f8055	549	2	0	0	2	Cut33f9e34d4f7536901cf07187.lean	
+L-goldbach-cut-b999d0899141819095741bcc	549	2	0	0	2	Cuta16bbed8a148f4df56f991de.lean	
+L-goldbach-cut-3780d0c02f39a14afc1fe1c1	549	2	0	0	2	Cutabedbcbe3ba704a851ddd5de.lean	
+L-goldbach-cut-c69e8f22cbf34272f806eb5d	548	2	0	0	2	Cut0912306edf597dd016f950b7.lean	
+L-goldbach-cut-5b1080c4c1c0b1cdb728ea78	548	2	0	0	2	Cut619c53485b88de8a7dd76196.lean	
+L-goldbach-cut-9f1be57250cb12a50413b978	547	2	0	0	2	Cutfb4e845c9366c99463cd4332.lean	
+L-goldbach-cut-3d3cc56932e2fad48139c9cc	545	2	0	0	2	Cut23baf0b8bd12ad6c0d4d5a88.lean	
+L-goldbach-cut-2f251f7e77e773215471de55	545	2	0	0	2	Cut91f05a918f98292a579483f8.lean	
+L-goldbach-cut-90adc79ad8065bb38fe8d863	544	2	0	0	2	Cut02378ebf6ba0f1eff01a5cf6.lean	
+L-goldbach-cut-edffa4fb599639603b779242	544	2	0	0	2	Cut169e1aa650051db1c4f00a0c.lean	
+L-goldbach-cut-006e54c2a983d9b0016ea6f6	544	2	0	0	2	Cut25d1528680c87892641797cf.lean	
+L-goldbach-cut-216dc015acb82222fdc3f779	544	2	0	0	2	Cut2a66184abc34254faa88871e.lean	
+L-goldbach-cut-033adc55bf95ef1ce7133285	544	2	0	0	2	Cut2a98d599218817ee26c908ab.lean	
+L-goldbach-cut-549ad444736dbc92085c2bfc	544	2	0	0	2	Cut48f7bba63d1fee69c269f493.lean	
+L-goldbach-cut-d7633dd858178f9bdbc49612	543	2	0	0	2	Cut298335eaa16d752c9f4d7c7e.lean	
+L-goldbach-cut-073c33896df9cbcd8c0d2ec1	543	2	0	0	2	Cut7391734b634bb4859e73e476.lean	
+L-goldbach-cut-251be5ceaa70e6f8cfd7b3e9	542	2	0	0	2	Cut77b2eb778bbcb24ea1028177.lean	
+L-goldbach-cut-5c3ff4bc55792cbba5684975	540	2	0	0	2	Cut4935ad367e92ea1f21f48748.lean	
+L-goldbach-cut-94a2fbd0326807c4a1f77344	539	2	0	0	2	Cut1814ad6a812676dd52b5163c.lean	
+L-goldbach-cut-3796d1f097aa38dc9a4df1e0	539	2	0	0	2	Cut23e10db43a908ef474c09e0e.lean	
+L-goldbach-cut-dbfd06898d9ab56581f0c08f	538	2	0	0	2	Cut0241f887bb9f41c49a5d2197.lean	
+L-goldbach-cut-24fb643166d87f55de6f24c0	538	2	0	0	2	Cut0ab39f317d05e6b98d47dfc0.lean	
+L-goldbach-cut-7e4bafe6432c6ad53089379d	538	2	0	0	2	Cut6942ef58b6eabc3414b0a4f5.lean	
+L-goldbach-cut-00ccd6451ef324c852b7da76	538	2	0	0	2	Cuta60356a39de53a311ac33f80.lean	
+L-goldbach-cut-2b1d8a3e77ce6f8193c23095	537	2	0	0	2	Cut58d1f03527d7b3c804f01615.lean	
+L-goldbach-cut-2d33443c4744adf05613fa33	537	2	0	0	2	Cutf10b5c09a5253ea65ee52b80.lean	
+L-goldbach-cut-4507172435f876aa0613c595	536	2	0	0	2	Cut1801242eea018df8c9401d50.lean	
+L-goldbach-cut-98e77cf508c112c342549166	536	2	0	0	2	Cut3383916ab9fd9ac010b14059.lean	
+L-goldbach-cut-44924341d9ed7fd5b329568d	535	2	0	0	2	Cut011bd9ff597e9fa53f4ba41d.lean	
+L-goldbach-cut-beca9d61c71201cec1ceeb1b	535	2	0	0	2	Cut0b17ec1a4bd8ea209af05bd0.lean	
+L-goldbach-cut-f6bb4c8d18c7f51ba0484738	535	2	0	0	2	Cut5d8891d734192b5e0eec9baf.lean	
+L-goldbach-cut-3c8567a048a0784f50d520a9	534	2	0	0	2	Cut39bf7dec142c0a7e81a87975.lean	
+L-goldbach-cut-bbd626e377335baddf0f78d3	534	2	0	0	2	Cut3a0d37df93d4ad03c9c50815.lean	
+L-goldbach-cut-5d52004190d92bca93be121a	534	2	0	0	2	Cut55ab48d1ac2bade354981955.lean	
+L-goldbach-cut-365fbaf6e6bd346af75a4945	534	2	0	0	2	Cutfca8e830a2281c0c6eace006.lean	
+L-goldbach-cut-62365a7860b0ecd58dc93caa	533	2	0	0	2	Cut22550a24a0f2b12abb8dbb2e.lean	
+L-goldbach-cut-2dc91ecb3ebfa511225a1c43	533	2	0	0	2	Cutb114fc3c13074a88e9a5f524.lean	
+L-goldbach-cut-bfd05d31f16b427f2832968b	531	2	0	0	2	Cut1d31007f68e06a34c9b8b06f.lean	
+L-goldbach-cut-09d8bfd9fa93f75f4cd06f9c	531	2	0	0	2	Cut2e22a76a91f8eac5a70269d9.lean	
+L-goldbach-cut-4965c3c4fedf336e1b44af7d	531	2	0	0	2	Cutac1974c2d4ef5c7f3eec6452.lean	
+L-goldbach-cut-b73948e84c4a1fb1f5e13e54	530	2	0	0	2	Cut6a94d1b1aa1bed1583242679.lean	
+L-goldbach-cut-994148e06e09e69f56b0a810	529	2	0	0	2	Cut11eb75a0fc3fe1b6da385439.lean	
+L-goldbach-cut-496645848866a7eb289ed16c	528	2	0	0	2	Cut31f6bf46c768eae8e612a6cd.lean	
+L-goldbach-cut-35ce59da1cb16702e342460d	527	2	0	0	2	Cut7d1d94efda4f2de6e9cb4571.lean	
+L-goldbach-cut-d4cbb1f294e0c1120a7e7eb9	527	2	0	0	2	Cut96ab9a0f166d65de26b7d445.lean	
+L-goldbach-cut-8d7b0b0e95e99f95ecf2e768	526	2	0	0	2	Cute6dd10ef1e0168e37dc69514.lean	
+L-goldbach-cut-a02b1e66c58ae8104e91f54a	525	2	0	0	2	Cutdde61c1f07ca949c0aca0382.lean	
+L-goldbach-cut-c7e4f3fa4fea0ff659ed2a10	524	2	0	0	2	Cut2e731cd28990d74f8a9dbaa9.lean	
+L-goldbach-cut-bbbaaa64935c388162443f2a	524	2	0	0	2	Cut332eedc908f80b37fd1f6bbc.lean	
+L-goldbach-cut-5d4520f62650f330731711b0	524	2	0	0	2	Cut642181ce51c5c8da6299844a.lean	
+L-goldbach-cut-35e882d896d2e6c52ab0cd70	524	2	0	0	2	Cut68d5c0d852b0c353c4b6e8a4.lean	
+L-goldbach-cut-4b8ea2e4456281d1a5d354a8	523	2	0	0	2	Cutebe61f8c7e80cb0939489e37.lean	
+L-goldbach-cut-b32c1d27922c5166f260023c	522	2	0	0	2	Cut543176d26c5f036e0d7ce130.lean	
+L-goldbach-cut-5ac9409ef887eef477b2a990	522	2	0	0	2	Cute18bf78ddcbfb2c5693dbb9a.lean	
+L-goldbach-cut-a74a5f42dcb470a86f9d4c61	520	2	0	0	2	Cute4daf6cd04ceee1a770034d2.lean	
+L-goldbach-cut-1a261c9222a961aa488de42f	519	2	0	0	2	Cut3af5a5db0c09bf010a81a465.lean	
+L-goldbach-cut-3b4d32ab2f171509cb772dd5	519	2	0	0	2	Cut69daf59319674b812f86409d.lean	
+L-goldbach-cut-4f8c7de36f7ef5230565d6f8	519	2	0	0	2	Cut6b861a6163fbd6268be13657.lean	
+L-goldbach-cut-283dc4fbbe560d4d0b76ac7f	519	2	0	0	2	Cut9b7748641abdf0893252736e.lean	
+L-goldbach-cut-9e5e1ff47719a7629bd969c6	519	2	0	0	2	Cutd74e5bcc827db3dc6f01b03d.lean	
+L-goldbach-cut-8e78ac21647ba04105f97cb2	517	2	0	0	2	Cut0701d2fecc2f835c441806b5.lean	
+L-goldbach-cut-e4ca60bb7db52c3dffdc3a3d	517	2	0	0	2	Cut34fe8a35b6d95458b17167c6.lean	
+L-goldbach-cut-3ee7d2dd15f619077997f220	517	2	0	0	2	Cut5d043121980c5d0d07e2aa35.lean	
+L-goldbach-cut-3a605e8f2acbb30061fb83c4	517	2	0	0	2	Cutbefaf1663662b0a96869963c.lean	
+L-goldbach-cut-09d6deb0cd8ac6095c15f4bf	515	2	0	0	2	Cut09abce2136b3c79a870900fb.lean	
+L-goldbach-cut-403fef03f7314792065e206b	515	2	0	0	2	Cut1363ae5c7008efe6c6bdbeb3.lean	
+L-goldbach-cut-82797e53d80c4a459f42c31b	515	2	0	0	2	Cut95a1a0888978d0680eb4b510.lean	
+L-goldbach-cut-fb1d3b3602e949b7d39cc64c	512	2	0	0	2	Cut8702306cc071dc292435c00d.lean	
+L-goldbach-cut-28f1f8c367e45baf69704cba	512	2	0	0	2	Cut971398c14110b137106d64d2.lean	
+L-goldbach-cut-acf5040112186ab9893d295d	512	2	0	0	2	Cuta836b082170f2e4c61f6c1c2.lean	
+L-goldbach-cut-e44d56f070b920391a538217	512	2	0	0	2	Cutcc2fcaa0d8b5e2e2f26f2632.lean	
+L-goldbach-cut-6e4dfbb5f5cfbf680e9716bf	511	2	0	0	2	Cut09e169de91e1df7e6d12faa7.lean	
+L-goldbach-cut-1526562ee98d15c5e5a9e9d2	511	2	0	0	2	Cutc9faae6a1605a713ceb83473.lean	
+L-goldbach-cut-e6435687878f4efac11c43ac	509	2	0	0	2	Cut0006359b9359c1daf33b4825.lean	
+L-goldbach-cut-beb3c072f560353f70419d5b	509	2	0	0	2	Cut927c64d543364f483e606038.lean	
+L-goldbach-cut-d6cd629af59d28862f8c6bda	509	2	0	0	2	Cutb14510fbf459866d346ea9e8.lean	
+L-goldbach-cut-e6de7e2f803420070f9c86a2	509	2	0	0	2	Cutf98966251f096f7c20cb366b.lean	
+L-goldbach-cut-68d1ccf7423b10d34ac0cf83	508	2	0	0	2	Cut0fbffecfa6f930e3642f2b55.lean	
+L-goldbach-cut-dcf35a601603ee5df7dc8828	508	2	0	0	2	Cut3af2e32e9823a1250ccdd8c7.lean	
+L-goldbach-cut-20ad07233f73cbb315b84523	508	2	0	0	2	Cut84f978dd878e1fb04e80770d.lean	
+L-goldbach-cut-47ef845d4edf5cf86c58aa24	507	2	0	0	2	Cut49141a05d458990daa6be86b.lean	
+L-goldbach-cut-cfa0b9ca1b64af5693c9d8c7	506	2	0	0	2	Cut859e972b6c021cc2e8f006ee.lean	
+L-goldbach-cut-28c28816cc444572ff8b878e	505	2	0	0	2	Cut1017bd37f8c921d44178be92.lean	
+L-goldbach-cut-847f14d53a396a2f89b41671	503	2	0	0	2	Cut7695657f0ba5ef3e58a17488.lean	
+L-goldbach-cut-077956e37329beac7e64ae49	503	2	0	0	2	Cut8b1d42b73c30485d17c6f34b.lean	
+L-goldbach-cut-8c19675b584c436cc59314fe	503	2	0	0	2	Cutba9b6eddfcd66bee34129f43.lean	
+L-goldbach-cut-6e0f1bf5168b5b9e6f14218d	503	2	0	0	2	Cutfd3af527de09cf148c3333e6.lean	
+L-goldbach-cut-73ba2e7b574babbaab3c31cf	502	2	0	0	2	Cut378d6e6e2f85d6c3221f84e1.lean	
+L-goldbach-cut-d2e2be52919910bd7423b946	502	2	0	0	2	Cut7c9b5bb4de56a6519ae271d8.lean	
+L-goldbach-cut-fd20ab2a7b80c796843e25e1	502	2	0	0	2	Cutbe778de8427f1b8055675d21.lean	
+L-goldbach-cut-1b8a135c5393594a8e2a54c0	501	2	0	0	2	Cut14b8c437b58a3e59f1e45d47.lean	
+L-goldbach-cut-9f68e955d3aefcb6024f18ae	501	2	0	0	2	Cut5533aaba925e7594b2285ac4.lean	
+L-goldbach-cut-8a73d1c81446287ec44b6c48	501	2	0	0	2	Cut9160febaaec4361a78138c94.lean	
+L-goldbach-cut-143692a735bfa610dec5254e	501	2	0	0	2	Cutc1470bd6588f7c28bdc66553.lean	
+L-goldbach-cut-526004f14134a5ff66667eee	501	2	0	0	2	Cutc2b9d73b6438b980e78227fc.lean	
+L-goldbach-cut-fa3e1bc8a61bfd7e9fa17e95	500	2	0	0	2	Cutd359700e53e1a7ddb4c89e2b.lean	
+L-goldbach-cut-48adc656bb82c1bfe5b08fe4	499	2	0	0	2	Cut0b8bbbd2e5532cb1c1bf9e73.lean	
+L-goldbach-cut-148208828ca93b0caff9222e	499	2	0	0	2	Cut4e54cfd1c0a6b62199b109a6.lean	
+L-goldbach-cut-89dac90bbb1e597ca34770c1	499	2	0	0	2	Cut8bb3a79ea909214d3268a390.lean	
+L-goldbach-cut-3bfb838dddd18027cfa60ab9	499	2	0	0	2	Cutbe20ee48c0e00da8601a075d.lean	
+L-goldbach-cut-54125c1a9d17f89204b68c5e	499	2	0	0	2	Cute683fa3f5ba0c7492a926996.lean	
+L-goldbach-cut-1c9034afa050d9ef7e1fc86b	498	2	0	0	2	Cut14bc67cd82508733f5386071.lean	
+L-goldbach-cut-3e8fec3af7ee37ad032e7d14	498	2	0	0	2	Cut2ec6b9e5369d07a4693bdefe.lean	
+L-goldbach-cut-71a6dc9ae0f395e36531d842	494	2	0	0	2	Cutd09e2877eabd4ed79e15d47d.lean	
+L-goldbach-cut-fc9b09c3f5e351da23bd5725	492	2	0	0	2	Cut2cf97617195e2d3c0a8332fb.lean	
+L-goldbach-cut-525253c7f9544942e8f95d65	490	2	0	0	2	Cut0216d81a62ec91e1064992ca.lean	
+L-goldbach-cut-2dad397333b0e307623aa420	490	2	0	0	2	Cutb5b5cdd6a49f71ab8408d5fa.lean	
+L-goldbach-cut-205278aa2a17617033c3bd76	490	2	0	0	2	Cutf879c5cbc0ce5e69587085be.lean	
+L-goldbach-cut-eb9d168c9577a7d698a77add	489	2	0	0	2	Cut8367cd3e0920d0a4d1e7afcd.lean	
+L-goldbach-cut-e769a24668a54801072beb63	488	2	0	0	2	Cutf783613398a21f42d6d1583d.lean	
+L-goldbach-cut-d3e734e8fd3a0edd50292ec1	484	2	0	0	2	Cut59aaa14559d1e1d96cf86d58.lean	
+L-goldbach-cut-5fc17fbb5f2972f384a20571	484	2	0	0	2	Cut60228ce4d4b7fb63d5727bbb.lean	
+L-goldbach-cut-5601652dc941347701e20e9d	484	2	0	0	2	Cut6eb50678613c441ee566d7e4.lean	
+L-goldbach-cut-266de9ba1ba8325259de9778	483	2	0	0	2	Cut322adeac7cc6c16de5bf88f4.lean	
+L-goldbach-cut-23b8b816d7045706fa33f99b	483	2	0	0	2	Cut671433b7fb20ddbc5856a1de.lean	
+L-goldbach-cut-53a0bcfb88a26d9e7b6714c2	483	2	0	0	2	Cutac076fced8c9136a16a1aeae.lean	
+L-goldbach-cut-793d60458a7fc2ddba447acb	481	2	0	0	2	Cut26d53ccf28384e9cf3101595.lean	
+L-goldbach-cut-527765bf3a924179a4ff4177	481	2	0	0	2	Cut439a436a8918927ac33ee8c3.lean	
+L-goldbach-cut-2e0600989fd70a19a80ea6f8	481	2	0	0	2	Cut4b52e0956abbff3c51ff5913.lean	
+L-goldbach-cut-934cc9cc285f18b3e60c773a	481	2	0	0	2	Cut6901854c123924487d8da14c.lean	
+L-goldbach-cut-f2cae6b8db8e909503c0d0c6	480	2	0	0	2	Cut19f4b2c0b84b2d20623207d1.lean	
+L-goldbach-cut-69b47ee3d525aa0c06be2de4	479	2	0	0	2	Cut55d33dedeb03759b54af5b4d.lean	
+L-goldbach-cut-8e7647f1fe426d25f5c04b4c	479	2	0	0	2	Cut83985585e1f5a801ad91a8d9.lean	
+L-goldbach-cut-b2410d67fe43eb936546a70f	478	2	0	0	2	Cut2eb90826fa000ac4dc60fb57.lean	
+L-goldbach-cut-d269d7a536124b0e1f82632e	478	2	0	0	2	Cut7f2d18dc6016a793cb3eabfd.lean	
+L-goldbach-cut-186592701ef3efa699ef794e	476	2	0	0	2	Cut3481825d3456c2b1d40b1ae6.lean	
+L-goldbach-cut-a7f02b432e75d4cb09fda226	474	2	0	0	2	Cut6ecd25570d5d8a9ee687aabc.lean	
+L-goldbach-cut-edeb65225b6a00446482c400	473	2	0	0	2	Cut2759fc8f2fd69680bfb88307.lean	
+L-goldbach-cut-680ba7b64062d3da6211ae37	472	2	0	0	2	Cut068eeb3f46123d7dfffde715.lean	
+L-goldbach-cut-4664724ecfc9e95035defa0e	467	2	0	0	2	Cut1c67e3ead2a052412ede36a3.lean	
+L-goldbach-cut-f00dc52737af323d7259b69c	465	2	0	0	2	Cut248e319ec9abcf8fe7e04f6b.lean	
+L-goldbach-cut-38f34598d950b939207a8b78	464	2	0	0	2	Cut208bb1fb0197a296a272fc3d.lean	
+L-goldbach-cut-d5e96a1b5ac604ae8a6b79c4	462	2	0	0	2	Cut02028121179fa30b968eaa06.lean	
+L-goldbach-cut-4d4b1ea5ca7fc3e8978f4ee3	461	2	0	0	2	Cut4f44f10262d02ded5ef0ce93.lean	
+L-goldbach-cut-452aeac690752bca491c86e9	460	2	0	0	2	Cut02ba7400193d5fb5ad0a9d81.lean	
+L-goldbach-cut-2da7bd4977982962d08bed32	460	2	0	0	2	Cut118ad6b9a48c5d507f967129.lean	
+L-goldbach-cut-d849e59a60a5b00625c79008	460	2	0	0	2	Cut667914f1ace216c48ab7c95b.lean	
+L-goldbach-cut-84387833b0dadd93408d57d1	460	2	0	0	2	Cutdacd23442a1c0476fa75fd5f.lean	
+L-goldbach-cut-594e093c23c2b1a7fff4fc16	459	2	0	0	2	Cut073e69296265261861398b43.lean	
+L-goldbach-cut-359bb4ca1af5cfe79428f711	458	2	0	0	2	Cut0bd33d93b2673bfa5bceff0d.lean	
+L-goldbach-cut-8f40a68ff6adc92528a4a594	458	2	0	0	2	Cut4eb1ce749f73c47e3907752f.lean	
+L-goldbach-cut-b1c4b343462f5d2e439f4764	458	2	0	0	2	Cutd9ec4e2835d4cf52dd9174d8.lean	
+L-goldbach-cut-020ad3307ecf53b3b5e93bce	457	2	0	0	2	Cut364e76647e65a7b6f5482955.lean	
+L-goldbach-cut-920fdcf058dd8e3d5e40eeab	457	2	0	0	2	Cut42f7c6da4daec7295d6bcd21.lean	
+L-goldbach-cut-3fa8c592feaa3a040b699e60	454	2	0	0	2	Cut46d0278f9be45dd6ea3b5433.lean	
+L-goldbach-cut-9e388a5c101e5f9ccc15d1a5	454	2	0	0	2	Cutbb7e1729ab87af5294f7fae0.lean	
+L-goldbach-cut-bf30b7ca1c3080fd1564813a	450	2	0	0	2	Cut7e4ec83eba39e0c33f766e03.lean	
+L-goldbach-cut-122556f8f996d8868d45fe33	448	2	0	0	2	Cut1f9a49c0db0e55880cae9a32.lean	
+L-goldbach-cut-bb395ce07d4194ae7213d5a4	448	2	0	0	2	Cutac55dcb3188916b89e9ccec8.lean	
+L-goldbach-cut-5de51511954a2d16e6a349bf	444	2	0	0	2	Cut146f88aef0729fc98dd3a19f.lean	
+L-goldbach-cut-5d0e4188c5b26b85ee275b53	442	2	0	0	2	Cut02da74726d373dede21f6402.lean	
+L-goldbach-cut-b18b48723cf655e8ab0c9d62	440	2	0	0	2	Cut0fb349aa26a175dc6c4433c2.lean	
+L-goldbach-cut-ffa0c4922ce86b4bfc8a72b3	440	2	0	0	2	Cut1627e728738784ff30eed91f.lean	
+L-goldbach-cut-31389c46f78439e229c47555	440	2	0	0	2	Cut1eb4092310c66e1207555694.lean	
+L-goldbach-cut-c28b2001b33dfd433f2fa308	440	2	0	0	2	Cut975a5dce74a031db5ce415da.lean	
+L-goldbach-cut-e3c74849f0c85c5bd86f0de5	438	2	0	0	2	Cut47a1480d31e8b23ebc2370e6.lean	
+L-goldbach-cut-9cf4fd323ae73c77f4d448f0	438	2	0	0	2	Cuta30bf01372a90f22a31c8cc7.lean	
+L-goldbach-cut-62333f707eb31a1081077a25	438	2	0	0	2	Cutcac6cd672d5cadf5ccd4aa43.lean	
+L-goldbach-cut-c6e33fccbb12d92011ab117d	438	2	0	0	2	Cute7354b63528084371d95dc06.lean	
+L-goldbach-cut-8b0eb764de4f440e53665436	437	2	0	0	2	Cut30e18f2a836e991d21a91360.lean	
+L-goldbach-cut-059154355656bb8ebd6787ce	437	2	0	0	2	Cut86e86a9421e982c79063213f.lean	
+L-goldbach-cut-71b7a0f48d297e03ed875a88	437	2	0	0	2	Cut9e891932f839635c719758d0.lean	
+L-goldbach-cut-5a73f4643e1295fa16eab079	437	2	0	0	2	Cutbcc398e06be5ab90fd8eba37.lean	
+L-goldbach-cut-0413286b9e8b029292836727	436	2	0	0	2	Cut1e8925184d40b8925e5ba336.lean	
+L-goldbach-cut-dda15d2a3c0302f0daf61302	436	2	0	0	2	Cut7de39cbaf65803607f8e2487.lean	
+L-goldbach-cut-3ed837bade363e177be22893	436	2	0	0	2	Cuta187afb1566ed4931d09b909.lean	
+L-goldbach-cut-1f18e29d10f4b436192666a6	436	2	0	0	2	Cutc1748c8e6a41d38cdae6434b.lean	
+L-goldbach-cut-40061234ba27bb22b486d081	435	2	0	0	2	Cut5c870513de0180be1899181c.lean	
+L-goldbach-cut-f3b21cbe1d71086dc231a4a2	435	2	0	0	2	Cut6d736801557ee4534fadebaa.lean	
+L-goldbach-cut-2a1b4703629966342c06922c	435	2	0	0	2	Cut859260cf7bd6cb0daa0d6594.lean	
+L-goldbach-cut-dd1bf749587af84f721f5024	435	2	0	0	2	Cutfb7f794ac70bc9c0085e5d33.lean	
+L-goldbach-cut-200a38c59daebc5a6b312766	434	2	0	0	2	Cut0622f5c555f7a7d7aa32d070.lean	
+L-goldbach-cut-282e2753ba1732f432ea1036	433	2	0	0	2	Cut4cbd01fe08ea9bafe1da90e7.lean	
+L-goldbach-cut-d672419f9e282600afbd1725	425	2	0	0	2	Cuta42b6a84f5fe292e71ffbc72.lean	
+L-goldbach-cut-67d1f4f391e7cde0a175376b	424	2	0	0	2	Cut75402399a76c1730719466df.lean	
+L-goldbach-cut-d750040b52f38b5e9ad9c5bb	424	2	0	0	2	Cutf71dd31448d3b1df487fb4c4.lean	
+L-goldbach-cut-ae40668e9ca263c77f8d3846	422	2	0	0	2	Cut2204675124df20d71e7be94b.lean	
+L-goldbach-cut-16730f29cba6e328633c2c77	417	2	0	0	2	Cut7235b801ed05c9b483c38724.lean	
+L-goldbach-cut-bbc8d887418585a878892ae8	414	2	0	0	2	Cut4784eca26b8b17daf5bf30af.lean	
+L-goldbach-cut-60d73a38c5100bdb4257a489	410	2	0	0	2	Cutd95b672fb268ab1a744e6b25.lean	
+L-goldbach-cut-4adc7973084458e1d3bf99cc	408	2	0	0	2	Cut59c02dc0be1a0e276e052221.lean	
+L-goldbach-cut-f93206b2b41c4c205ef25dd3	403	2	0	0	2	Cut8f2c30130d55bdc54fe765c2.lean	
+L-goldbach-cut-2c0d2fe2574a142986223caa	403	2	0	0	2	Cut9dae45e4eb05eb563c6e28b8.lean	
+L-goldbach-cut-dd93b03bb2e9578cbc75aa19	398	2	0	0	2	Cutf6c05dc6ab20c4a7ab26b15f.lean	
+L-goldbach-cut-deb9d32d046dbefdd6e85339	389	2	0	0	2	Cut0cbb5256caffb1012ebad294.lean	
+L-goldbach-cut-29a8d5f040854d5918f0232a	389	2	0	0	2	Cut3a729d38e7ced9abef6b04c3.lean	
+L-goldbach-cut-a6e50b492bf9a8829d1790f1	385	2	0	0	2	Cut12c52b57d42d04520456fe55.lean	
+L-goldbach-cut-08bbf2b4f52e4653f557b310	383	2	0	0	2	Cut613fc785e8aca4d41fa21688.lean	
+L-goldbach-cut-ce85517f98c69c428f269c25	383	2	0	0	2	Cut7af5a81c78b66d32165ef2b8.lean	
+L-goldbach-cut-40d99a48fcac91f97e1ad6e0	381	2	0	0	2	Cut087b87934786b15f21d8dc39.lean	
+L-goldbach-cut-c27cac43f8f4bdd17e27ee6b	380	2	0	0	2	Cuta566ddbaba161e6131dc576a.lean	
+L-goldbach-cut-d8c3f2642a165d1fb0f50d0b	378	2	0	0	2	Cutac0f729ab8c1a6a447c4ac87.lean	
+L-goldbach-cut-e52d4b4893257a7012912e88	377	2	0	0	2	Cut26691b9161a5f1ced8083836.lean	
+L-goldbach-cut-c28af1d91279e1358a0e7865	376	2	0	0	2	Cut6fe8469e014fb11665289ea8.lean	
+L-goldbach-cut-1950b22ced1402a34e435e9e	374	2	0	0	2	Cut754d52f82b3d2ca0db1ef88a.lean	
+L-goldbach-cut-097420353020d867d3bc0bf2	372	2	0	0	2	Cut6a76db498d921acc1c945c73.lean	
+L-goldbach-cut-542bae00725d439490d5f9a7	372	2	0	0	2	Cutb94c69ea859a75a87a534505.lean	
+L-goldbach-cut-3173d484505da7afb6e3f018	370	2	0	0	2	Cut5201f2dbb06aa3327f97534e.lean	
+L-goldbach-cut-2b8f901f64c93750b654abf7	370	2	0	0	2	Cutbbce2a09a436709268688f80.lean	
+L-goldbach-cut-ebf511cdc6b71fc3dcca84cd	369	2	0	0	2	Cut5e0603399be46128717bbf4d.lean	
+L-goldbach-cut-756787246af50739bd93aace	365	2	0	0	2	Cut13e5d49fee64c45ed22f2b33.lean	
+L-goldbach-cut-334738680f2bf2a7c90f15c7	365	2	0	0	2	Cut665f89906a0993804270c2f3.lean	
+L-goldbach-cut-c1964a55e9a8644b37bb18db	364	2	0	0	2	Cut093308206d379b12add1fa87.lean	
+L-goldbach-cut-c354deaafbc0fa38d65bf988	364	2	0	0	2	Cut2c395b919285883ebf803f94.lean	
+L-goldbach-cut-2a60d6df15340dd913781a1e	364	2	0	0	2	Cut6359179dc412e127595c6371.lean	
+L-goldbach-cut-063998f671e03177968767f3	364	2	0	0	2	Cutc2fd9a4602b6c632bd668c43.lean	
+L-goldbach-cut-53cfbfce238b7a952e2f3f8c	360	2	0	0	2	Cut02963b340bb389ae09a536cf.lean	
+L-goldbach-cut-5c4a1528349d772047b750ac	359	2	0	0	2	Cut325c46a6d833e147d66049ee.lean	
+L-goldbach-cut-a2f9944860682d07c42ceab3	359	2	0	0	2	Cutb21c4770ca78bb29d4bbbe44.lean	
+L-goldbach-cut-c961f380524c9f99a2d8bde1	358	2	0	0	2	Cut009c553b26ca07fdd4a62bdc.lean	
+L-goldbach-cut-a9e10780c7f11e7e709e1c68	358	2	0	0	2	Cut81f0ba632bf96ff7de514166.lean	
+L-goldbach-cut-3e06bb4c1f6e7be56e47fdb3	356	2	0	0	2	Cut1be64f5519b42290141bd787.lean	
+L-goldbach-cut-6fd56840450619e51e59bc4d	355	2	0	0	2	Cut2ad3372259c571890d0f7489.lean	
+L-goldbach-cut-bffcb4c216e95395f1699942	354	2	0	0	2	Cut55c1096120bf9cf9956c34f5.lean	
+L-goldbach-cut-d7d0f5c543d7a4b7315b7ae8	354	2	0	0	2	Cut7a5d2822f365e36fbcea0339.lean	
+L-goldbach-cut-1c6ffb0b78114588719047b3	354	2	0	0	2	Cutdfcada0195c0848d79a13f03.lean	
+L-goldbach-cut-da35c1643f284074a59745e1	351	2	0	0	2	Cut30b9ec2ec34e57f892874728.lean	
+L-goldbach-cut-bc41b01f0a1726b365525de4	348	2	0	0	2	Cutd172e9a2335b55d1403d3190.lean	
+L-goldbach-cut-c57899ac2ab86a58ab57cac9	344	2	0	0	2	Cut96b5fcee8ab89532bfa48880.lean	
+L-goldbach-cut-b1073c4d43472c2b7cdd7319	344	2	0	0	2	Cutdb17ec2347f7cdc26caf7412.lean	
+L-goldbach-cut-6a1c12320ac72a840e2ad4a7	343	2	0	0	2	Cutb22ff4f8bad309cd75bf90cc.lean	
+L-goldbach-cut-28d1c081edd622fe05f9754f	343	2	0	0	2	Cutd2ad0dd29dd2dc791510575c.lean	
+L-goldbach-cut-165028150be5758c5fb9d421	342	2	0	0	2	Cutf5803bf86a31004ab02ee8bc.lean	
+L-goldbach-cut-eb1c6d954754e8bd69d6ef5f	340	2	0	0	2	Cut81d1a0df0b4eb0bf0011ed6a.lean	
+L-goldbach-cut-959998a64bdb4d0f53ca08d6	339	2	0	0	2	Cutae29d8f020446212ddd9fd94.lean	
+L-goldbach-cut-1a5a2eb9a0aba45e92aea7ec	338	2	0	0	2	Cut167c0ec859a5eaa81d3a20ff.lean	
+L-goldbach-cut-2dd176e64d9c1b2e13683e47	338	2	0	0	2	Cut29c2c018c1c612e0d2efdd2e.lean	
+L-goldbach-cut-dbcf94a3f3ccd86b13e94940	338	2	0	0	2	Cut4b72553b0df73ecd6085bdb2.lean	
+L-goldbach-cut-1ed10939dbc1615955d9abef	338	2	0	0	2	Cute9d0cc55c88d1f89096a4c71.lean	
+L-goldbach-cut-4f049dae6e621559779d2677	337	2	0	0	2	Cut14f1f24570523868c7680086.lean	
+L-goldbach-cut-a9051c7eb801df007d777fa8	337	2	0	0	2	Cut6c5d748bdd3a729f3df8f6cd.lean	
+L-goldbach-cut-7f711c3212f9c97c8f16ab2b	337	2	0	0	2	Cuta379472aca8b1588dc907a16.lean	
+L-goldbach-cut-1ec381181fe7948dc4e1565c	337	2	0	0	2	Cutec46d16a0907a280604f5400.lean	
+L-goldbach-cut-6f90adf3986f360fc2f1a9b0	335	2	0	0	2	Cut71a382eaf335480e7389e83d.lean	
+L-goldbach-cut-2afe702aeaa546cee8e10585	335	2	0	0	2	Cut78d9b80bf09baa8cee8578f5.lean	
+L-goldbach-cut-1244051226c122061f4b3ec3	335	2	0	0	2	Cut95283d9e4cd1521c649bc4f3.lean	
+L-goldbach-cut-10ea837797753a7787eb3ddc	335	2	0	0	2	Cuta6da714db7a14f8036a32517.lean	
+L-goldbach-cut-e2fa1784786a076297930b27	335	2	0	0	2	Cutcf6917b9f139012464f3e1b2.lean	
+L-goldbach-cut-4b16cefec6b92d7c80fcc25a	335	2	0	0	2	Cutea5091111bf625bfa684da0b.lean	
+L-goldbach-cut-319c8c9ce11f69a667b147b6	334	2	0	0	2	Cut14a2bbd6e1ee8b6c85a992a5.lean	
+L-goldbach-cut-146df0e8a4a6d892f34d6ed5	334	2	0	0	2	Cutad4ddf7afe68d19f073cf8b8.lean	
+L-goldbach-cut-c445b93e5ccf44f59a402485	334	2	0	0	2	Cutb5c5b6ab4e8c08f92c19ecfc.lean	
+L-goldbach-cut-85008696dacdbb297f3a27f7	334	2	0	0	2	Cutf53198041cac31bedeaf08c4.lean	
+L-goldbach-cut-e73dcacce46d487ac81f33a8	333	2	0	0	2	Cut43490456d424bbcfa32ebad9.lean	
+L-goldbach-cut-e0ddd3d0f27589398aed9d49	333	2	0	0	2	Cutaceb1264df71bffc327766e0.lean	
+L-goldbach-cut-ac21cbfc6b3ea0da898faa58	332	2	0	0	2	Cut003c9b9a41be7244156994d9.lean	
+L-goldbach-cut-70efadc0fd4c627e103bd08e	332	2	0	0	2	Cut0492f51aa2b01ffcb941ff48.lean	
+L-goldbach-cut-d9f080958ad3af50edbe611e	332	2	0	0	2	Cut1a07b941c628b5169baec716.lean	
+L-goldbach-cut-b6957f6301c6d1967fb7545f	332	2	0	0	2	Cut387474576668513ebcc9dafc.lean	
+L-goldbach-cut-6cbdaf9711f03fb9f6b25767	328	2	0	0	2	Cut0e72b692db18160c178c8c9e.lean	
+L-goldbach-cut-53fc5fe67fa7bf4961ca015c	328	2	0	0	2	Cut47d72c0addccf628a2ac1264.lean	
+L-goldbach-cut-733a34de7d763ab7bec538b9	322	2	0	0	2	Cut1a8451bd01709159fff9139f.lean	
+L-goldbach-cut-61746ee836e6be8347975a73	320	2	0	0	2	Cut4e304d17fc95c5f0325806c7.lean	
+L-goldbach-cut-d324cc3273afb62d2e8801a3	320	2	0	0	2	Cutd1a0fb33e23a2abcea5421a2.lean	
+L-goldbach-cut-282492990738a7ed8a8105e2	319	2	0	0	2	Cutf47b6dc6a01f9adf43dd71f5.lean	
+L-goldbach-cut-6d0e85b5f6b7095cf41985dc	317	2	0	0	2	Cut4502d60f9a9dc9471da359a8.lean	
+L-goldbach-cut-c143b331ea3362ac788f7af7	317	2	0	0	2	Cut7948af39d156c8f13d0e4d91.lean	
+L-goldbach-cut-1a84cf0e5a18f577266c9f75	317	2	0	0	2	Cutc8b4b72add62e29c7feb07f9.lean	
+L-goldbach-cut-ab690ff1ff1e54c783ea6ef8	316	2	0	0	2	Cut2b6c2c21b96e05c6b78ad6c7.lean	
+L-goldbach-cut-7c6f5c900ef8f3722339db1b	316	2	0	0	2	Cutd31f5f806861b5d734d10f8b.lean	
+L-goldbach-cut-0402fef7887046492dbe9c3c	313	2	0	0	2	Cut67e285a4c7272ded0c85cbd4.lean	
+L-goldbach-cut-7e5ff2005703b9a02b246dae	309	2	0	0	2	Cutc1292d44a90af17f3ff2e756.lean	
+L-goldbach-cut-aebd0bf5c4ac285343251957	308	2	0	0	2	Cut178e283614e35018df5c9e08.lean	
+L-goldbach-cut-ea12e03f4beeb744482bb054	308	2	0	0	2	Cut425e97becb5890901d2cf711.lean	
+L-goldbach-cut-da2e53820ebfaafc742ebdcf	308	2	0	0	2	Cut672e0e86557ef5c621197064.lean	
+L-goldbach-cut-248f3539ab3db1d7b2fd3ebd	308	2	0	0	2	Cut6cc58f28a754d13f85f62232.lean	
+L-goldbach-cut-7f8fce997928f73a0b650ccc	307	2	0	0	2	Cut9fc6eee3ef06d5cb98bc9e31.lean	
+L-goldbach-cut-2f4404da31d1fbe556e6fd95	307	2	0	0	2	Cute282df3176a7c78479f7422a.lean	
+L-goldbach-cut-6e65d420c1e68e9dd463fe4e	306	2	0	0	2	Cuta77ac499d2a614236d9385c9.lean	
+L-goldbach-cut-5e5a1b94db8b4cb035c467fd	306	2	0	0	2	Cutc0d27946c86f446c0b7783a6.lean	
+L-goldbach-cut-ac0ba378244c29a0bbc6c229	306	2	0	0	2	Cutd890bc215b2b656603417a0a.lean	
+L-goldbach-cut-0d2e6d8fd3e18d583d02444d	303	2	0	0	2	Cut5886f87cdf5f4078b4d0e84e.lean	
+L-goldbach-cut-a5b2b706fd37cedd05342fc3	303	2	0	0	2	Cutd081f186d6f16d57f9304498.lean	
+L-goldbach-cut-1a00bf53f5a718cade627b4b	302	2	0	0	2	Cut4ce3e716faf2398e34224b78.lean	
+L-goldbach-cut-0e3188b4178e3ab5f5cb9b9e	302	2	0	0	2	Cut71cf6e9e49954800b07ca578.lean	
+L-goldbach-cut-a278927a04a0f894ec41393e	298	2	0	0	2	Cut6c8b667c873a9120f6cd80e3.lean	
+L-goldbach-cut-64287feb30ec46d7666da762	296	2	0	0	2	Cut2647e433b90307f5c4163b19.lean	
+L-goldbach-cut-8a134f5e610b68feac708f69	293	2	0	0	2	Cut91787d09909cd3596d714cdd.lean	
+L-goldbach-cut-528fb99164e38a830c317a16	293	2	0	0	2	Cutba6f6dd223259d4736120540.lean	
+L-goldbach-cut-a50ccc9ce378567b79c577f6	288	2	0	0	2	Cut02a51192c860a975315f60ba.lean	
+L-goldbach-cut-2fc13ff835ae24e91955c291	288	2	0	0	2	Cut0bf3a7fd85baf50558d875ce.lean	
+L-goldbach-cut-4f6ba66e12e793b333a57ff2	288	2	0	0	2	Cut11b342cce585d3d3fd497329.lean	
+L-goldbach-cut-2849aa4dee3ad31925618bd9	288	2	0	0	2	Cut1a7876bd3ec99a06a8824a62.lean	
+L-goldbach-cut-de67ca17a3701bf360224c4c	288	2	0	0	2	Cut4da9c91e5a3e19bc7249a345.lean	
+L-goldbach-cut-71df45848647d9192117ae93	288	2	0	0	2	Cuta8908364f1a56260680a7ab4.lean	
+L-goldbach-cut-f75e3abab42a3088dd3b7aa6	281	2	0	0	2	Cuta7697c8794dbab3ea2a0f669.lean	
+L-goldbach-cut-b8f4277aa7b4d9598dd60579	279	2	0	0	2	Cut4da647f7cd7801087da69eef.lean	
+L-goldbach-cut-3a99c7ae30f0eacc84ffae35	279	2	0	0	2	Cutb1abc37d8ceb40766c699167.lean	
+L-goldbach-cut-8b8d13cc21972c8e848bf860	278	2	0	0	2	Cut0b4373de4d017b7e5cf63960.lean	
+L-goldbach-cut-76ec078e8f5f95d118c0f45f	278	2	0	0	2	Cut74d7deda7531e8b32a7183fe.lean	
+L-goldbach-cut-35367600d00bd4ca195f37ae	277	2	0	0	2	Cut0521dad7ffb2872eb8cff194.lean	
+L-goldbach-cut-9b58909b0cc0355b55f4289e	277	2	0	0	2	Cutcf898ff546b1c00d5db6832d.lean	
+L-goldbach-cut-c984750b9ad88b3a887fe5b2	274	2	0	0	2	Cut04c948a2d22f60c693e7b75b.lean	
+L-goldbach-cut-7287e468385324bfd8522a28	274	2	0	0	2	Cut1db8f453fb140af58e19561b.lean	
+L-goldbach-cut-ebd0f6654e60d89da6c6c0f7	274	2	0	0	2	Cutcb411d64dfa1db880a062491.lean	
+L-goldbach-cut-70ad4bb0ba5d935d28a8b871	272	2	0	0	2	Cut0535f9420148ea0e4c3be85c.lean	
+L-goldbach-cut-ac9a620ef14beaa527014cf5	272	2	0	0	2	Cutaf10d9f883731d11edc46e50.lean	
+L-goldbach-cut-d3819d2b7efb772f05a87922	269	2	0	0	2	Cut2ef3405e603aec6fc0f095ff.lean	
+L-goldbach-cut-3be5038cd0494455bbfe6a69	264	2	0	0	2	Cut3ee67a6378382916f5e0b853.lean	
+L-goldbach-cut-c45444cc2cec5e1d614158c0	262	2	0	0	2	Cut820fa0a5d7ec4807b5918acc.lean	
+L-goldbach-cut-4852f9188fd05dfe6564b445	261	2	0	0	2	Cut7f07bc916ba539644b7ffb67.lean	
+L-goldbach-cut-10b256d6380f10199ff91240	260	2	0	0	2	Cut25552c1cc2a4557273c65242.lean	
+L-goldbach-cut-6750a3dceebf4bc19e90cfd4	259	2	0	0	2	Cut2084ce6fad20276605c74661.lean	
+L-goldbach-cut-3b1da699392fd1e9255d7c9c	256	2	0	0	2	Cut80ee82b6aa1c025027bc0f31.lean	
+L-goldbach-cut-b8a8850df22ecf689ecca274	254	2	0	0	2	Cut024c6a8d5a698d14b77e3d9c.lean	
+L-goldbach-cut-e69fdb39f11372617701caed	254	2	0	0	2	Cutd766edbcb9ffccf83928a215.lean	
+L-goldbach-cut-a4d516a3a6c7ef90a2f3b5b7	250	2	0	0	2	Cut378c98542e4be1073f37a185.lean	
+L-goldbach-cut-6693a3b355474bb3c97a7dbb	250	2	0	0	2	Cute54528f20e9b37cd62a4db96.lean	
+L-goldbach-cut-149f467c1ed4e5689b31d0da	249	2	0	0	2	Cut1cec70eadb3c99d586bd595a.lean	
+L-goldbach-cut-e5d01709742f0d995969ed2a	249	2	0	0	2	Cut7bd27bfc697cdb58cea66fdd.lean	
+L-goldbach-cut-100ecdc67cb82f1c5aa88ff2	248	2	0	0	2	Cut24b17e60045f7e2827306ce4.lean	
+L-goldbach-cut-240a83d65414bb88659e839f	246	2	0	0	2	Cut5ef8a689d22b971864305bed.lean	
+L-goldbach-cut-ce5a87307131e600322e7ba4	245	2	0	0	2	Cut229267ecc649190119517228.lean	
+L-goldbach-cut-e1640339741d868d61651d3c	244	2	0	0	2	Cut2ad87f5b2ce9e59021c49f54.lean	
+L-goldbach-cut-852027f283f3bef1872f4fec	244	2	0	0	2	Cut81d847b856564076db0ef53c.lean	
+L-goldbach-cut-1bb7e8435b68257f2fe7182e	244	2	0	0	2	Cutcf45974202a7793a6b4e0fc0.lean	
+L-goldbach-cut-b8b62666be0a70f4c0439692	244	2	0	0	2	Cutd141fa6cd13d2889adf10603.lean	
+L-goldbach-cut-e8cae651a48048795159623f	243	2	0	0	2	Cut9f61844e6a4b346ce2b3d1f0.lean	
+L-goldbach-cut-474cb6da608c4447edb68643	239	2	0	0	2	Cut88c79d5d27e8eda800657318.lean	
+L-goldbach-cut-d678127f8b6e9b977e2a4ce5	237	2	0	0	2	Cutf56dc7bdd2e0288a0eb7886c.lean	
+L-goldbach-cut-e62fa6098059cb6a4d7e7975	235	2	0	0	2	Cut90aaaa2820ca98ca90792b99.lean	
+L-goldbach-cut-d553c5e489b135db6cb1dc5b	234	2	0	0	2	Cut71cf469aae98980f705a8f82.lean	
+L-goldbach-cut-ed9b5c67e73e3473b8cd9e06	231	2	0	0	2	Cutc75f50dbde106b9f31a1944a.lean	
+L-goldbach-cut-dac197d9205c2992cedae45d	230	2	0	0	2	Cut6ab1e9111f72b1a573bf51fe.lean	
+L-goldbach-cut-6a69a591a70543aba2fd6a0e	228	2	0	0	2	Cut690246e4e5cb2421b8f71e55.lean	
+L-goldbach-cut-75073aeec8255aa9da2bd567	228	2	0	0	2	Cuta68ba429ad1757c9b4b305bd.lean	
+L-goldbach-cut-acd9a4786a528a15f9d1673a	227	2	0	0	2	Cuta7d56a4586bf3bba4030b1ac.lean	
+L-goldbach-cut-1237ef4b01e4e1d51b71f01b	225	2	0	0	2	Cut6634b70638b891ed189609aa.lean	
+L-goldbach-cut-63daabae123d51b284d2d8e1	220	2	0	0	2	Cut3664b3c0d7a5dbbc379f77fc.lean	
+L-goldbach-cut-5e9f8a8dd0dc91001a5656ec	249	4	1	0	3	Cut56cb8512660cc5540d0909c9.lean	
+L-goldbach-cut-e72b4ebe50ae27040ff9898f	236	4	1	0	3	Cutf15f641379a616d2f65ea30d.lean	
+L-goldbach-cut-792bba92cd6ba2aa675ab0a4	787	3	0	0	3	Cut99248ffa3da2096797b9c5b4.lean	
+L-goldbach-cut-0f17fbe8fbeed7d7c45b05c1	760	3	0	0	3	Cut48dde01408b91b99edae7cf7.lean	
+L-goldbach-cut-785caaca7b618816f35d1354	692	3	0	0	3	Cut62dde253922ddb50d287cfcf.lean	
+L-goldbach-cut-35d05a47eb26f61a1d223d68	687	3	0	0	3	Cut7ae81d2aa6982222a5970ece.lean	
+L-goldbach-cut-b9dbb5de436a0862e7249fdd	684	3	0	0	3	Cut0e0efb12d8761a7976448457.lean	
+L-goldbach-cut-1e05ee16f5cfdc2abf090622	671	3	0	0	3	Cut52c3d38b630a2bc1734688f4.lean	
+L-goldbach-cut-751981d20feb3ae25398cb5b	658	3	0	0	3	Cut4f85cc240b77f247806630b1.lean	
+L-goldbach-cut-e22c4f20618cd15feed93ada	650	3	0	0	3	Cut334129f2a3f7d2822589e56f.lean	
+L-goldbach-cut-5210be5308d7c1d5fd322705	640	3	0	0	3	Cut7031d6237ae4159fe2d62fca.lean	
+L-goldbach-cut-f3b8295147feeadf4ba8e477	640	3	0	0	3	Cutd8305b1c490f352e7e58aa66.lean	
+L-goldbach-cut-f00bacf4037ddbe4a99d60e0	633	3	0	0	3	Cut048ec6a329de7453fbbef661.lean	
+L-goldbach-cut-9c584de426167ba85b0caf59	552	3	0	0	3	Cut8495cb914bc15f7002c65e92.lean	
+L-goldbach-cut-8f6e6732ce75849a124cdc91	543	3	0	0	3	Cut2a1ee98e2e601d5ecd9a4eda.lean	
+L-goldbach-cut-05b3f6d34a1ddc7c738ba746	537	3	0	0	3	Cut625e1ea27c62633d3eaf5975.lean	
+L-goldbach-cut-ecc49321b47da9fbbe2a2b95	530	3	0	0	3	Cut58ca4ad8fdff53030ef36c23.lean	
+L-goldbach-cut-f76b5d2597727a3b925b510d	515	3	0	0	3	Cut1d8c57ce94709ad01da313ba.lean	
+L-goldbach-cut-248194d4c36d62c3292a3fab	512	3	0	0	3	Cut047601a70fa4028687e6b91c.lean	
+L-goldbach-cut-cfaea52227b74adf9a50171d	497	3	0	0	3	Cut1d4ff33f7557b9d3052e9548.lean	
+L-goldbach-cut-84f7772f77fd67d3598d7473	496	3	0	0	3	Cut31ee6ee9c08fa75558aca35e.lean	
+L-goldbach-cut-df58224bc1b9a5e339de53aa	485	3	0	0	3	Cut2ea528cbb5078355093960c4.lean	
+L-goldbach-cut-f3c9e3cfb409418b8fea0d15	477	3	0	0	3	Cutf52b1836598c596f8ddb1b55.lean	
+L-goldbach-cut-0c7c576ff848551d1bf84f5a	443	3	0	0	3	Cut59e2a0ffb9cc25e72f0e863b.lean	
+L-goldbach-cut-923776c71b1bc5546c2327da	397	3	0	0	3	Cutb6408386e4c13fb56ef22497.lean	
+L-goldbach-cut-b6ae12e39c90361601d9cbc3	395	3	0	0	3	Cut137d4fdf5e11f2ddadd84943.lean	
+L-goldbach-cut-ca9714688ff12ce532bcaf58	386	3	0	0	3	Cut128d375cbbf1c1164d03bd26.lean	
+L-goldbach-cut-52edcf1dca22b6c58a1ac931	375	3	0	0	3	Cutcbd995ca271d2968fc53f02f.lean	
+L-goldbach-cut-ea8e5e1c0a37f9163d44007c	361	3	0	0	3	Cutdd3b274003b2b1fb9686a751.lean	
+L-goldbach-cut-90f22efdc2b5d2c3a123c651	354	3	0	0	3	Cut18999c9093bfcf7d231b4847.lean	
+L-goldbach-cut-3966b605fc7764281ed8e287	351	3	0	0	3	Cutbf2d02eaa5be3fbdd3353c0d.lean	
+L-goldbach-cut-09d9c14f88b22493d58182be	345	3	0	0	3	Cut6a089918130499e583f55044.lean	
+L-goldbach-cut-7beeddf299b6c1a134d9ee3f	340	3	0	0	3	Cut5b21eef6b962f6966d43a57f.lean	
+L-goldbach-cut-26b6cafdb6d41fa76cbd3c17	337	3	0	0	3	Cut0fc625cdbbf23000954cc8be.lean	
+L-goldbach-cut-5ee239bbc22645370cd2ebee	337	3	0	0	3	Cut2df85a62abd9391501d3acb1.lean	
+L-goldbach-cut-b3a0b2c9e9f2a81af9c56ab6	336	3	0	0	3	Cut59f9e7de6e173d3f2c1a908b.lean	
+L-goldbach-cut-ccc77366a7738e33fe14f95c	331	3	0	0	3	Cut0a884967639b771d540404b2.lean	
+L-goldbach-cut-bf922ebd830606256cf28cb4	328	3	0	0	3	Cut03602d0717ab9f49e013836a.lean	
+L-goldbach-cut-7a29f3410b41a14bb6f83d06	327	3	0	0	3	Cutc25c36fd177071388695c8a6.lean	
+L-goldbach-cut-6924b3ef3fd2850648110460	323	3	0	0	3	Cut0ba33ae8197f912fe03f63e3.lean	
+L-goldbach-cut-6cc45a99c22ef7553891b682	312	3	0	0	3	Cut33fd694843685315db542690.lean	
+L-goldbach-cut-e7ca1fb8874d544a4dd69907	303	3	0	0	3	Cut234136eddf8c3d86b55aec51.lean	
+L-goldbach-cut-4a04ccb9f28d4ad2ad9e846c	294	3	0	0	3	Cut8f1f3891c6ec5a00f9cabb6e.lean	
+L-goldbach-cut-1050b20c7566b256e92f6c34	279	3	0	0	3	Cut6ca386aa859213d743243cff.lean	
+L-goldbach-cut-1ff972d9f61119941f198520	277	3	0	0	3	Cuta490c0aff63ad1c67964ea37.lean	
+L-goldbach-cut-95468217d652731da2c29b74	270	3	0	0	3	Cut3a673901d7adf3f74794b320.lean	
+L-goldbach-cut-192406f4b7bab180ea134527	261	3	0	0	3	Cut4637f5cc7cd5cf4c2c11ecb0.lean	
+L-goldbach-cut-500ad90de54cd094869c6a59	247	3	0	0	3	Cut0b2361b1e78a0dd509232ee1.lean	
+L-goldbach-cut-f43cf436fb2466e130d05cd6	231	3	0	0	3	Cut26b14060af446bfd5dd6b9f9.lean	
+L-goldbach-cut-46252a8123dedd6190c1fed4	228	3	0	0	3	Cut3d5a2bef4baee2144f7e588d.lean	
+L-goldbach-cut-c9e7e6885a7e295266f5a8f2	677	4	0	0	4	Cut45c0152fe54c091416fad3ae.lean	
+L-goldbach-cut-0433b1bd403dfca28b163a14	533	4	0	0	4	Cut396f8e9967af7d3c34a6800f.lean	
+L-goldbach-cut-1a48fa1ee6c0b5b7e670fcb6	378	4	0	0	4	Cuta91b6fe5fcedab18cbfc351c.lean	
+L-goldbach-cut-076ed9f6d1b23a7d87d06167	348	4	0	0	4	Cut81119fc95089259e746a5d84.lean	
+L-goldbach-cut-913e3e1bdaccb4eacdd208cc	345	4	0	0	4	Cut71186b127d9eb7cef1cf17ca.lean	
+L-goldbach-cut-50c5e9cdd38f280a0898a66f	342	4	0	0	4	Cut63fc1cb4561e3e1fcf2d71ff.lean	
+L-goldbach-cut-45c1ad3db6d7ff112ff7b379	339	4	0	0	4	Cut6795277688423eaf9a73fe9a.lean	
+L-goldbach-cut-f849e9453b5612ed7e12dc8e	321	4	0	0	4	Cute683ce7a59f46c2965a96e8d.lean	
+L-goldbach-cut-7d04a6b41b8702da8dbd47c5	313	4	0	0	4	Cut3e2679c4504fdba23149b2d9.lean	

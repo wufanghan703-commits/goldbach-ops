@@ -1,0 +1,1688 @@
+{
+ "files": 1412,
+ "ok": 1076,
+ "mismatch": [
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task00c3cdebae46f5579885803c.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task00db8b6572efde795db0e01c.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 (b k n : \u2115), 2 \u2264 b \u2192 (\u2211 i : Fin k, ((n/b^(i:\u2115)) % b)*b^(i:\u2115)) = n % b^k)"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task02ad1e153bfc3dcd95fd7a25.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task05915121cd3a5c11683aeef3.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115),   (1 : \u2115) \u2264 x1 \u2192     have x3 : Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task05a24032f4d0a2aeab14a66c.lean",
+   "binder_prefix": "",
+   "type_head": "let Q"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task0614e32929d2ae21b7ab9593.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task063e90ebf2c8d027ddd823d2.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115) (x2 : \u211d), (0 : \u211d) < x2 \u2192 \u2200 (x4 : \u2115), \u2203 (x5 : \u211d), (0 : \u211d) < x5 \u2227 \u2203 (x6 : \u2115), \u2200 (x7 x8 : \u2115), x6 \u2264 x7 \u2192 x8 \u2264 x7 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task0681b470843917324fcfb455.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (3 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task07ab6965c6fa094ee0ed41b4.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u211d), (0 : \u211d) < x1 \u2192 \u2203 (x3 : \u2115), \u2200 (x4 x5 : \u2115), x3 \u2264 x4 \u2192 (2 : \u2115) \u2264 x4 \u2192 (Even x4) \u2192 \u2200 (x8 : \u2124) (x9 : \u211d), (0 : \u2115) "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task07f6d43ee2e736458693f2e5.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task0823cd5c4aa18546cf1e84a5.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task0895ab97f10e62c9db23a046.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115 \u2192 \u2115 \u2192 \u2124 \u2192 (\u2115 \u2192 \u211d) \u2192 (\u2115 \u2192 \u211d) \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task08edea89fbe5455afb739a8c.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115 \u2192 NNReal"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task0a5000bcd105806153d05244.lean",
+   "binder_prefix": "",
+   "type_head": "\u2203 (x1 : \u2115),   \u2200 (x2 : \u2115),     x1 \u2264 x2 \u2192       have x4 : \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task0a781acb8e04963a83e9cb15.lean",
+   "binder_prefix": "",
+   "type_head": "let C"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task0ac78d65246190a40ed2bdf5.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task0c19fb0ae51c94c6eb54f174.lean",
+   "binder_prefix": "(hRH : RiemannHypothesis)",
+   "type_head": "\u2203 c : \u211d, 0 < c \u2227 \u2200 x : \u211d, 1100000000000000000 \u2264 x \u2192\n      1 + \u230ac*(Real.log x)^2\u230b\u208a \u2264 ((Finset.Ioc \u230ax\u230b\u208a \u230ax+123*(Real.log x"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task0d103f7613c56f2a65585c63.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task0d38d4cca9a3c3d008b0eb8f.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task0da205d08040825cc9f059b9.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task0dbbb9f3f5f0823c460d24ee.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (4 : \u2115) \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task0e0ffd30f142132aba264387.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u211d),   (0 : \u211d) < x1 \u2192     \u2203 (x3 : \u2115),       \u2200 (x4 : \u2115),         x3 \u2264 x4 \u2192           Even x4 \u2192             have x7"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task0e20cec561428d099e05d319.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : (\u2115 \u2192 Bool) \u2192 \u2115 \u2192 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task0f7a709a087bc2510a63cad0.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task0ff5d5a55397be11ac532f50.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact \u2200 (U A : Finset \u2115) (G : \u2115 \u2192 Finset \u2115) (j : \u2115), (\u2200 n \u2208 U, G n \u2286 A) \u2192\n    (\u2211 n \u2208 U, (G n).card.cho"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task1084863623350a132b92de9d.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task10920bc89bb0d301acd14d23.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u211d \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task10b86040b7f5796cc8c8e536.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 (x1 : \u2115) [x2 : NeZero x1] (x3 : DirichletCharacter \u2102 x1) (x4 : \u2102), (1 / 2 : \u211d) < x4.re \u2192 x3 \u2260 (1 : DirichletCharacter"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task116181315c3ea7eac70472d0.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 (x1 : \u2115) [x2 : NeZero x1] (x3 : DirichletCharacter \u2102 x1) (x4 : \u2102), (1 / 2 : \u211d) < x4.re \u2192 x3 \u2260 (1 : DirichletCharacter"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task1181504451851151c09a4be6.lean",
+   "binder_prefix": "",
+   "type_head": "\u2203 (x1 : \u2115),   \u2200 x2 \u2265 x1,     have x4 : \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task11e01abac9066456c4e66a67.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task13ce4b5b8c1650e808207014.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115),   ((2 : \u2115) ^ (13 : \u2115) - (2 : \u2115)) * (2 : \u2115) ^ (61 : \u2115) + (4 : \u2115) * (10 : \u2115) ^ (18 : \u2115) < x1 \u2192     \u2200 (x3 : \u2115 \u2192"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task14686583dc5cd67b36bfa644.lean",
+   "binder_prefix": "",
+   "type_head": "(\nhave x1 : \u211d \u2192 \u211d \u2192 Prop := fun (x1 x2 : \u211d) => x1 \u2264 x2 \u2227 (74475237 : \u211d) \u2264 (-1448175 : \u211d) * x1 + (38311375 : \u211d) * x2\n    "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task15427979739773da697a0459.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  let S := fun (f : \u2115 \u2192 \u2124) (A : Finset \u2115) (t : \u211d) => \u2211 j : (\u21a5A), Complex.exp (2*(Real.pi:\u2102)*Complex.I*(f"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task1559a0531ab98e6c76942c1a.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact \u2200 b k j : \u2115, 2 \u2264 b \u2192 \u2200 R : Finset \u2115,\n    let S := (Finset.range (b^k)).filter (fun n : \u2115 => (\u2200 i"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task157fc25fe6d5e12bf37fe630.lean",
+   "binder_prefix": "",
+   "type_head": "\u2203 (x1 : \u211d),\n      (0 : \u211d) < x1 \u2227\n        \u2203 (x2 : \u2115),\n          \u2200 (x3 : \u2115),\n            x2 \u2264 x3 \u2192\n              have x5 :"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task177823942a7e891071820aa8.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (4 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task17a78f24710ba10f4c21a84c.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task17d79fa0f10c162cfe16e5a2.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : Polynomial \u2124 \u2192 Finset \u2115 \u2192 \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task17df1500af625b0fc7fa633c.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (4 : \u2115) \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task1863a31509e6fdf4c039da96.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task18e52fc2df7589fa986d789e.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task1a1dc8743c14ad49a610b0f7.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task1a86964ca0d91b39fde62361.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115),   Odd x1 \u2192     \u2200 (x3 : \u2115 \u2192 \u2115 \u2192 \u211d),       have x4 : Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task1a8aa0206aba2aaafc6f8c68.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task1c5a33a3bf44e6dc9ea32f2a.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task1c9c8f4656a6ef1b0188d442.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u211d),   (0 : \u211d) < x1 \u2192     \u2203 (x3 : \u2115),       \u2200 (x4 : \u2115),         x3 \u2264 x4 \u2192           have x6 : \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task1ce5ab136cc8c75eee665ab9.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 (x1 x2 x3 : \u2115)\n      (x4 : Finset ((Fin x1 \u00d7 Fin (4 : \u2115)) \u00d7 (Fin x1 \u00d7 Fin (4 : \u2115)) \u00d7 Fin x1 \u00d7 Fin (4 : \u2115))),\n      (\u2211"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task1d8ecf60af75bcf6d8d03bd6.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u211d \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task1dbfc0f70ab5cdd3925e28f9.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2124 \u2192 \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task1eb143648c5addc338c27d10.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (4 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         (1 : \u211d) \u2264 x3 \u2192           "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task1eb9e668bc318c4ff98e0941.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (4 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         (3 : \u211d) \u2264 x3 \u2192           "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task1ee222afe0e4dd58c9031929.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u211d),   (0 : \u211d) < x1 \u2192     \u2203 (x3 : \u211d) (x4 : \u2115),       (0 : \u211d) < x3 \u2227         \u2200 x5 \u2265 x4,           Even x5 \u2192       "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task200cb2ac309d434301f1b1c2.lean",
+   "binder_prefix": "",
+   "type_head": "(let R : Finset \u2115 := {4,10,16,22,28,40}\n  \u2200 n : \u2115, (n % 6=4 \u2227 (\u2203 a b : \u2115, a<91 \u2227 b<91 \u2227 (a*(a+2)*b*(b+2)).Coprime 91 \u2227 ("
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task219e6612ca4119f0bda0353c.lean",
+   "binder_prefix": "",
+   "type_head": "\u2203 (c : \u211d), (0 : \u211d) < c \u2227 \u2203 (T : \u2115), \u2200 (X H : \u2115),\n      T \u2264 X \u2192 X ^ (3 : \u2115) \u2264 H ^ (5 : \u2115) \u2192 H \u2264 X \u2192\n      have B : Finset"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task21f793debef9ee1bc6c7279b.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u211d),   (0 : \u211d) < x1 \u2192     \u2203 (x3 : \u2115),       \u2200 (x4 : \u2115),         x3 \u2264 x4 \u2192           Even x4 \u2192             x4 \u2264 (1"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task22a1f2e8c464aa2148d56f42.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact \u2200 (N : \u2115) (w : \u2115 \u2192 Polynomial \u2115),\n    let S := (Finset.range (N+1)).filter (fun p : \u2115 => Nat.Pri"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task22d76832486e72da8ca0103d.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115),   (1 : \u2115) \u2264 x1 \u2192     have x3 : Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task22f2bcf29ec7f15bea30cb70.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task23a5382105584658b7d20d80.lean",
+   "binder_prefix": "",
+   "type_head": "let x1 : \u2115 \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task24006b21be8e2d5c1a1cffab.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task2648c5451231c368b3124e92.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  let e := fun (n : \u2115) (t : \u211d) => Complex.exp (2*(Real.pi:\u2102)*Complex.I*(n:\u2102)*(t:\u2102))\n  exact \u2200 (A : Finse"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task27a5870a585f302e8f88a653.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 n : \u2115, 16384 \u2264 n \u2192\n      let k"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task27ab5b2b9d49a428d2d4d938.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task291ed25a8d627cb4a9346bdd.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task294c6326d452dc4491628bac.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task29b8bb2aa376cb5aa234a647.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact \u2200 (X : \u2115) (P : \u2115 \u2192 Bool), ((Finset.Icc 1 X).filter (fun t => P (t^2) = true)).card =\n    ((Finse"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task29f5ef5f8abe04294aafe0d3.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 x \u03b4 : \u211d, 100 \u2264 x \u2192 0 < \u03b4 \u2192 \u03b4 \u2264 1/100 \u2192 \u03b4*x \u2264 1 \u2192\n    (intervalIntegral (fun y : \u211d => (Chebyshev.theta ((1+\u03b4)*y)-Chebys"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task29fa2aa6b48b75de06bb2b25.lean",
+   "binder_prefix": "",
+   "type_head": "SqrtArcModelProof29fa.SqrtArcSignedTransfer.ModelFloorChild"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task2bee1c53ec5b037458176b8e.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  let e := fun (n : \u2115) (t : \u211d) => Complex.exp (2*(Real.pi:\u2102)*Complex.I*(n:\u2102)*(t:\u2102))\n  exact \u2200 (b k : \u2115) "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task2cd45dcb6a324c35c44bc6fc.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 (x : \u211d) (d a : \u2115), 100 \u2264 x \u2192 Real.sqrt x \u2264 (d:\u211d) \u2192 |(\u2211 n \u2208 (Finset.Icc 1 \u230ax\u230b\u208a).filter (fun n => Nat.ModEq d n a), Ari"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task2d4f89f7c7714c9e23bdd031.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115),   (2 : \u2115) \u2264 x1 \u2192     \u2200 x3 \u2286 Finset.range x1,       (3 : \u2115) \u2264 x3.card \u2192         \u2203 (x6 : \u211d) (x7 : \u211d),         "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task2db010e00ef45789cff35e1c.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact let ch := fun p : \u2115 => Nat.Prime p \u2227 (p+2).primeFactorsList.length \u2264 2\n    let K := fun (d a b k"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task2dc4b5f9890280061cc36df1.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Set \u211d) (x2 x3 : \u211d \u2192 \u2102) (x4 x5 : \u211d),   MeasurableSet x1 \u2192     Continuous x2 \u2192       Continuous x3 \u2192         (0 : "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task2e6dd612fdda65b7d972db86.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task2fa8e1f8e5fd2339118b30ff.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115),   ((2 : \u2115) ^ (13 : \u2115) - (2 : \u2115)) * (2 : \u2115) ^ (61 : \u2115) + (4 : \u2115) * (10 : \u2115) ^ (18 : \u2115) < x1 \u2192     have x3 : \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task2ff5399b16198803bc5db1c5.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task317bc08cbd7d4dec980e47a4.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task31a9fa3adc97fb78230396b7.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u211d \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task38238f533dbde388d73ff32a.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task384f96fed86c001313e32e28.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task395ba02c0b7383d46aab4a6b.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact \u2200 (L U d c : \u2115) (P : \u2115 \u2192 Bool), 0<d \u2192 c<d \u2192\n    ((Finset.Icc L U).filter (fun n => n % d=c \u2227 P ("
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task3aa06f86f112c6f02b9a2720.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (4 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task3abe2db85b4f6cd8e97a40fa.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task3e6fe1ef52d3de5393fb6ab7.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task3f7740b50f49b8aa73c1bee4.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115 \u00d7 \u2115 \u2192 \u2115 \u00d7 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task3fd0aad5ab60a15c630d6a73.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task3fe8f4b6a312c7250b2be3b3.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task40761de5724ae4e06f711dd6.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 x : \u211d, 1000000000000 < x \u2192 x < 1100000000000000000 \u2192\n    \u2200 y : \u211d, 0 \u2264 y \u2192 y \u2264 Real.sqrt x*((Real.log x)^2/12+17) \u2192\n   "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task42af59721c45a39c8d489810.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task43489c2ee0c8528d8fc7627d.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task43c036214921c6261411cfaf.lean",
+   "binder_prefix": "",
+   "type_head": "((\u2200 (x1 : \u2115) [x2 : NeZero x1] (x3 : DirichletCharacter \u2102 x1) (x4 : \u2102), (1 / 2 : \u211d) < x4.re \u2192 x3 \u2260 (1 : DirichletCharacte"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4422797eda2669b8e935f87e.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact (\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4496d411004e70e6e084ab9b.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 \u03b4 : \u211d, 0<\u03b4 \u2192 \u03b4<1 \u2192 \u2203 T : \u2115, \u2200 w H N : \u2115, T\u2264w \u2192 1\u2264w \u2192 w\u2264H \u2192 H\u2264w^3 \u2192 N*w\u22643*H \u2192\n    (N:\u211d)*(w:\u211d)^(1-\u03b4) \u2264 (H:\u211d)^(1-\u03b4/4))"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4512d8b138116b8d04f0f5b0.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task47675fdf04f5f6b9e0847c8c.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u211d),   (0 : \u211d) < x1 \u2192     \u2200 (x3 : \u2115),       \u2203 (x4 : \u2115),         \u2200 (x5 x6 : \u2115) (x7 : \u2124) (x8 : \u211d),           x4 \u2264 x"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4768a1cfa8fb195cf3bb8835.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : Polynomial \u2124 \u2192 Finset \u2115 \u2192 \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task48dc76ddc52c53e60a3abeb6.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (3 : \u2115) \u2264 x1.natDegree \u2192     x1.natDegree \u2260 (3 : \u2115) \u2192       \u2200 (x4 : \u211d),         (1 : \u211d) < x4 \u2192 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task49373b60056438f6ecb9e560.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4947109f8f5a65f73f4f20de.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact \u2200 (S : Finset \u2115) (n : \u2115),\n    0 < ((\u2211 p \u2208 S, Polynomial.monomial (p+2) (1:\u2115))^2).coeff (n+4) \u2194 \u2203"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task499aafec0108780dbe144c35.lean",
+   "binder_prefix": "",
+   "type_head": "(let ch := fun p : \u2115 => Nat.Prime p \u2227 (p+2).primeFactorsList.length \u2264 2\n  \u2200 t : \u2115, 1 \u2264 t \u2192 (ch (6*t^2+1) \u2194 (t^2=1 \u2228 3\u2223t^"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task49b3e892f39f28b7db4f96d1.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : (\u2115 \u2192 \u2115 \u2192 \u211d) \u2192 \u2115 \u2192 \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task49bb68140c74b1acd0c4723f.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  let S := fun (P : Polynomial \u2124) (A : Finset \u2115) (t : \u211d) => \u2211 j : (\u21a5A), Complex.exp (2*(Real.pi:\u2102)*Compl"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4a7a7ed23e0892ad89052d85.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4b2a98fece1e6c5bc9f57768.lean",
+   "binder_prefix": "",
+   "type_head": "\u2203 (x1 : \u2115),   \u2200 x2 \u2265 x1,     x2 \u2264 (10 : \u2115) ^ (12 : \u2115) \u2192       have x5 : \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4b8e16fbfec01f662d32d918.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4bdabed8fa607625bcad4247.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (3 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4caf154e7615e8c72f7e491a.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     \u2200 (x3 : \u2115),       (2 : \u2115) \u2264 x3 \u2192         \u2200 x5 \u2286 Finset.Icc (1 : \u2115)"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4d282a1201f9723a6d3bd6b7.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     \u2200 (x3 : \u211d),       (1 : \u211d) < x3 \u2192         (0 : \u211d) < x3 \u2192           "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4d7b04832d9857dba5e25f27.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 (b k : \u2115), 2 \u2264 b \u2192 \u2200 w : Fin k \u2192 \u2115, (\u2200 i, w i < b) \u2192\n    let n := \u2211 i : Fin k, w i*b^(i:\u2115)\n    n < b^k \u2227 \u2200 i : Fin k,"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4da991ae124aca2ef10ba6da.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  exact let allowed := fun M r : \u2124 =>\n      (M % 6=0 \u2227 (r=1 \u2228 r=5)) \u2228 (M % 6=3 \u2227 (r=2 \u2228 r=4)) \u2228\n      ((M % 6=1 \u2228 M "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4dea39d33bc3f5f689059d24.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115),   ((2 : \u2115) ^ (13 : \u2115) - (2 : \u2115)) * (2 : \u2115) ^ (61 : \u2115) + (4 : \u2115) * (10 : \u2115) ^ (18 : \u2115) < x1 \u2192     Even x1 \u2192  "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4ed43e9a89204f58f637d0d9.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4f500474d2e0a6b826ef24b4.lean",
+   "binder_prefix": "",
+   "type_head": "let x1 : \u2115 \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4f8b85a95a59cdbe85e1310e.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4f94483b395cb9bff7594f6e.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact \u2200 (X Y : \u2115) (R : Finset \u2115) (P : \u2115 \u2192 Bool), R \u2286 Finset.range 42 \u2192\n    ((Finset.Icc X Y).filter (f"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task4f9d0e79ce1cefae23d1c524.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task506c39f990d3ef8b4c5d7ccb.lean",
+   "binder_prefix": "",
+   "type_head": "(\nhave x1 : \u211d \u2192 \u211d \u2192 Prop := fun a b => a \u2264 b \u2227 (74475237 : \u211d) \u2264 -1448175 * a + 38311375 * b; have x2 : \u211d \u2192 \u211d \u2192 Prop := f"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task507099fd4dd83106740a48d6.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (d : \u2115), 2 \u2264 d \u2192 \u2200 A \u2286 Finset.range d, \u2200 (L : \u2115) (E : Finset \u2115),\n      let palindromes"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task51c90ad3e46ae7517e6a5b74.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task528a16117384bbabccd60285.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 x : \u211d, (10 : \u211d)^12 \u2264 x \u2192\n    (105 : \u211d) * Real.log x \u2264 x / (10080 * Real.log x)"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task52931894e680b8bf3e89956e.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115) (x2 x3 : \u2115 \u2192 \u211d),   have x4 : \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task53315ea94d81272b7a2b7e5e.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2203 (x1 : \u2115), \u2200 x2 \u2265 x1,\n      have x4 : \u2115 \u2192 Finset \u2115 := fun (x4 : \u2115) => {x5 \u2208 Finset.range (x4 + (1 : \u2115)) | Nat.Prime x5"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task536589501644d555d53c92be.lean",
+   "binder_prefix": "",
+   "type_head": "\u2203 (x1 : \u211d),   (0 : \u211d) < x1 \u2227     \u2200 (x2 : \u211d),       x1 \u2264 x2 \u2192         \u2203 (x4 : \u211d),           (0 : \u211d) < x4 \u2227             \u2200\u1da0"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task55ca555399b62eda03aa00dc.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 X H : \u2115, let w := X.sqrt\n  4\u2264w \u2192 X\u2264H^2 \u2192 H\u2264X \u2192 w\u2264H \u2227 H\u2264w^3 \u2227 (Finset.Icc (X/w) ((X+H)/w)).card*w\u22643*H \u2227\n    \u2200 j \u2208 Fins"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task5713d8fdf26533553e0f361f.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task576a10e355807a21d644d668.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task5780099b411a3a1276ba6089.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u211d),   (0 : \u211d) < x1 \u2192     \u2203 (x3 : \u2115),       \u2200 x4 \u2265 x3,         x4 \u2264 (10 : \u2115) ^ (12 : \u2115) \u2192           Even x4 \u2192    "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task588ec683a63e78fb23171be6.lean",
+   "binder_prefix": "",
+   "type_head": "have x2 : \u2115 \u2192 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task58f4953ad4976e58146e42f4.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task5970cb6a3daf75e5dafe6da4.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 A : Finset \u2115,\n      let Q"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task5a1312f7a4c1411a90ba8b2a.lean",
+   "binder_prefix": "",
+   "type_head": "(have x1 : \u2115 \u2192 \u211d \u2192 \u2102 := fun (x1 : \u2115) (x2 : \u211d) => Complex.exp (\u2191((2 : \u211d) * Real.pi * (\u2191x1 * x2)) * Complex.I); \u2200 (x2 : \u2115)"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task5a193c106c66d53feba0dbf8.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task5a80f7a45f4ba773eda91883.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task5a863f2476d73dcdaf23e331.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u2115 \u2192 \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task5a8bb75bff7acd6f3d8b6d08.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (4 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task5aa871ac442c97a2fb9b9b80.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task5c514d8d7d64531c61763ac6.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task5d5d6bb0f5e12a37f6fe952b.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task5de7ebdd409fbbb607267ddb.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset (\u2115 \u00d7 \u2115) \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task5f859b375754df9a135c4965.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 \u03b5 : \u211d, 0<\u03b5 \u2192 \u2203 \u03b4 C : \u211d, 0<\u03b4 \u2227 \u03b4<1 \u2227 0<C \u2227 \u2203 T : \u2115, \u2200 X H : \u2115, T\u2264X \u2192 H\u2264X \u2192 (X:\u211d) \u2264 (H:\u211d)^2 \u2192 (({n : \u2115 | n \u2208 (Finset.Icc"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task5f8ff67b596f0651541b8a63.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (4 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (1 : \u211d) < x3 \u2192         (0 : \u211d) < x3 \u2192           "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task611994690935fa98938fe42c.lean",
+   "binder_prefix": "",
+   "type_head": "let x1 : Type"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task62d5ff312e34770dc228a989.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task635de7e970d4317c683e9899.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d \u2192 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task6398aebf7a13c30fcf5de89a.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115) (x2 : \u2124),   (0 : \u2115) < x1 \u2192     have x4 : \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task63be2b4e73f0e2c34dd495d0.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     (0 : \u2124) < x1.leadingCoeff \u2192       \u2200 (x4 : \u211d),         (0 : \u211d) < x4"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task6555cf31fc31a4ecb81e0c0a.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task65b5d299c3682c2cd448a204.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (3 : \u2115) \u2264 x1.natDegree \u2192     x1.natDegree \u2260 (3 : \u2115) \u2192       \u2200 (x4 : \u211d),         (0 : \u211d) < x4 \u2192 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task6714f23562a7153bc9829e85.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (3 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task673bebf596d3d1779153ab5a.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task6874b6e4af56e821e5cdbf8d.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u211d),   (0 : \u211d) < x1 \u2192     \u2200 (x3 : \u2115),       Even x3 \u2192         x3 \u2264 (10 : \u2115) ^ (12 : \u2115) \u2192           have x6 : \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task68b3cdaa0890e1bd6adaa3f3.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Bool"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task696a317771887d6dbcbe5b3d.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task6a8941baf52bd7a5190ad360.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u211d \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task6af0a69f44e255854c404689.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task6b1fa35c4a02c2aafdc2237e.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task6b93bf917f385bfcc920da8f.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : Finset (\u2115 \u00d7 \u2115) \u2192 Finset (((\u2115 \u00d7 \u2115) \u00d7 \u2115 \u00d7 \u2115) \u00d7 \u2115 \u00d7 \u2115)"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task6bc88244dc8e2c88ccee63b0.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115),   (2 : \u2115) \u2264 x1 \u2192     \u2200 x3 \u2286 Finset.range x1,       (3 : \u2115) \u2264 x3.card \u2192         have x6 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task6d0f9406db7518098a36b9df.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (4 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task6e02852b704ca6b3e5364ab0.lean",
+   "binder_prefix": "",
+   "type_head": "\u2203 (x1 : \u2115),   \u2200 x2 \u2265 x1,     (10 : \u2115) ^ (12 : \u2115) < x2 \u2192       x2 \u2264 (10 : \u2115) ^ (14 : \u2115) \u2192         have x6 : \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task6f538ef69b3d3e29073b7e5c.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task6fbf6c968d8563e59fed9ba9.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact \u2200 (U : Finset \u2115) (r : \u2115 \u2192 \u2115) (M : \u2115), (\u2200 n \u2208 U, r n \u2264 M) \u2192\n    (((U.filter (fun n => r n=1)).car"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task7126c861af9bab35f1523746.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u211d \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task71d218d4c9e8e0d136cf6205.lean",
+   "binder_prefix": "",
+   "type_head": "\u2203 (x1 : \u2115),   \u2200 x2 \u2265 x1,     x2 \u2264 (1000 : \u2115) \u2192       have x5 : \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task71e184e7c05d6a452e7f655b.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task72eb96a673899806799c5c5f.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 \u03b5 : \u211d, 0<\u03b5 \u2192 \u2203 X : \u2115, \u2200 x \u2265 X,\n      let F (k : \u2115)"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task7361982d188b4f4dfc4ae7ae.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u2102 \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task7452db957cd843846d3dc80a.lean",
+   "binder_prefix": "",
+   "type_head": "\u2203 (x1 : \u2115),   \u2200 x2 \u2265 x1,     x2 \u2264 (1000 : \u2115) \u2192       have x5 : \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task755daf58142e74dd8830382a.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task757e60cb652b6c0dba930516.lean",
+   "binder_prefix": "(s : Finset (\u2115 \u00d7 \u2115)) (d : (\u2115 \u00d7 \u2115) \u2192 \u2124)\n    (f : (\u2115 \u00d7 \u2115) \u2192 \u211d \u2192 \u2102) (hf : \u2200 i, Cont",
+   "type_head": "let J"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task76de8de11197dc63a08c7867.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x : \u211d), 2 < x \u2192 3000 \u2264 Real.log x \u2192\n      -(9e-7 * x / Real.log x) \u2264 Chebyshev.theta x - x"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task778e97240332484148026cd9.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 (x1 : Polynomial \u2124), (3 : \u2115) \u2264 x1.natDegree \u2192 \u2200 (x3 : \u211d), (0 : \u211d) < x3 \u2192 \u2203 (x5 : \u211d), (0 : \u211d) < x5 \u2227 \u2200 (x6 : \u2115), (2 : "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task7952ebc7a3d159eb220e9954.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : (Fin (3 : \u2115) \u2192 \u2124) \u00d7 (Fin (3 : \u2115) \u2192 \u2124) \u2192 \u2124"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task79bc3e403f3927a1eb59a9e1.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task7aff526b57c5fe2c1fbc94aa.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124) (x2 : Finset \u2115),   have x3 : \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task7bdedd7d50b100d91a99a019.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u00d7 \u2115 \u2192 \u2115 \u00d7 \u2115 \u2192 \u2115 \u00d7 \u2115 \u2192 \u2124"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task7ce00c1f14955dea96644dcb.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2203 (x1 : \u211d), (0 : \u211d) < x1 \u2227 \u2200 (x2 : \u2115), (2 : \u2115) \u2264 x2 \u2192 (have x4 : Finset \u2115 := Finset.filter Nat.Prime (Finset.Ioc x2 ((2"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task7d8c4c70f1744c13a4165978.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 (x1 : \u2115) [x2 : NeZero x1] (x3 : DirichletCharacter \u2102 x1) (x4 : \u2102), (0 : \u211d) < x4.re \u2192 x4.re < (1 : \u211d) \u2192 DirichletChara"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task7e0c57248a2b53741f9cbfa8.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task7e181265f0207b7ff02006b3.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task7e313b06acf2bce38751dd0d.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task7e757c85bea85160b874999b.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115), (2 : \u2115) \u2264 x1 \u2192 \u2200 x3 \u2286 Finset.range x1, (2 : \u2115) \u2264 x3.card \u2192 \u2203 (x6 : \u211d) (x7 : \u211d), (0 : \u211d) < x6 \u2227 x6 < (1 : \u211d) "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task7eeced9c3a796e8d52ae26bf.lean",
+   "binder_prefix": "",
+   "type_head": "let x2 : \u2115 \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task7f84680458909585fc60a706.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u211d),   (0 : \u211d) < x1 \u2192     \u2200 (x3 : \u2115),       \u2203 (x4 : \u2115),         \u2200 (x5 x6 : \u2115),           x4 \u2264 x5 \u2192             Ev"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task7f8e9af21a4b2d0d31b4f289.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (4 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task8011decead7bb4bea1f4caa3.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task822391bd02ab757e74215a62.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : (\u2115 \u2192 \u211d) \u2192 \u2115 \u2192 \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task8373509e12b9e7bc8b4c5115.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task8374e95f6e3e764dbc904407.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task83edce5b6d4667517d9d40c5.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u211d \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task84c9f42c427af1feae443ea3.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task86753171b92083da03d1e8e0.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact have x1 : \u211d \u2192 \u2102 := fun (x1 : \u211d) => Complex.exp ((\u2191((2 : \u211d) * Real.pi * x1) : \u2102) * Complex.I); ha"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task8691fedee32e90b5ba19ee70.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 d c k : \u2115, d.Coprime 6 \u2192 ((d*k+c) % 6=4 \u2194 k % 6=(if d % 6=1 then (10-c % 6) % 6 else (c % 6+2) % 6)))"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task871698088c7b9a82f402a542.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task872ac6054f29efcaabb5fdf1.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task87788f64f03b360affcaed2d.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u00d7 \u2115 \u2192 \u2115 \u00d7 \u2115 \u2192 \u2115 \u00d7 \u2115 \u2192 \u2124"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task88ad88283dcc97b708a2145a.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task8a574e06d17c2bdd6abb2ad0.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task8a6d9e50d31039993b3ee174.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : (Fin (3 : \u2115) \u2192 \u2124) \u00d7 (Fin (3 : \u2115) \u2192 \u2124) \u2192 \u2124"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task8aa34cf36397fc03a68ab236.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task8b952a412e1e9fc33f12d8a4.lean",
+   "binder_prefix": "",
+   "type_head": "\u2203 a : \u211d, 0 < a \u2227 \u2203 N\u2080 : \u2115, \u2200 N H : \u2115, N\u2080 \u2264 N \u2192 Even N \u2192 H \u2264 N \u2192 (N:\u211d)^(817/1000:\u211d) \u2264 H \u2192\n        let G"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task8bb4883b9c82e7ea9aa55b87.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (4 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task8bb5439fd889e816675c69da.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115),   (200 : \u2115) \u2264 x1 \u2192     \u2200 (x3 : \u2115),       x1 < x3 \u2192         x3 \u2264 (2 : \u2115) * x1 \u2192           \u2203 x6 < (201 : \u2115),  "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task8bdf52818d6dd27fd7783c16.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124) (x2 : \u211d),   (1 / 4 : \u211d) \u2264 x2 \u2192     \u2203 (x4 : \u211d),       (0 : \u211d) < x4 \u2227         \u2200 (x5 : \u2115),           "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task8c8e1c0d494523eabf070c58.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n    classical\n    exact have x1 : \u2115 \u2192 Prop := fun (x1 : \u2115) => x1 % (6 : \u2115) = (4 : \u2115) \u2227 \u00ac\u2203 (x2 : \u2115) (x3 : \u2115), Nat.Pri"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task8d2680d8c8dff61c69882864.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115), \u2191(ArithmeticFunction.moebius x1) ^ (2 : \u2115) * (ArithmeticFunction.vonMangoldt x1 * Real.log \u2191x1 + \u2211 x2 \u2208 x1.d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task8f9f08650abf4d04bfa7122e.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 n : \u2115, 2 \u2264 n \u2192 n \u2264 Nat.ceil (Real.exp (10 : \u211d)) \u2192\n      Real.log (Real.log (n : \u211d)) + (0.261498 : \u211d) - (2964e-9 : \u211d) /"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task915725c0c77f357421ef6a58.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u211d),   (0 : \u211d) < x1 \u2192     \u2203 (x3 : \u2115),       \u2200 x4 \u2265 x3,         \u2200 x6 \u2286 Finset.Icc (1 : \u2115) x4.sqrt.sqrt,           "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task9325b2cc3a5a0f261cea14d4.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task93658d9fece63d4f48f57276.lean",
+   "binder_prefix": "(n : \u2115) (w : \u2115 \u2192 \u211d)\n    (hw : \u2200 k : \u2115, 0 \u2264 w k) (mask : Set \u211d) (hm : MeasurableS",
+   "type_head": "Complex.re (intervalIntegral (fun t : \u211d => Set.indicator mask (fun u : \u211d =>\n      Finset.sum (Finset.filter (fun p : \u2115 \u00d7"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task93708d4944bfb5c72b440771.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 x2 : \u2115),   (0 : \u2115) < x1 \u2192     x1 < x2 \u2192       x1.Coprime x2 \u2192         Even (x2 - x1) \u2192           have x7 : \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task93792ef2eab592cd5e857dee.lean",
+   "binder_prefix": "",
+   "type_head": "\u2203 (x1 : \u211d),   (0 : \u211d) < x1 \u2227     \u2200 (x2 : \u211d),       (2 : \u211d) \u2264 x2 \u2192         x2 \u2264 (10 : \u211d) ^ (12 : \u2115) \u2192           have x5 :"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task93f3c1a11d028cd2ee08f939.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115),   ((2 : \u2115) ^ (13 : \u2115) - (2 : \u2115)) * (2 : \u2115) ^ (61 : \u2115) + (4 : \u2115) * (10 : \u2115) ^ (18 : \u2115) < x1 \u2192     Even x1 \u2192  "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task94d90576781b31e6372cbf5f.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task958412af599a1b55ede08f93.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task95b6b40c8aab74cc34b320a7.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u211d \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task9737d508b14af081cb97420a.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u211d),   (0 : \u211d) < x1 \u2192     have x3 : \u2115 \u2192 \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task983de1a6c9e8bb489b77d64b.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task9974518ebdca14f0f1ac313b.lean",
+   "binder_prefix": "",
+   "type_head": "\u2203 (x1 : \u2115),   \u2200 x2 \u2265 x1,     have x4 : \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task9a36d10665c8c73aa181120c.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task9b0518ac3e20f2abd835feea.lean",
+   "binder_prefix": "",
+   "type_head": "(have x1 : Finset \u2115 := {(1 : \u2115), (5 : \u2115), (11 : \u2115), (13 : \u2115), (17 : \u2115)};\n    have x2 : \u2115 \u2192 \u2115 := fun (x2 : \u2115) => if HMod."
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task9b18ac785d47109464f363e1.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task9b415abb392c9b94c5444067.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task9b49a97e008286ae221bfb18.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (4 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task9e05515f80e4404df77d42ec.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task9e24bb82af952c1223f6436e.lean",
+   "binder_prefix": "",
+   "type_head": "let x1 : \u2115 \u00d7 \u2115 \u2192 \u2115 \u00d7 \u2115 \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task9e4fef6d25168105c4167a4c.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u211d \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task9f22ece5f8d42ac043780b01.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Task9ffd845411bf00398935dcce.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 x2 : \u2115),   (have x3 : \u2115 \u2192 Finset \u2115 := fun (x3 : \u2115) => {x4 \u2208 Finset.range x3 | Nat.Prime x4 \u2227 x3 < (3 : \u2115) * x4 \u2227 ("
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taska224db9a8d4c9463095a3bd4.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taska2a55ce928759fea1d1b2800.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taska4e0a5a1d1f97c7860bfc0bc.lean",
+   "binder_prefix": "",
+   "type_head": "let x1 : Type"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taska5e48679227dec98492a3bad.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 (x1 : Polynomial \u2124),   (3 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taska9673baa1e0282d68a4ab545.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskaa282ab4b327defae3bb8833.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskab248dbdc9415c90656e2e9d.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskabc64269ad130e923b36a98e.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x : \u2115), 2 \u2264 x \u2192 x \u2264 \u2308Real.exp (10 : \u211d)\u2309\u208a \u2192\n    \u2211 p \u2208 Finset.range x with Nat.Prime p, (1 : \u211d)/p \u2264\n      Real.log (Rea"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskaca568442fe1b93e6eeeb393.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115), (-1 : \u2124) < (x1 : \u2124)"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskaeaa283e3e34589695c81ce9.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 P : Polynomial \u2124, 3 \u2264 P.natDegree \u2192 \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192\n    \u2203 C : \u211d, 0 < C \u2227 \u2200 M : \u2115, 2 \u2264 M \u2192 \u2200 A \u2286 Finset.Icc 1 M,\n     "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskafead159beeb1193cbaf92f1.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskaff37cc2582121318628cf4b.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact (\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskb05654e7434f6327f2f38bbd.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 P : Polynomial \u2124, P.natDegree = 3 \u2192 \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192\n    \u2203 C : \u211d, 0 < C \u2227 \u2200 M : \u2115, 2 \u2264 M \u2192 \u2200 A \u2286 Finset.Icc 1 M,\n     "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskb22b91080dec3f4177674fe2.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact \u2200 (U s : Finset \u2115) (N : \u2115), U \u2286 Finset.range N \u2192 s.Nonempty \u2192\n    let d := s.sup (fun e => 2^e)\n"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskb31d8159570cb60c47e678b6.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (2 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskb3a6a37516d87006c8e0ebc2.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskb42293015485953de41847ba.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n    classical\n    let W := fun m : \u2115 => \u2211 k \u2208 range (m + 1),\n      ArithmeticFunction.vonMangoldt k * ArithmeticFunc"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskb4b2d6784446336753bd135a.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact \u2200 (U S : Finset \u2115) (I : \u2115 \u2192 Finset \u2115),\n    (\u2200 p \u2208 U, I p \u2286 S \u2227 (I p).card \u2264 1) \u2192\n    (U.filter ("
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskb4fcd200f585b5419a014412.lean",
+   "binder_prefix": "",
+   "type_head": "let x1 : \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskb6451d4f4e0f93ffb7d26199.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskb7023769b47ba6306ba240bf.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskb75b545d7940d82a39a60d3e.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskb8e9dd838a494991169ce2c7.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (4 : \u2115) \u2192     (0 : \u2124) < x1.leadingCoeff \u2192       \u2200 (x4 : \u211d),         (0 : \u211d) < x4"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskb93db93f40543af2742c3607.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskb9a0d537062507da4cd58aba.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u211d \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskb9aafdb2e881e7aa867d54fe.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115),   (2 : \u2115) \u2264 x1 \u2192     have x3 : Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskba08b6dca0a142e1c1cb3d6e.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (3 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2200 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskba08e038c54864019fb4dfc6.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (3 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (1 : \u211d) < x3 \u2192         (0 : \u211d) < x3 \u2192           "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskba157c5a1a4c4c969d5e2dc0.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskba379465dc123729167e7888.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 (x1 : \u211d) (x2 x3 : \u2115), (100 : \u211d) \u2264 x1 \u2192 (3 : \u2115) \u2264 x2 \u2192 \u2191x2 < \u221ax1 \u2192 x3.Coprime x2 \u2192 |\u2211 x8 \u2208 Finset.Icc (1 : \u2115) \u230ax1\u230b\u208a wi"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskbd367fa3aeb676e8acffa6f7.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskbda4c9002e3953e1faf5e9fc.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskbe19193359088dfc15f1e2f6.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskbe8bb9b13e735b18b62a7643.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (3 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (3 : \u211d) \u2264 x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskbeec5f5a5c694c24f6b05670.lean",
+   "binder_prefix": "",
+   "type_head": "\u2203 T : \u2115, \u2200 K L cutoff : \u2115, T \u2264 K \u2192 0 < L \u2192\n      cutoff + 3 * 2^L \u2264 K / 1000000 \u2192\n      let w"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskc04698c1291cabc5860e69c2.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskc0c4a16ab1b7ab5ce6272bff.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 (x1 : Polynomial \u2124),   (3 : \u2115) \u2264 x1.natDegree \u2192     x1.natDegree \u2260 (3 : \u2115) \u2192       \u2200 (x4 : \u211d),         (1 : \u211d) < x4 \u2192"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskc1dc9b4778fa98122160f3cd.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskc2471cd7110ea42affd69679.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 u v : \u2115, u \u2260 v \u2192 u.primeFactorsList.length \u2264 2 \u2192 v.primeFactorsList.length \u2264 2 \u2192\n    (u.primeFactors \u2229 v.primeFactors"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskc3e8f31d90dd0723d3882632.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskc4029545d27ac797027a52e6.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     (0 : \u2124) < x1.leadingCoeff \u2192       \u2200 (x4 : \u211d),         (0 : \u211d) < x4"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskc5b715a4d905d9706627b6b4.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124) (x2 : \u211d),   (1 / 4 : \u211d) \u2264 x2 \u2192     \u2203 (x4 : \u211d),       (0 : \u211d) < x4 \u2227         \u2200 (x5 : \u2115),           "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskc691eddce19152f776ad9684.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 \u211d \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskc7fea2c4c3799c095daf5d5a.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact \u2200 (U : Finset \u2115) (a b : \u2115 \u2192 \u2115),\n    (\u2211 n \u2208 U, a n*b n)^2 \u2264 (U.filter (fun n => 0<a n \u2227 0<b n)).c"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskc8c79138376b5cf1b387266c.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115),   (2 : \u2115) \u2264 x1 \u2192     have x3 : Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskcaa79036b3edb1fa0b12563e.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     (0 : \u2124) < x1.leadingCoeff \u2192       \u2200 (x4 : \u211d),         (0 : \u211d) < x4"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskcaa983ad2e4cf85fd9e7f35d.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskcab19b21547737fdf3abcde8.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskcb0c37cacf616f35b953ecc3.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (A : Set \u2115) [DecidablePred (\u00b7 \u2208 A)], (\u2200 p \u2208 A, Nat.Prime p) \u2192\n        \u2200 (d a : \u2115) (t : \u211d), 2 \u2264 d \u2192 a < d \u2192 a.Coprime d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskcbd96f05577d664698986fe3.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskcc381fd01c6ad5114e648b2f.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskcc3d55bc14ddedf30451c299.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskcc799f7fef0cab0c95f43369.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskcca0e5479dcf0f32639de1cd.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 B : \u2115, \u2203 p : \u2115, B < p \u2227 Nat.Prime p)"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskcdcaf775551daa1bc9cdb597.lean",
+   "binder_prefix": "",
+   "type_head": "let S"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskcefe2059e65427cfde299eb2.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskcfa2355b2fe12a71e57cbc52.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskd0d068c7dcb9fe04b8e42178.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115),   \u2203 (x2 : \u2115),     \u2200 x3 \u2265 x2,       have x5 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskd1d6561200f8b708bc15c8b1.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u211d \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskd21678ec247090d5559ae520.lean",
+   "binder_prefix": "",
+   "type_head": "(let ch := fun p : \u2115 => Nat.Prime p \u2227 (p+2).primeFactorsList.length \u2264 2\n  \u2200 t : \u2115, 1 \u2264 t \u2192 ((\u2203 p q : \u2115, ch p \u2227 ch q \u2227 p+"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskd3afe0ab6ef774c61457ea67.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115 \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskd4297b9298b241b118588f79.lean",
+   "binder_prefix": "",
+   "type_head": "\u2203 C : \u211d, \u2200 n : \u2115, 2 \u2264 n \u2192\n      (\u00ac \u2203 p q : \u2115, p.Prime \u2227 q.Prime \u2227 p + q = n) \u2192\n      (\u2211 k \u2208 range (n + 1), \u039b k * \u039b (n - "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskd6173c2faca155df40367e49.lean",
+   "binder_prefix": "",
+   "type_head": "\u2203 (x1 : \u2115),   \u2200 (x2 : \u2115),     x1 \u2264 x2 \u2192       have x4 : \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskd7670af93ca306ac92303445.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     (0 : \u2124) < x1.leadingCoeff \u2192       \u2200 (x4 : \u211d),         (0 : \u211d) < x4"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskd8191ca6fc2821beada95a69.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 m p q : \u2115, 1 \u2264 m \u2192 Nat.Prime p \u2192 Nat.Prime q \u2192 p+q=6*m+4 \u2192\n    p=3 \u2228 q=3 \u2228 \u2203 a b : \u2115, p=6*a+5 \u2227 q=6*b+5 \u2227 a+b+1=m)"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskd8aa7de09777743b1021eec1.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskd9a10c67c5cbd6c98efa985d.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 m : \u2115, (\u2203 p q : \u2115, Nat.Prime p \u2227 Nat.Prime q \u2227 p+q=2*m \u2227 (Nat.dist p q)^4 \u2264 (2*m)^3) \u2194\n    \u2203 r : \u2115, r \u2264 m \u2227 2*r^4 \u2264 m"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskdb905b35c4732011f9e6b3f4.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 x2 : \u2115),   Nat.Prime x1 \u2192     (3 : \u2115) < x1 \u2192       (1 : \u2115) \u2264 x2 \u2192         (\u2200 (x6 : \u2124), x6 \u2260 (0 : \u2124) \u2192 |x6| \u2264 (6 : "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskdbbda3e1903a4811e4fc5a71.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskdc0a505371b58c19da53c009.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Prop"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskdc74960e65f0679d60ddc99b.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact \u2200 m R : \u2115, R \u2264 m \u2192\n    let L := (Finset.Icc (m-R) m).filter Nat.Prime\n    let H := (Finset.Icc m"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskdcb3d0040871e4dda039645f.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u2115),   (1 : \u2115) \u2264 x1 \u2192     have x3 : Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskdd1e07a92b1a1a415a071a72.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : Polynomial \u2124 \u2192 (Fin (3 : \u2115) \u2192 \u2124) \u2192 \u2124 \u2192 \u2124"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskde749f1787d3544386eed2a9.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 (P : Polynomial \u2124), 3 \u2264 P.natDegree \u2192 \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192\n    \u2203 C : \u211d, 0 < C \u2227 \u2200 M : \u2115, 2 \u2264 M \u2192 \u2200 A \u2286 Icc 1 M,\n      let"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskdf66078f0d38b0a329672618.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u211d),   (0 : \u211d) < x1 \u2192     \u2203 (x3 : \u2115),       \u2200 (x4 : \u2115),         x3 \u2264 x4 \u2192           Even x4 \u2192             have x7"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskdfa2c7724515073fcb252510.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     (0 : \u2124) < x1.leadingCoeff \u2192       \u2200 (x4 : \u211d),         (0 : \u211d) < x4"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taske09c851025b79efb44eed763.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2203 (x1 : \u2115),   \u2200 x2 \u2265 x1,     Even x2 \u2192       have x5 : \u2115 := Max.max (1 : \u2115) (Nat.log (2 : \u2115) x2 / (2 : \u2115));       have "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taske0a61a77b659cbde5c1e083e.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taske279f058a85d26bca8e383a7.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2203 (x1 : \u2115), \u2200 (x2 : \u2115), x1 \u2264 x2 \u2192 Even x2 \u2192 (0 : \u211d) < \u2191{x5 \u2208 (Finset.range (x2 + (1 : \u2115))).product (Fintype.piFinset fu"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taske288f69a0908d43f9d978ed2.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact \u2200 (U : Finset \u2115) (a b : \u2115 \u2192 \u2115),\n    let K := fun i j : \u2115 => \u2211 n \u2208 U, (a n).choose i*(b n).choose"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taske341d9faa41cec93161bce4e.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taske4a89a41289dbbcc1836f7ca.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u2203 \u03b4 C : \u211d, 0 < \u03b4 \u2227 \u03b4 < 1 \u2227 0 < C \u2227 \u2203 N : \u2115,\n      \u2200 X H : \u2115, N \u2264 X \u2192 H \u2264 X \u2192 (X : \u211d) ^ ((7 : \u211d) / 120 +"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taske501a766669a89fff4ee44e7.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taske71ba46196e56c8058ab4bfd.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taske81b0cb4098f12bf5a66eefc.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 m : \u2115, (Finset.range (m+1)).filter (fun r => 2*r^4 \u2264 m^3) =\n    Finset.range (min m (Nat.sqrt (Nat.sqrt (m^3/2)))+1))"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taske844da16db62043ce30096d6.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 c : \u211d, 0 < c \u2192 \u2200 K : \u211d, \u2203 N : \u2115, \u2200 X : \u2115, N \u2264 X \u2192\n      K * (Real.sqrt (2 * (X : \u211d)) * Real.log (2 + 2 * (X : \u211d))) <\n "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taske8504fd34302454a4ec5c63d.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u2203 C : \u211d, 0 < C \u2227 \u2200 M : \u2115, 2 \u2264 M \u2192 \u2200 S Q : \u2115,\n      let B"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taske8628538989256216685faf6.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 M h : \u2124, 0 \u2264 h \u2192 2 \u2264 M-h \u2192 M-h \u2264 3 \u2192 2*h^3 \u2264 M^2 \u2192 M \u2264 5)"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskea2aa443fbc100c13158fab1.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskea33ed9b3668b61918ba453c.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d \u2192 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskebce8481a6aa09f9c6a3c44d.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : \u211d),\n    (0 : \u211d) < x1 \u2192\n      \u2203 (x3 : \u2115),\n        \u2200 (x4 : \u2115),\n          x3 \u2264 x4 \u2192\n            Even x4 \u2192\n         "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskec12cb4558cf34f866ffdd89.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskecdd8286c6771351e50a0f23.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact \u2200 m : \u2115, (\u2203 a b : \u2115, m=a^2+b^2) \u2194 (m.primeFactors.filter (fun r => r % 4=3 \u2227 \u00ac Even (padicValNat"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Tasked4086932a43867e5cb19d77.lean",
+   "binder_prefix": "",
+   "type_head": "let w"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskf0978e5a31458349e2f8fa86.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     (0 : \u2124) < x1.leadingCoeff \u2192       \u2200 (x4 : \u211d),         (0 : \u211d) < x4"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskf355ec8ae439e1460fa4ce50.lean",
+   "binder_prefix": "(T : \u211d) (h : 100 \u2264 T)",
+   "type_head": "|(\u2211' \u03c1 : \u2102, if 0 < \u03c1.im \u2227 \u03c1.im \u2264 T then ((analyticOrderAt riemannZeta \u03c1).toNat : \u211d) else 0) -\n      (T / (2 * Real.pi) *"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskf3d6edc1fd081a479fa48cd1.lean",
+   "binder_prefix": "",
+   "type_head": "(by\n  classical\n  exact \u2200 (U A B : Finset \u2115) (G F : \u2115 \u2192 Finset \u2115) (i j : \u2115),\n    (\u2200 n \u2208 U, G n \u2286 A \u2227 F n \u2286 B) \u2192\n    (\u2211 n"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskf3f02a00b200dcb3d2e6d5f6.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskf45436bd558b4113eea18aa8.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (3 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskf79442d8527c9633a939f1af.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : Polynomial \u2124 \u2192 Finset \u2115 \u2192 \u211d \u2192 \u2102"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskf86e6eb19a2da0df7677d3cf.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u2115 \u2192 Finset \u2115"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskf97c053a7d6de0f69886b0b3.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskf9c3a52b269f2e6152b29fa1.lean",
+   "binder_prefix": "",
+   "type_head": "(\u2200 p : \u2115, (\u2203 a b : \u2115, Nat.Prime a \u2227 Nat.Prime b \u2227 a*b=p+2 \u2227 a^5\u2264p+2 \u2227 p+2\u2264a^6) \u2194\n    (let a := (p+2).minFac\n      let b "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskfab219acdec768f3ce393b61.lean",
+   "binder_prefix": "",
+   "type_head": "\u2200 (x1 : Polynomial \u2124),   (3 : \u2115) \u2264 x1.natDegree \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203 (x5 : \u211d),           (0 "
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskfce4f897e7865b76996c44a5.lean",
+   "binder_prefix": "",
+   "type_head": "by\n  classical\n  exact (\u2200 (x1 : Polynomial \u2124),   x1.natDegree = (3 : \u2115) \u2192     \u2200 (x3 : \u211d),       (0 : \u211d) < x3 \u2192         \u2203"
+  },
+  {
+   "file": "D:\\CR400BF-5033\\\u5de5\u5177\\dsh-data\\default-workspace\\goldbach-proofs\\lean\\Conjectures\\Cuts\\Taskffdf71d4c7d56ecdb6d14a71.lean",
+   "binder_prefix": "",
+   "type_head": "have x1 : \u211d \u2192 \u211d \u2192 Prop"
+  }
+ ],
+ "no_decl": [],
+ "binders": 4
+}

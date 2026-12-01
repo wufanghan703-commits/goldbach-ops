@@ -1,0 +1,2338 @@
+{
+ "6aedbdd980c1abb1b018a02e": {
+  "file": "lean\\Conjectures\\Cuts\\Cut0076ac40c2c13a9f771af960.lean",
+  "theorem": "Conjectures.Cuts.Cut0076ac40c2c13a9f771af960",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (8 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 515,
+  "zh": "在高段 10^8 < x ≤ 10^10 上证明同一个单侧上界。"
+ },
+ "6cc45a99c22ef7553891b682": {
+  "file": "lean\\Conjectures\\Cuts\\Cut01501d16c1a92a47ea8895d4.lean",
+  "theorem": "Conjectures.Cuts.Cut01501d16c1a92a47ea8895d4",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (19 : ℕ) ≤ x1 → Real.log x1 ≤ (1500 : ℝ) → -(875e-9 * x1 / Real.log x1) ≤ Chebyshev.psi x1 - x1",
+  "points": 305,
+  "zh": "在 log x ≤ 1500 的前半对数段上，ψ 单侧下界成立。"
+ },
+ "f4668fac2076ce0c1029ce04": {
+  "file": "lean\\Conjectures\\Cuts\\Cut03d122dfd638967b18254c1f.lean",
+  "theorem": "Conjectures.Cuts.Cut03d122dfd638967b18254c1f",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (8 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1 ∧ (10 : ℝ) ^ (8 : ℕ) < x1",
+  "points": 404,
+  "zh": "冻结的 Chebyshev psi 上界，附加严格下界条件（已由 10^8 < x1 蕴含）。"
+ },
+ "f8910e63b4de16ec99366be4": {
+  "file": "lean\\Conjectures\\Cuts\\Cut05cfac67290f2de57deecd1d.lean",
+  "theorem": "Conjectures.Cuts.Cut05cfac67290f2de57deecd1d",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (9 : ℕ) < x1 → x1 ≤ (5 : ℝ) * (10 : ℝ) ^ (9 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 322,
+  "zh": "L-goldbach-cut-8e2288900462483d83978c86 的拆题前提 1/2"
+ },
+ "006e54c2a983d9b0016ea6f6": {
+  "file": "lean\\Conjectures\\Cuts\\Cut073de2c0fec866e4000ced7c.lean",
+  "theorem": "Conjectures.Cuts.Cut073de2c0fec866e4000ced7c",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (12 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 538,
+  "zh": "L-goldbach-cut-79e31153082f60dc62ee49b0 的拆题前提 1/2"
+ },
+ "b3dbd833b3b9ff4ba6387037": {
+  "file": "lean\\Conjectures\\Cuts\\Cut073de2c0fec866e4000ced7c.lean",
+  "theorem": "Conjectures.Cuts.Cut073de2c0fec866e4000ced7c",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (12 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (14 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 374,
+  "zh": "ψ 误差在 [10^12, 10^14] 上不超过 0.94√x。"
+ },
+ "ebf511cdc6b71fc3dcca84cd": {
+  "file": "lean\\Conjectures\\Cuts\\Cut073de2c0fec866e4000ced7c.lean",
+  "theorem": "Conjectures.Cuts.Cut073de2c0fec866e4000ced7c",
+  "binder_index": 3,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (15 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 363,
+  "zh": "L-goldbach-cut-93e98dcc1492e248aeac564e 的拆题前提 3/3"
+ },
+ "9c7eadfe76b67148b8f7899f": {
+  "file": "lean\\Conjectures\\Cuts\\Cut089bd328b21d9d3500392eec.lean",
+  "theorem": "Conjectures.Cuts.Cut089bd328b21d9d3500392eec",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (19 : ℕ) ≤ x1 → Real.log x1 ≤ (1500 : ℝ) → |Chebyshev.psi x1 - x1| ≤ 875e-9 * x1 / Real.log x1",
+  "points": 528,
+  "zh": "过渡段的低半段 log x ≤ 1500 上该 ψ 误差界成立。"
+ },
+ "d9b6a064844a1caea12f65f6": {
+  "file": "lean\\Conjectures\\Cuts\\Cut096831effef1169e51534c87.lean",
+  "theorem": "Conjectures.Cuts.Cut096831effef1169e51534c87",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => (∑ x2 ∈ Finset.range (x1 + (1 : ℕ)) with Nat.Prime x2 ∧ Odd x2 ∧ Nat.Prime (x1 - x2) ∧ Odd (x1 - x2), Real.log ↑x2 * Real.log ↑(x1 - x2)) / ↑x1; ∃ (x2 : ℝ),   (0 : ℝ) < x2 ∧     ∀ (x3 : ℝ),       (2 : ℝ) ≤ x3 →         have x5 : ℝ := Real.log x3 ^ (2 : ℕ);         have x6 : Finset ℕ := Finset.Ioc ⌊x3⌋₊ ⌊x3 + (123 / 2 : ℝ) * x5⌋₊;         x2 * x5 ≤ ∑ x7 ∈ x6, x1 x7",
+  "points": 484,
+  "zh": "前半窗：起点 x、长度 123/2 (log x)^2 的短窗内，归一化奇素数对对数权之和至少为 c1 (log x)^2。"
+ },
+ "f709765ec243cb176aa4e934": {
+  "file": "lean\\Conjectures\\Cuts\\Cut096831effef1169e51534c87.lean",
+  "theorem": "Conjectures.Cuts.Cut096831effef1169e51534c87",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => (∑ x2 ∈ Finset.range (x1 + (1 : ℕ)) with Nat.Prime x2 ∧ Odd x2 ∧ Nat.Prime (x1 - x2) ∧ Odd (x1 - x2), Real.log ↑x2 * Real.log ↑(x1 - x2)) / ↑x1; ∃ (x2 : ℝ),   (0 : ℝ) < x2 ∧     ∀ (x3 : ℝ),       (2 : ℝ) ≤ x3 →         have x5 : ℝ := Real.log x3 ^ (2 : ℕ);         have x6 : Finset ℕ := Finset.Ioc ⌊x3 + (123 / 2 : ℝ) * x5⌋₊ ⌊x3 + (123 : ℝ) * x5⌋₊;         x2 * x5 ≤ ∑ x7 ∈ x6, x1 x7",
+  "points": 484,
+  "zh": "后半窗：起点 x + 123/2 (log x)^2、长度 123/2 (log x)^2 的短窗内，同一和至少为 c2 (log x)^2。"
+ },
+ "70efadc0fd4c627e103bd08e": {
+  "file": "lean\\Conjectures\\Cuts\\Cut0c64475a78f95eb499a6db28.lean",
+  "theorem": "Conjectures.Cuts.Cut0c64475a78f95eb499a6db28",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (11 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 326,
+  "zh": "ψ 误差在 [10^10, 10^11] 上不超过 0.94√x。"
+ },
+ "32ca123195175f4fbcbcb024": {
+  "file": "lean\\Conjectures\\Cuts\\Cut0df3dd5f7533a84f0df833db.lean",
+  "theorem": "Conjectures.Cuts.Cut0df3dd5f7533a84f0df833db",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (999999 : ℝ) < x1 → (10 : ℝ) ^ (6 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 314,
+  "zh": "大范围：对每个大于 999999 的 x1，结论的其余条件成立。"
+ },
+ "96fb34718004c3bdbcba67e5": {
+  "file": "lean\\Conjectures\\Cuts\\Cut0e832ee148f435dd8a120160.lean",
+  "theorem": "Conjectures.Cuts.Cut0e832ee148f435dd8a120160",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (16 : ℕ) → x1 - Chebyshev.psi x1 ≤ 0.94 * √x1",
+  "points": 354,
+  "zh": "L-goldbach-cut-f6cbb0302d163f2812cd76cc 的拆题前提 1/2"
+ },
+ "53cfbfce238b7a952e2f3f8c": {
+  "file": "lean\\Conjectures\\Cuts\\Cut0e832ee148f435dd8a120160.lean",
+  "theorem": "Conjectures.Cuts.Cut0e832ee148f435dd8a120160",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (16 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → x1 - Chebyshev.psi x1 ≤ 0.94 * √x1",
+  "points": 354,
+  "zh": "L-goldbach-cut-f6cbb0302d163f2812cd76cc 的拆题前提 2/2"
+ },
+ "670f9d4e3ff2b80ff35d23ed": {
+  "file": "lean\\Conjectures\\Cuts\\Cut0f6bd886cc5ebef1c373a3e0.lean",
+  "theorem": "Conjectures.Cuts.Cut0f6bd886cc5ebef1c373a3e0",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (9 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 404,
+  "zh": "高段后半 [10^9, 10^10] 上的双侧误差界，对应下一个十进制区块。"
+ },
+ "8c02877d14fffa321b17f855": {
+  "file": "lean\\Conjectures\\Cuts\\Cut107ba1851062e2d8d2fa48fb.lean",
+  "theorem": "Conjectures.Cuts.Cut107ba1851062e2d8d2fa48fb",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (12 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (14 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 490,
+  "zh": "ψ 误差在 [10^12, 10^14] 上不超过 0.94√x。"
+ },
+ "e4c40d6a3d36cc6570746e82": {
+  "file": "lean\\Conjectures\\Cuts\\Cut107ba1851062e2d8d2fa48fb.lean",
+  "theorem": "Conjectures.Cuts.Cut107ba1851062e2d8d2fa48fb",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (15 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 489,
+  "zh": "ψ 误差在 [10^14, 10^15] 上不超过 0.94√x。"
+ },
+ "4965c3c4fedf336e1b44af7d": {
+  "file": "lean\\Conjectures\\Cuts\\Cut11500361ad634c153e47b23d.lean",
+  "theorem": "Conjectures.Cuts.Cut11500361ad634c153e47b23d",
+  "binder_index": 1,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (30 : ℕ) → x2 < x1 → x2.Coprime x1 → (10 : ℕ) ^ (12 : ℕ) ≤ x3 → |∑ x9 ∈ Finset.range (x3 + (1 : ℕ)) with x9 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x9 - ↑x3 / ↑x1.totient| ≤ ↑x3 / ((3360 : ℝ) * Real.log ↑x3)",
+  "points": 525,
+  "zh": "小模数段 3 ≤ q ≤ 30 上算术级数的显式 ψ 误差界（小模数逐个处理）。"
+ },
+ "e20ff8148525ea6221275622": {
+  "file": "lean\\Conjectures\\Cuts\\Cut11500361ad634c153e47b23d.lean",
+  "theorem": "Conjectures.Cuts.Cut11500361ad634c153e47b23d",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (31 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x2 < x1 → x2.Coprime x1 → (10 : ℕ) ^ (12 : ℕ) ≤ x3 → |∑ x9 ∈ Finset.range (x3 + (1 : ℕ)) with x9 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x9 - ↑x3 / ↑x1.totient| ≤ ↑x3 / ((3360 : ℝ) * Real.log ↑x3)",
+  "points": 525,
+  "zh": "较大模数段 31 ≤ q ≤ 105 上同一条显式 ψ 误差界。"
+ },
+ "fc99b64fc4d76bb790caf42c": {
+  "file": "lean\\Conjectures\\Cuts\\Cut12638e8206b1a45def03433e.lean",
+  "theorem": "Conjectures.Cuts.Cut12638e8206b1a45def03433e",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (12 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 490,
+  "zh": "ψ 误差在 [10^10, 10^12] 上不超过 0.94√x。"
+ },
+ "6c244478ba4713d1c83341a3": {
+  "file": "lean\\Conjectures\\Cuts\\Cut12638e8206b1a45def03433e.lean",
+  "theorem": "Conjectures.Cuts.Cut12638e8206b1a45def03433e",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (12 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (15 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 385,
+  "zh": "[10^12, 10^15] 上同一单侧误差界成立。"
+ },
+ "718de49786fa3d18a7ea8fc4": {
+  "file": "lean\\Conjectures\\Cuts\\Cut1377acdec7d3073d2c80979d.lean",
+  "theorem": "Conjectures.Cuts.Cut1377acdec7d3073d2c80979d",
+  "binder_index": 2,
+  "statement": "∃ (x1 : ℝ), (0 : ℝ) < x1 ∧ ∀ (x2 : ℕ), (1000000 : ℕ) < x2 → ↑{x4 ∈ Finset.Icc (x2 / (2 : ℕ) + (1 : ℕ)) x2 | Even x4 ∧ ¬∃ x5 ∈ Finset.range (x4 + (1 : ℕ)), ((3 : ℕ) < x5 ∧ Nat.Prime x5 ∧ ¬(9 : ℕ) ∣ x5 + (2 : ℕ) ∧ ((x5 + (2 : ℕ)) / if (3 : ℕ) ∣ x5 + (2 : ℕ) then (3 : ℕ) else (1 : ℕ)).primeFactorsList.length ≤ (2 : ℕ)) ∧ (3 : ℕ) < x4 - x5 ∧ Nat.Prime (x4 - x5) ∧ ¬(9 : ℕ) ∣ x4 - x5 + (2 : ℕ) ∧ ((x4 - x5 + (2 : ℕ)) / if (3 : ℕ) ∣ x4 - x5 + (2 : ℕ) then (3 : ℕ) else (1 : ℕ)).primeFactorsList.length ≤ (2 : ℕ)}.card ≤ x1 * ↑x2 ^ ((1 : ℝ) - (1 / 10000 : ℝ))",
+  "points": 292,
+  "zh": "L-goldbach-cut-dae3f4581b89277b153768f8 的拆题前提 2/2"
+ },
+ "c05ea3fc074a9968e056d0a4": {
+  "file": "lean\\Conjectures\\Cuts\\Cut1472355624bee8a2ad3cced3.lean",
+  "theorem": "Conjectures.Cuts.Cut1472355624bee8a2ad3cced3",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (99999999999999 : ℝ) < x1 → (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 336,
+  "zh": "大范围：对每个大于 99999999999999 的 x1，结论的其余条件成立。"
+ },
+ "2401abb765b5d41068e4fa96": {
+  "file": "lean\\Conjectures\\Cuts\\Cut148092f856e08d20b2d3337a.lean",
+  "theorem": "Conjectures.Cuts.Cut148092f856e08d20b2d3337a",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log ↑x1 else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp (↑((2 : ℝ) * Real.pi * x2) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), ↑(x4 x6) * x2 (↑x6 * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → Set ℝ := fun (x5 : ℕ) => {x6 : ℝ | ∃ (x7 : ℕ) (x8 : ℕ), (1 : ℕ) ≤ x7 ∧ x7 ≤ x4 x5 ∧ x8 ≤ x7 ∧ x8.Coprime x7 ∧ |x6 - ↑x8 / ↑x7| ≤ ↑(x4 x5) / (↑x7 * ↑x5)}; have x6 : ℕ → ℕ → ℝ := fun (x6 x7 : ℕ) => if x7 ^ (3 : ℕ) ≤ x6 then x1 x7 else (0 : ℝ); have x7 : ℕ → ℕ → ℝ := fun (x7 x8 : ℕ) => x1 x8 - x6 x7 x8; have x8 : ℕ → ℕ := fun (x8 : ℕ) => Max.max (1 : ℕ) (Nat.log (2 : ℕ) x8 / (2 : ℕ)); have x9 : ℕ → ℝ → ℝ := fun (x9 : ℕ) (x10 : ℝ) => (∑ x11 ∈ Finset.range (x8 x9), Real.cos ((2 : ℝ) * Real.pi * (2 : ℝ) ^ (x11 + (1 : ℕ)) * x10)) / ↑(x8 x9); have x10 : ℕ → Set ℝ := fun (x10 : ℕ) => {x11 : ℝ | x11 ∉ x5 x10 ∧ (1 / 2 : ℝ) < x9 x10 x11}; have x11 : ℕ → (ℕ → Prop) → Set ℝ := fun (x11 : ℕ) (x12 : ℕ → Prop) => {x13 : ℝ | ∃ (x14 : ℕ) (x15 : ℕ), (1 : ℕ) ≤ x14 ∧ x14 ≤ x4 x11 ^ (2 : ℕ) ∧ x15 ≤ x14 ∧ x15.Coprime x14 ∧ x12 x14 ∧ |x13 - ↑x15 / ↑x14| ≤ ↑(x4 x11) ^ (2 : ℕ) / (↑x14 * ↑x11)}; have x12 : ℕ → ℝ → ℝ := fun (x12 : ℕ) (x13 : ℝ) => ‖x3 x12 (x7 x12) x13‖ ^ (2 : ℕ); have x13 : ℕ → ℝ := fun (x13 : ℕ) => ↑x13 * ((1 : ℝ) + Real.log ↑x13) ^ (4 : ℕ); have x14 : Set ℝ → (ℝ → ℝ) → ℝ := fun (x14 : Set ℝ) (x15 : ℝ → ℝ) => intervalIntegral (x14.indicator x15) (0 : ℝ) (1 : ℝ) MeasureTheory.MeasureSpace.volume; ∃ (x15 : ℕ), ∀ x16 ≥ x15, (10 : ℕ) ^ (12 : ℕ) < x16 → Even x16 → x14 ((x10 x16 \\ x11 x16 fun (x20 : ℕ) => True) ∩ {x20 : ℝ | x13 x16 < x12 x16 x20}) (x12 x16) ≤ ↑x16 / (18432 : ℝ)",
+  "points": 395,
+  "zh": "L-goldbach-cut-31859da965d329992f3b577e 的拆题前提 1/2"
+ },
+ "eca2621e20738869a49810a1": {
+  "file": "lean\\Conjectures\\Cuts\\Cut148092f856e08d20b2d3337a.lean",
+  "theorem": "Conjectures.Cuts.Cut148092f856e08d20b2d3337a",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log ↑x1 else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp (↑((2 : ℝ) * Real.pi * x2) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), ↑(x4 x6) * x2 (↑x6 * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → Set ℝ := fun (x5 : ℕ) => {x6 : ℝ | ∃ (x7 : ℕ) (x8 : ℕ), (1 : ℕ) ≤ x7 ∧ x7 ≤ x4 x5 ∧ x8 ≤ x7 ∧ x8.Coprime x7 ∧ |x6 - ↑x8 / ↑x7| ≤ ↑(x4 x5) / (↑x7 * ↑x5)}; have x6 : ℕ → ℕ → ℝ := fun (x6 x7 : ℕ) => if x7 ^ (3 : ℕ) ≤ x6 then x1 x7 else (0 : ℝ); have x7 : ℕ → ℕ → ℝ := fun (x7 x8 : ℕ) => x1 x8 - x6 x7 x8; have x8 : ℕ → ℕ := fun (x8 : ℕ) => Max.max (1 : ℕ) (Nat.log (2 : ℕ) x8 / (2 : ℕ)); have x9 : ℕ → ℝ → ℝ := fun (x9 : ℕ) (x10 : ℝ) => (∑ x11 ∈ Finset.range (x8 x9), Real.cos ((2 : ℝ) * Real.pi * (2 : ℝ) ^ (x11 + (1 : ℕ)) * x10)) / ↑(x8 x9); have x10 : ℕ → Set ℝ := fun (x10 : ℕ) => {x11 : ℝ | x11 ∉ x5 x10 ∧ (1 / 2 : ℝ) < x9 x10 x11}; have x11 : ℕ → (ℕ → Prop) → Set ℝ := fun (x11 : ℕ) (x12 : ℕ → Prop) => {x13 : ℝ | ∃ (x14 : ℕ) (x15 : ℕ), (1 : ℕ) ≤ x14 ∧ x14 ≤ x4 x11 ^ (2 : ℕ) ∧ x15 ≤ x14 ∧ x15.Coprime x14 ∧ x12 x14 ∧ |x13 - ↑x15 / ↑x14| ≤ ↑(x4 x11) ^ (2 : ℕ) / (↑x14 * ↑x11)}; have x12 : ℕ → ℝ → ℝ := fun (x12 : ℕ) (x13 : ℝ) => ‖x3 x12 (x7 x12) x13‖ ^ (2 : ℕ); have x13 : ℕ → ℝ := fun (x13 : ℕ) => ↑x13 * ((1 : ℝ) + Real.log ↑x13) ^ (4 : ℕ); have x14 : Set ℝ → (ℝ → ℝ) → ℝ := fun (x14 : Set ℝ) (x15 : ℝ → ℝ) => intervalIntegral (x14.indicator x15) (0 : ℝ) (1 : ℝ) MeasureTheory.MeasureSpace.volume; ∃ (x15 : ℕ), ∀ x16 ≥ x15, (10 : ℕ) ^ (12 : ℕ) < x16 → Even x16 → x14 ((x10 x16 \\ x11 x16 fun (x20 : ℕ) => True) ∩ {x20 : ℝ | x13 x16 < x12 x16 x20}) (x12 x16) ≤ ↑x16 / (16000 : ℝ)",
+  "points": 395,
+  "zh": "L-goldbach-cut-31859da965d329992f3b577e 的拆题前提 2/2"
+ },
+ "d0ca8235da31cfd96b75a04f": {
+  "file": "lean\\Conjectures\\Cuts\\Cut166b9423493dbb9968b78ffe.lean",
+  "theorem": "Conjectures.Cuts.Cut166b9423493dbb9968b78ffe",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (0 : ℝ) < x1 → x1 ≤ (1 : ℝ) → ∃ (x4 : ℕ), ∀ (x5 : ℕ), x4 ≤ x5 → Even x5 → ∃ (x8 : ℕ) (x9 : ℕ), Nat.Prime x8 ∧ Nat.Prime x9 ∧ ∃ (x10 : Fin (6 : ℕ) → ℕ), x5 = x8 + x9 + ∑ x11 : Fin (6 : ℕ), (2 : ℕ) ^ (x10 x11 + (1 : ℕ)) ∧ (↑(∑ x11 : Fin (6 : ℕ), (2 : ℕ) ^ (x10 x11 + (1 : ℕ))) : ℝ) ≤ (↑x5 : ℝ) ^ x1",
+  "points": 773,
+  "zh": "ε ≤ 1 的情形：固定一个小的 ε 就足以给出表示。"
+ },
+ "a123c32f5187ee3c1b326881": {
+  "file": "lean\\Conjectures\\Cuts\\Cut1783fbaaf6b8f0811ccd4a16.lean",
+  "theorem": "Conjectures.Cuts.Cut1783fbaaf6b8f0811ccd4a16",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → Even x1 → (4 : ℕ) ∣ x1 → x2 < x1 → x2.Coprime x1 → (9000000000 : ℕ) ≤ x3 → x3 ≤ (10 : ℕ) ^ (10 : ℕ) → |∑ x12 ∈ Finset.range (x3 + (1 : ℕ)) with x12 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x12 - ↑x3 / ↑x1.totient| ≤ (4 : ℝ) * √↑x3 + Real.log ↑x3",
+  "points": 304,
+  "zh": "L-goldbach-cut-c1e9ee5bea81cca90ce3166c 的拆题前提 2/2"
+ },
+ "cb2efceaab0c6b10c9ac7c5a": {
+  "file": "lean\\Conjectures\\Cuts\\Cut17c0f1639ba7e9ac6839da54.lean",
+  "theorem": "Conjectures.Cuts.Cut17c0f1639ba7e9ac6839da54",
+  "binder_index": 1,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → x2 % (16 : ℕ) = (2 : ℕ) → ∃ (x6 : ℕ) (x7 : ℕ), Nat.Prime x6 ∧ Nat.Prime x7 ∧ ∃ (x8 : Fin (6 : ℕ) → ℕ), x2 = x6 + x7 + ∑ x9 : Fin (6 : ℕ), (2 : ℕ) ^ (x8 x9 + (1 : ℕ))",
+  "points": 455,
+  "zh": "模 16 余 2 的偶目标：存在起点，使每个不小于它的 16k+2 型偶数可表为两个素数与六个二的正整数次幂之和。"
+ },
+ "8e22f8057913be06456fe6e8": {
+  "file": "lean\\Conjectures\\Cuts\\Cut17c0f1639ba7e9ac6839da54.lean",
+  "theorem": "Conjectures.Cuts.Cut17c0f1639ba7e9ac6839da54",
+  "binder_index": 2,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → x2 % (16 : ℕ) = (10 : ℕ) → ∃ (x6 : ℕ) (x7 : ℕ), Nat.Prime x6 ∧ Nat.Prime x7 ∧ ∃ (x8 : Fin (6 : ℕ) → ℕ), x2 = x6 + x7 + ∑ x9 : Fin (6 : ℕ), (2 : ℕ) ^ (x8 x9 + (1 : ℕ))",
+  "points": 455,
+  "zh": "模 16 余 10 的偶目标：存在起点，使每个不小于它的 16k+10 型偶数可表为两个素数与六个二的正整数次幂之和。"
+ },
+ "38ee8dfebe36ac6e2613b8ab": {
+  "file": "lean\\Conjectures\\Cuts\\Cut189de367f8babcb7870a8f15.lean",
+  "theorem": "Conjectures.Cuts.Cut189de367f8babcb7870a8f15",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (19 : ℕ) ≤ x1 → Real.log x1 ≤ (1500 : ℝ) → Chebyshev.psi x1 - x1 ≤ 875e-9 * x1 / Real.log x1",
+  "points": 307,
+  "zh": "在 log x ≤ 1500 的前半对数段上，ψ 单侧上界成立。"
+ },
+ "1237ef4b01e4e1d51b71f01b": {
+  "file": "lean\\Conjectures\\Cuts\\Cut19385a72bc2f6987ab22c339.lean",
+  "theorem": "Conjectures.Cuts.Cut19385a72bc2f6987ab22c339",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (12 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (14 : ℕ) → Chebyshev.psi x1 ≤ x1 + 0.94 * √x1",
+  "points": 218,
+  "zh": "在区间 (10^12, 10^14] 上，素数加权和满足上界 psi(x) <= x + 0.94*sqrt(x)。"
+ },
+ "49562f55ceaf3164fb89b51a": {
+  "file": "lean\\Conjectures\\Cuts\\Cut19385a72bc2f6987ab22c339.lean",
+  "theorem": "Conjectures.Cuts.Cut19385a72bc2f6987ab22c339",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (12 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (14 : ℕ) → x1 - 0.94 * √x1 ≤ Chebyshev.psi x1",
+  "points": 218,
+  "zh": "在区间 (10^12, 10^14] 上，素数加权和满足下界 x - 0.94*sqrt(x) <= psi(x)。"
+ },
+ "d62a771143b1a1050296f08b": {
+  "file": "lean\\Conjectures\\Cuts\\Cut1d68dd97247065b730ec1937.lean",
+  "theorem": "Conjectures.Cuts.Cut1d68dd97247065b730ec1937",
+  "binder_index": 1,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (7 : ℕ) → (5 : ℕ) < x1 → x2 < x1 → x2.Coprime x1 → (8000000000 : ℕ) ≤ x3 → |∑ x10 ∈ Finset.range (x3 + (1 : ℕ)) with x10 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x10 - ↑x3 / ↑x1.totient| ≤ ↑x3 / ((840 : ℝ) * Real.log ↑x3)",
+  "points": 370,
+  "zh": "L-goldbach-cut-2157a709fa0b3dc3b1657a59 的拆题前提 1/2"
+ },
+ "3b94f6d8541dd1b6c18f38d5": {
+  "file": "lean\\Conjectures\\Cuts\\Cut1d68dd97247065b730ec1937.lean",
+  "theorem": "Conjectures.Cuts.Cut1d68dd97247065b730ec1937",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (8 : ℕ) ≤ x1 → x1 ≤ (10 : ℕ) → (5 : ℕ) < x1 → x2 < x1 → x2.Coprime x1 → (8000000000 : ℕ) ≤ x3 → |∑ x10 ∈ Finset.range (x3 + (1 : ℕ)) with x10 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x10 - ↑x3 / ↑x1.totient| ≤ ↑x3 / ((840 : ℝ) * Real.log ↑x3)",
+  "points": 370,
+  "zh": "L-goldbach-cut-2157a709fa0b3dc3b1657a59 的拆题前提 2/2"
+ },
+ "c27cac43f8f4bdd17e27ee6b": {
+  "file": "lean\\Conjectures\\Cuts\\Cut1e2d4359fe05a438a261b0dc.lean",
+  "theorem": "Conjectures.Cuts.Cut1e2d4359fe05a438a261b0dc",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (11 : ℕ) → x1 - Chebyshev.psi x1 ≤ 0.94 * √x1",
+  "points": 373,
+  "zh": "L-goldbach-cut-8ee887b3d92e71b72a9fbd09 的拆题前提 1/2"
+ },
+ "0cef4a41363f1e5eb3243203": {
+  "file": "lean\\Conjectures\\Cuts\\Cut1e2d4359fe05a438a261b0dc.lean",
+  "theorem": "Conjectures.Cuts.Cut1e2d4359fe05a438a261b0dc",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (11 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (12 : ℕ) → x1 - Chebyshev.psi x1 ≤ 0.94 * √x1",
+  "points": 373,
+  "zh": "L-goldbach-cut-8ee887b3d92e71b72a9fbd09 的拆题前提 2/2"
+ },
+ "ba968ab79140251f77a66a24": {
+  "file": "lean\\Conjectures\\Cuts\\Cut211f1094a6dc440ff6f3366b.lean",
+  "theorem": "Conjectures.Cuts.Cut211f1094a6dc440ff6f3366b",
+  "binder_index": 1,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → ∃ (x5 : ℕ) (x6 : ℕ), Nat.Prime x5 ∧ Nat.Prime x6 ∧ ∃ (x7 : Fin (6 : ℕ) → ℕ), x2 = x5 + x6 + ∑ x8 : Fin (6 : ℕ), (2 : ℕ) ^ (x7 x8 + (1 : ℕ))",
+  "points": 728,
+  "zh": "充分大的偶数可写成两个素数与恰好六个正指数二次幂之和。"
+ },
+ "52f8b87c53e537daa179e59f": {
+  "file": "lean\\Conjectures\\Cuts\\Cut21333de0757266ac94340b7f.lean",
+  "theorem": "Conjectures.Cuts.Cut21333de0757266ac94340b7f",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (9999999999999999999 : ℝ) < x1 → (10 : ℝ) ^ (19 : ℕ) ≤ x1 → Real.log x1 ≤ (1500 : ℝ) → |Chebyshev.psi x1 - x1| ≤ 875e-9 * x1 / Real.log x1",
+  "points": 302,
+  "zh": "大范围：对每个大于 9999999999999999999 的 x1，结论的其余条件成立。"
+ },
+ "25585ce02bc9c835920df467": {
+  "file": "lean\\Conjectures\\Cuts\\Cut2193697447a34883feb7f94e.lean",
+  "theorem": "Conjectures.Cuts.Cut2193697447a34883feb7f94e",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (12 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (15 : ℕ) → ∑ x4 ∈ Finset.range ⌈x1⌉₊ with Nat.Prime x4, (1 : ℝ) / ↑x4 ≤ Real.log (Real.log x1) + (Real.eulerMascheroniConstant + ∑' (x4 : Nat.Primes), (Real.log ((1 : ℝ) - (1 : ℝ) / ↑↑x4) + (1 : ℝ) / ↑↑x4)) + 6836e-9 / Real.log x1",
+  "points": 307,
+  "zh": "在 10^12 < x <= 10^15 上证明 Mertens 倒数素数和上界。"
+ },
+ "7d04a6b41b8702da8dbd47c5": {
+  "file": "lean\\Conjectures\\Cuts\\Cut2193697447a34883feb7f94e.lean",
+  "theorem": "Conjectures.Cuts.Cut2193697447a34883feb7f94e",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (15 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → ∑ x4 ∈ Finset.range ⌈x1⌉₊ with Nat.Prime x4, (1 : ℝ) / ↑x4 ≤ Real.log (Real.log x1) + (Real.eulerMascheroniConstant + ∑' (x4 : Nat.Primes), (Real.log ((1 : ℝ) - (1 : ℝ) / ↑↑x4) + (1 : ℝ) / ↑↑x4)) + 6836e-9 / Real.log x1",
+  "points": 307,
+  "zh": "在 10^15 < x <= 10^19 上证明 Mertens 倒数素数和上界。"
+ },
+ "82797e53d80c4a459f42c31b": {
+  "file": "lean\\Conjectures\\Cuts\\Cut2268f27e60d73ed0d3ec9cf2.lean",
+  "theorem": "Conjectures.Cuts.Cut2268f27e60d73ed0d3ec9cf2",
+  "binder_index": 1,
+  "statement": "∀ (x1 : Polynomial ℤ),   x1.natDegree = (3 : ℕ) →     (0 : ℤ) < x1.leadingCoeff →       ∀ (x4 : ℝ),         (0 : ℝ) < x4 →           x4 ≤ (3 / 8 : ℝ) →             ∃ (x7 : ℝ),               (0 : ℝ) < x7 ∧                 ∀ (x8 : ℕ),                   (2 : ℕ) ≤ x8 →                     have x10 : ℕ → Prop := fun (x10 : ℕ) =>                       have x11 : ℤ := (2 : ℤ) * Polynomial.eval (↑x10 : ℤ) x1;                       ¬∃ (x12 : ℕ) (x13 : ℕ), Nat.Prime x12 ∧ Nat.Prime x13 ∧ (↑x12 : ℤ) + (↑x13 : ℤ) = x11 ∧ |(↑x12 : ℤ) - (↑x13 : ℤ)| ^ (3 : ℕ) ≤ x11 ^ (2 : ℕ);                     (↑{x11 : ℕ | x11 ∈ Finset.Icc (1 : ℕ) x8 ∧ x10 x11}.ncard : ℝ) ≤ x7 * (↑x8 : ℝ) ^ ((5 / 8 : ℝ) + x4)",
+  "points": 509,
+  "zh": "核心区间 0 < eps <= 3/8 的三次平衡例外界（真正的困难部分）。"
+ },
+ "e69e6d767a1789e6bccfdef2": {
+  "file": "lean\\Conjectures\\Cuts\\Cut2347ac49ec805b472a1bc779.lean",
+  "theorem": "Conjectures.Cuts.Cut2347ac49ec805b472a1bc779",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → ℕ := fun (x1 : ℕ) =>   have x2 : ℕ := Min.min x1 (x1 ^ (3 : ℕ) / (2 : ℕ)).sqrt.sqrt;   have x3 : Finset ℕ := Finset.filter Nat.Prime (Finset.Icc (x1 - x2) x1);   have x4 : Finset ℕ := Finset.filter Nat.Prime (Finset.Icc x1 (x1 + x2));   (((∑ x5 ∈ x3, (Polynomial.monomial x5 : ℕ → Polynomial ℕ) (1 : ℕ)) * ∑ x5 ∈ x4, (Polynomial.monomial x5 : ℕ → Polynomial ℕ) (1 : ℕ)).coeff : ℕ → ℕ) ((2 : ℕ) * x1); ∀ (x2 : ℝ), (0 : ℝ) < x2 → ∀ (x4 : ℕ), ∃ (x5 : ℝ), (0 : ℝ) < x5 ∧ ∃ (x6 : ℕ), ∀ (x7 x8 : ℕ), x6 ≤ x7 → x8 ≤ x7 → (↑x7 : ℝ) ^ ((7 / 120 : ℝ) + x2) ≤ (↑x8 : ℝ) → (↑{x12 ∈ Finset.Icc (x7 - x8) x7 | Even x12 ∧ (0 : ℕ) < {x13 ∈ Finset.range (x12 + (1 : ℕ)) | Nat.Prime x13 ∧ Nat.Prime (x12 - x13)}.card ∧ x1 (x12 / (2 : ℕ)) = (0 : ℕ)}.card : ℝ) ≤ x5 * (↑x8 : ℝ) / ((1 : ℝ) + Real.log (↑x7 : ℝ)) ^ x4",
+  "points": 332,
+  "zh": "中心化的新增损失：同一范围内，是两素数之和、但在以 n/2 为中心、半径约 (n/2)^(3/4) 的窗口中没有对称素数对 p + p′ = n 的偶数，至多 C·H/(1+log X)^A。这一段承载两素数相距不超过 n^(3/4) 这一约束的全部内容。"
+ },
+ "deb9d32d046dbefdd6e85339": {
+  "file": "lean\\Conjectures\\Cuts\\Cut237b4653ce15d39a3899480a.lean",
+  "theorem": "Conjectures.Cuts.Cut237b4653ce15d39a3899480a",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (15 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (17 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 383,
+  "zh": "ψ 单侧误差在 (10^15, 10^17] 上不超过 0.94√x。"
+ },
+ "29a8d5f040854d5918f0232a": {
+  "file": "lean\\Conjectures\\Cuts\\Cut237b4653ce15d39a3899480a.lean",
+  "theorem": "Conjectures.Cuts.Cut237b4653ce15d39a3899480a",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (17 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 383,
+  "zh": "ψ 单侧误差在 (10^17, 10^19] 上不超过 0.94√x。"
+ },
+ "525253c7f9544942e8f95d65": {
+  "file": "lean\\Conjectures\\Cuts\\Cut247f73b20ca26662288ede1f.lean",
+  "theorem": "Conjectures.Cuts.Cut247f73b20ca26662288ede1f",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℕ), (10 : ℕ) ^ (11 : ℕ) ≤ x1 → x1 ≤ (500000000000 : ℕ) → |∑ x4 ∈ Finset.range (x1 + (1 : ℕ)), ArithmeticFunction.vonMangoldt x4 - ↑x1| ≤ (94 / 100 : ℝ) * √↑x1",
+  "points": 483,
+  "zh": "ψ 误差在 [10^11, 5·10^11] 上不超过 0.94√x。"
+ },
+ "2dad397333b0e307623aa420": {
+  "file": "lean\\Conjectures\\Cuts\\Cut247f73b20ca26662288ede1f.lean",
+  "theorem": "Conjectures.Cuts.Cut247f73b20ca26662288ede1f",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℕ), (500000000000 : ℕ) ≤ x1 → x1 ≤ (10 : ℕ) ^ (12 : ℕ) → |∑ x4 ∈ Finset.range (x1 + (1 : ℕ)), ArithmeticFunction.vonMangoldt x4 - ↑x1| ≤ (94 / 100 : ℝ) * √↑x1",
+  "points": 483,
+  "zh": "ψ 误差在 [5·10^11, 10^12] 上不超过 0.94√x。"
+ },
+ "937da55a61b14460db0558dc": {
+  "file": "lean\\Conjectures\\Cuts\\Cut24bb637820ae4ecad4126b95.lean",
+  "theorem": "Conjectures.Cuts.Cut24bb637820ae4ecad4126b95",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log ↑x1 else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp (↑((2 : ℝ) * Real.pi * x2) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), ↑(x4 x6) * x2 (↑x6 * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → Set ℝ := fun (x5 : ℕ) => {x6 : ℝ | ∃ (x7 : ℕ) (x8 : ℕ), (1 : ℕ) ≤ x7 ∧ x7 ≤ x4 x5 ∧ x8 ≤ x7 ∧ x8.Coprime x7 ∧ |x6 - ↑x8 / ↑x7| ≤ ↑(x4 x5) / (↑x7 * ↑x5)}; have x6 : ℕ → ℕ → ℝ := fun (x6 x7 : ℕ) => if x7 ^ (3 : ℕ) ≤ x6 then x1 x7 else (0 : ℝ); have x7 : ℕ → ℕ → ℝ := fun (x7 x8 : ℕ) => x1 x8 - x6 x7 x8; have x8 : ℕ → ℕ := fun (x8 : ℕ) => Max.max (1 : ℕ) (Nat.log (2 : ℕ) x8 / (2 : ℕ)); have x9 : ℕ → ℝ → ℝ := fun (x9 : ℕ) (x10 : ℝ) => (∑ x11 ∈ Finset.range (x8 x9), Real.cos ((2 : ℝ) * Real.pi * (2 : ℝ) ^ (x11 + (1 : ℕ)) * x10)) / ↑(x8 x9); have x10 : ℕ → Set ℝ := fun (x10 : ℕ) => {x11 : ℝ | x11 ∉ x5 x10 ∧ (1 / 2 : ℝ) < x9 x10 x11}; have x11 : ℕ → (ℕ → Prop) → Set ℝ := fun (x11 : ℕ) (x12 : ℕ → Prop) => {x13 : ℝ | ∃ (x14 : ℕ) (x15 : ℕ), (1 : ℕ) ≤ x14 ∧ x14 ≤ x4 x11 ^ (2 : ℕ) ∧ x15 ≤ x14 ∧ x15.Coprime x14 ∧ x12 x14 ∧ |x13 - ↑x15 / ↑x14| ≤ ↑(x4 x11) ^ (2 : ℕ) / (↑x14 * ↑x11)}; have x12 : ℕ → ℝ → ℝ := fun (x12 : ℕ) (x13 : ℝ) => ‖x3 x12 (x7 x12) x13‖ ^ (2 : ℕ); have x13 : ℕ → ℝ := fun (x13 : ℕ) => ↑x13 * ((1 : ℝ) + Real.log ↑x13) ^ (4 : ℕ); have x14 : Set ℝ → (ℝ → ℝ) → ℝ := fun (x14 : Set ℝ) (x15 : ℝ → ℝ) => intervalIntegral (x14.indicator x15) (0 : ℝ) (1 : ℝ) MeasureTheory.MeasureSpace.volume; ∃ (x15 : ℕ), ∀ x16 ≥ x15, (10 : ℕ) ^ (12 : ℕ) < x16 → Even x16 → x14 ((x10 x16 \\ x11 x16 fun (x20 : ℕ) => True) ∩ {x20 : ℝ | x13 x16 < x12 x16 x20}) (x12 x16) ≤ ↑x16 / (4608 : ℝ)",
+  "points": 402,
+  "zh": "L-goldbach-cut-e22dd774be5a51f8205056d1 的拆题前提 1/2"
+ },
+ "e06ba99d923d4d969d77a699": {
+  "file": "lean\\Conjectures\\Cuts\\Cut24bb637820ae4ecad4126b95.lean",
+  "theorem": "Conjectures.Cuts.Cut24bb637820ae4ecad4126b95",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log ↑x1 else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp (↑((2 : ℝ) * Real.pi * x2) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), ↑(x4 x6) * x2 (↑x6 * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → Set ℝ := fun (x5 : ℕ) => {x6 : ℝ | ∃ (x7 : ℕ) (x8 : ℕ), (1 : ℕ) ≤ x7 ∧ x7 ≤ x4 x5 ∧ x8 ≤ x7 ∧ x8.Coprime x7 ∧ |x6 - ↑x8 / ↑x7| ≤ ↑(x4 x5) / (↑x7 * ↑x5)}; have x6 : ℕ → ℕ → ℝ := fun (x6 x7 : ℕ) => if x7 ^ (3 : ℕ) ≤ x6 then x1 x7 else (0 : ℝ); have x7 : ℕ → ℕ → ℝ := fun (x7 x8 : ℕ) => x1 x8 - x6 x7 x8; have x8 : ℕ → ℕ := fun (x8 : ℕ) => Max.max (1 : ℕ) (Nat.log (2 : ℕ) x8 / (2 : ℕ)); have x9 : ℕ → ℝ → ℝ := fun (x9 : ℕ) (x10 : ℝ) => (∑ x11 ∈ Finset.range (x8 x9), Real.cos ((2 : ℝ) * Real.pi * (2 : ℝ) ^ (x11 + (1 : ℕ)) * x10)) / ↑(x8 x9); have x10 : ℕ → Set ℝ := fun (x10 : ℕ) => {x11 : ℝ | x11 ∉ x5 x10 ∧ (1 / 2 : ℝ) < x9 x10 x11}; have x11 : ℕ → (ℕ → Prop) → Set ℝ := fun (x11 : ℕ) (x12 : ℕ → Prop) => {x13 : ℝ | ∃ (x14 : ℕ) (x15 : ℕ), (1 : ℕ) ≤ x14 ∧ x14 ≤ x4 x11 ^ (2 : ℕ) ∧ x15 ≤ x14 ∧ x15.Coprime x14 ∧ x12 x14 ∧ |x13 - ↑x15 / ↑x14| ≤ ↑(x4 x11) ^ (2 : ℕ) / (↑x14 * ↑x11)}; have x12 : ℕ → ℝ → ℝ := fun (x12 : ℕ) (x13 : ℝ) => ‖x3 x12 (x7 x12) x13‖ ^ (2 : ℕ); have x13 : ℕ → ℝ := fun (x13 : ℕ) => ↑x13 * ((1 : ℝ) + Real.log ↑x13) ^ (4 : ℕ); have x14 : Set ℝ → (ℝ → ℝ) → ℝ := fun (x14 : Set ℝ) (x15 : ℝ → ℝ) => intervalIntegral (x14.indicator x15) (0 : ℝ) (1 : ℝ) MeasureTheory.MeasureSpace.volume; ∃ (x15 : ℕ), ∀ x16 ≥ x15, (10 : ℕ) ^ (12 : ℕ) < x16 → Even x16 → x14 ((x10 x16 \\ x11 x16 fun (x20 : ℕ) => True) ∩ {x20 : ℝ | x13 x16 < x12 x16 x20}) (x12 x16) ≤ ↑x16 / (4000 : ℝ)",
+  "points": 402,
+  "zh": "L-goldbach-cut-e22dd774be5a51f8205056d1 的拆题前提 2/2"
+ },
+ "8156daaade8bff544b80e442": {
+  "file": "lean\\Conjectures\\Cuts\\Cut26c34379b11f264e773b06bf.lean",
+  "theorem": "Conjectures.Cuts.Cut26c34379b11f264e773b06bf",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (14 : ℕ) → -(0.94 * √x1) ≤ Chebyshev.psi x1 - x1 ∧ (0 : ℝ) ≤ x1",
+  "points": 377,
+  "zh": "[10^10, 10^14] 上 ψ 的单侧下界成立且 x ≥ 0。"
+ },
+ "75a9244d2cfbb2f46f5db6b7": {
+  "file": "lean\\Conjectures\\Cuts\\Cut26c34379b11f264e773b06bf.lean",
+  "theorem": "Conjectures.Cuts.Cut26c34379b11f264e773b06bf",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → -(0.94 * √x1) ≤ Chebyshev.psi x1 - x1 ∧ (0 : ℝ) ≤ x1",
+  "points": 377,
+  "zh": "[10^14, 10^19] 上同一结论成立。"
+ },
+ "4500435977e217e50278ce90": {
+  "file": "lean\\Conjectures\\Cuts\\Cut27d3f36d0ca2f22b806295de.lean",
+  "theorem": "Conjectures.Cuts.Cut27d3f36d0ca2f22b806295de",
+  "binder_index": 2,
+  "statement": "let x1 : ℕ → Prop := fun (x1 : ℕ) => Nat.Prime x1 ∧ (x1 + (2 : ℕ)).primeFactorsList.length ≤ (2 : ℕ); let x2 : ℕ → Prop := fun (x2 : ℕ) => ¬((x2 = (1 : ℕ) ∨ (3 : ℕ) ∣ x2) ∧ Nat.Prime ((6 : ℕ) * x2 + (1 : ℕ)) ∧ Nat.Prime ((2 : ℕ) * x2 + (1 : ℕ))) ∧ {x3 ∈ Finset.range x2 | Nat.Prime ((6 : ℕ) * x3 + (5 : ℕ)) ∧ Nat.Prime ((6 : ℕ) * (x2 - (1 : ℕ) - x3) + (5 : ℕ))}.Nonempty ∧ ¬{x3 ∈ Finset.range x2 | x1 ((6 : ℕ) * x3 + (5 : ℕ)) ∧ x1 ((6 : ℕ) * (x2 - (1 : ℕ) - x3) + (5 : ℕ))}.Nonempty; ∃ (x3 : ℝ), (0 : ℝ) < x3 ∧ x3 < (1 : ℝ) ∧ ∃ (x4 : ℕ), ∀ x5 ≥ x4, (↑{x7 ∈ Finset.Icc (1 : ℕ) (x5 ^ (2 : ℕ)) | x7.sqrt ^ (2 : ℕ) = x7 ∧ x2 x7}.card : ℝ) ≤ (↑x5 : ℝ) ^ ((1 : ℝ) - x3)",
+  "points": 299,
+  "zh": "陈氏约束的新增损失：同一批平方指标中，6m+4 是两个模 6 余 5 的素数之和、但不是两个这样的陈氏素数之和的 m 至多 X^(1−δ)。这一段承载 p+2 至多两个素因子这一约束的全部内容。"
+ },
+ "dc020fe256f426af9c414594": {
+  "file": "lean\\Conjectures\\Cuts\\Cut287c9a004451e6be2a777ee1.lean",
+  "theorem": "Conjectures.Cuts.Cut287c9a004451e6be2a777ee1",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (0 : ℝ) < x1 → (10 : ℝ) ^ (12 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (14 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 332,
+  "zh": "大范围：对每个大于 0 的 x1，结论的其余条件成立。"
+ },
+ "e4ac785c476f83335ee1c9f4": {
+  "file": "lean\\Conjectures\\Cuts\\Cut29f799767afba9b921d384a3.lean",
+  "theorem": "Conjectures.Cuts.Cut29f799767afba9b921d384a3",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (15 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x1 ≤ (30 : ℕ) → x2 < x1 → x2.Coprime x1 → (1000000000000 : ℕ) ≤ x3 → ∑ x10 ∈ Finset.range (x3 + (1 : ℕ)) with x10 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x10 - ↑x3 / ↑x1.totient ≤ ↑x3 / ((840 : ℝ) * Real.log ↑x3)",
+  "points": 300,
+  "zh": "L-goldbach-cut-06dcbd3963a8741c19660af3 的拆题前提 2/2"
+ },
+ "0591a6f08ab0a403450af054": {
+  "file": "lean\\Conjectures\\Cuts\\Cut2a0aae6a1a8e72500bd88562.lean",
+  "theorem": "Conjectures.Cuts.Cut2a0aae6a1a8e72500bd88562",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (6 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 643,
+  "zh": "筛法范围的切比雪夫 ψ 误差：10^6 ≤ x ≤ 10^10 时不超过 0.94√x。"
+ },
+ "808f31130c35963e4b525f94": {
+  "file": "lean\\Conjectures\\Cuts\\Cut2ab976c555c548a339c2edbd.lean",
+  "theorem": "Conjectures.Cuts.Cut2ab976c555c548a339c2edbd",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (3 : ℝ) * (10 : ℝ) ^ (9 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 392,
+  "zh": "右半 (3·10^9, 10^10] 上的同一双侧界。"
+ },
+ "6a1c12320ac72a840e2ad4a7": {
+  "file": "lean\\Conjectures\\Cuts\\Cut2b6eb662ffbb5881e52fdef9.lean",
+  "theorem": "Conjectures.Cuts.Cut2b6eb662ffbb5881e52fdef9",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (0 : ℝ) < x1 → ∀ (x3 : ℕ), ∃ (x4 : ℝ), (0 : ℝ) < x4 ∧ ∃ (x5 : ℕ), ∀ (x6 x7 : ℕ), x5 ≤ x6 → x7 ≤ x6 → (↑x6 : ℝ) ^ ((7 / 120 : ℝ) + x1) ≤ (↑x7 : ℝ) → (↑x7 : ℝ) < (↑x6 : ℝ) ^ (1 / 2 : ℝ) → (↑{x12 ∈ Finset.Icc (x6 - x7) x6 | Even x12 ∧ ¬(0 : ℕ) < {x13 ∈ Finset.range (x12 + (1 : ℕ)) | Nat.Prime x13 ∧ Nat.Prime (x12 - x13)}.card}.card : ℝ) ≤ x4 * (↑x7 : ℝ) / ((1 : ℝ) + Real.log (↑x6 : ℝ)) ^ x3",
+  "points": 337,
+  "zh": "Grimmelt 已知范围：X^(7/120+ε) ≤ H < √X 时，[X−H, X] 中非哥德巴赫偶数的个数至多 C·H/(1+log X)^A。这是 arXiv:1910.05187 的短区间例外集定理在 √X 以下的部分。"
+ },
+ "36b957809c90ab73bc92b1a0": {
+  "file": "lean\\Conjectures\\Cuts\\Cut2b6eb662ffbb5881e52fdef9.lean",
+  "theorem": "Conjectures.Cuts.Cut2b6eb662ffbb5881e52fdef9",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (0 : ℝ) < x1 → ∀ (x3 : ℕ), ∃ (x4 : ℝ), (0 : ℝ) < x4 ∧ ∃ (x5 : ℕ), ∀ (x6 x7 : ℕ), x5 ≤ x6 → x7 ≤ x6 → (↑x6 : ℝ) ^ ((7 / 120 : ℝ) + x1) ≤ (↑x7 : ℝ) → (↑x7 : ℝ) < (↑x6 : ℝ) ^ (1 / 2 : ℝ) → (↑{x12 ∈ Finset.Icc (x6 - x7) x6 | Even x12 ∧ (0 : ℕ) < {x13 ∈ Finset.range (x12 + (1 : ℕ)) | Nat.Prime x13 ∧ Nat.Prime (x12 - x13)}.card ∧ ¬(0 : ℕ) < {x13 ∈ Finset.range (x12 + (1 : ℕ)) | Nat.Prime x13 ∧ Nat.Prime (x12 - x13) ∧ Nat.Prime (x12 - x13 + (6 : ℕ))}.card}.card : ℝ) ≤ x4 * (↑x7 : ℝ) / ((1 : ℝ) + Real.log (↑x6 : ℝ)) ^ x3",
+  "points": 335,
+  "zh": "移位条件的新增损失：同一范围内，是两素数之和、但没有任何表示 p + q 使 q + 6 也是素数的偶数，至多 C·H/(1+log X)^A。这一段承载 q 与 q+6 同为素数这一额外约束的全部内容。"
+ },
+ "5c4a1528349d772047b750ac": {
+  "file": "lean\\Conjectures\\Cuts\\Cut2e58509b50a150764c644e8b.lean",
+  "theorem": "Conjectures.Cuts.Cut2e58509b50a150764c644e8b",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (16 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 353,
+  "zh": "下段区间 10^14 至 10^16 上的单侧 Chebyshev 误差界 psi x - x <= 0.94 sqrt x。"
+ },
+ "7870ffe2372d10775afdb134": {
+  "file": "lean\\Conjectures\\Cuts\\Cut2e58509b50a150764c644e8b.lean",
+  "theorem": "Conjectures.Cuts.Cut2e58509b50a150764c644e8b",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (16 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 353,
+  "zh": "上段区间 10^16 至 10^19 上的单侧 Chebyshev 误差界 psi x - x <= 0.94 sqrt x。"
+ },
+ "4254a37fe4d0e17c3e4053b7": {
+  "file": "lean\\Conjectures\\Cuts\\Cut2f448c04278b9f40345dfcd1.lean",
+  "theorem": "Conjectures.Cuts.Cut2f448c04278b9f40345dfcd1",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (999999 : ℝ) < x1 → (10 : ℝ) ^ (6 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 374,
+  "zh": "大范围：对每个大于 999999 的 x1，结论的其余条件成立。"
+ },
+ "5849cb4f8bb999baaae4abf3": {
+  "file": "lean\\Conjectures\\Cuts\\Cut31000198f089defe81b164c1.lean",
+  "theorem": "Conjectures.Cuts.Cut31000198f089defe81b164c1",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log ↑x1 else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp (↑((2 : ℝ) * Real.pi * x2) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), ↑(x4 x6) * x2 (↑x6 * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → Set ℝ := fun (x5 : ℕ) => {x6 : ℝ | ∃ (x7 : ℕ) (x8 : ℕ), (1 : ℕ) ≤ x7 ∧ x7 ≤ x4 x5 ∧ x8 ≤ x7 ∧ x8.Coprime x7 ∧ |x6 - ↑x8 / ↑x7| ≤ ↑(x4 x5) / (↑x7 * ↑x5)}; have x6 : ℕ → ℕ → ℝ := fun (x6 x7 : ℕ) => if x7 ^ (3 : ℕ) ≤ x6 then x1 x7 else (0 : ℝ); have x7 : ℕ → ℕ → ℝ := fun (x7 x8 : ℕ) => x1 x8 - x6 x7 x8; have x8 : ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℂ := fun (x8 : ℕ) (x9 x10 : ℕ → ℝ) => ∫ (x11 : ℝ) in (0 : ℝ)..(1 : ℝ), (x5 x8)ᶜ.indicator (fun (x12 : ℝ) => x3 x8 x9 x12 * x3 x8 x10 x12 * x2 (-↑x8 * x12)) x11; ∃ (x9 : ℕ), ∀ x10 ≥ x9, (10 : ℕ) ^ (30 : ℕ) < x10 → Even x10 → -↑x10 / (288 : ℝ) ≤ (x8 x10 (x7 x10) (x7 x10)).re",
+  "points": 502,
+  "zh": "L-goldbach-cut-546f72845d950eebca16af53 的拆题前提 2/2"
+ },
+ "62a7d6af88024a3646d5edd4": {
+  "file": "lean\\Conjectures\\Cuts\\Cut33382a033ece7b5fa15ca66d.lean",
+  "theorem": "Conjectures.Cuts.Cut33382a033ece7b5fa15ca66d",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (9 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 517,
+  "zh": "在 10^9 到 10^10 的区间上给出同一上界，这一段留给显式公式的大参数方法。"
+ },
+ "93e98dcc1492e248aeac564e": {
+  "file": "lean\\Conjectures\\Cuts\\Cut34ece1550f54d38e0f43fb05.lean",
+  "theorem": "Conjectures.Cuts.Cut34ece1550f54d38e0f43fb05",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (15 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1 ∧ (10 : ℝ) ^ (10 : ℕ) ≤ x1",
+  "points": 408,
+  "zh": "冻结的 Chebyshev psi 上界，附加下界条件（已由 10^10 ≤ x1 蕴含）。"
+ },
+ "beb0a2ac68700a43ff11315b": {
+  "file": "lean\\Conjectures\\Cuts\\Cut358694d32044628f51532179.lean",
+  "theorem": "Conjectures.Cuts.Cut358694d32044628f51532179",
+  "binder_index": 1,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → (0 : ℕ) < {x5 ∈ (Finset.range (x2 + (1 : ℕ))).product (Fintype.piFinset fun (x5 : Fin (5 : ℕ)) => Finset.range (x2 + (1 : ℕ))) | Nat.Prime x5.1 ∧ Nat.Prime (x2 - (x5.1 + ∑ x6 : Fin (5 : ℕ), (2 : ℕ) ^ (x5.2 x6 + (1 : ℕ))))}.card",
+  "points": 775,
+  "zh": "每个充分大偶数 N 都有正数量的容许对 (p, a)：p 为素数，且 N - (p + Σ_{i<5} 2^(a_i+1)) 也是素数。"
+ },
+ "bae69ead3f01988b1d051b0c": {
+  "file": "lean\\Conjectures\\Cuts\\Cut3719d5ac56475964d7b51ffb.lean",
+  "theorem": "Conjectures.Cuts.Cut3719d5ac56475964d7b51ffb",
+  "binder_index": 1,
+  "statement": "have x1 : ℝ := Real.eulerMascheroniConstant + ∑' (x1 : Nat.Primes), (Real.log ((1 : ℝ) - (1 : ℝ) / ↑↑x1) + (1 : ℝ) / ↑↑x1); ∀ (x2 : ℕ), (10 : ℕ) ^ (8 : ℕ) < x2 → x2 ≤ (10 : ℕ) ^ (10 : ℕ) → Real.log (Real.log ↑x2) + x1 - 2964e-9 / Real.log ↑x2 ≤ ∑ x5 ∈ Finset.range x2 with Nat.Prime x5, (1 : ℝ) / ↑x5",
+  "points": 315,
+  "zh": "在整数网格 (10^8, 10^10] 上证明同一条素数倒数和离散下界。"
+ },
+ "c8aeaad38bcfa8fd2f2a1749": {
+  "file": "lean\\Conjectures\\Cuts\\Cut3719d5ac56475964d7b51ffb.lean",
+  "theorem": "Conjectures.Cuts.Cut3719d5ac56475964d7b51ffb",
+  "binder_index": 2,
+  "statement": "have x1 : ℝ := Real.eulerMascheroniConstant + ∑' (x1 : Nat.Primes), (Real.log ((1 : ℝ) - (1 : ℝ) / ↑↑x1) + (1 : ℝ) / ↑↑x1); ∀ (x2 : ℕ), (10 : ℕ) ^ (10 : ℕ) < x2 → x2 ≤ (10 : ℕ) ^ (12 : ℕ) → Real.log (Real.log ↑x2) + x1 - 2964e-9 / Real.log ↑x2 ≤ ∑ x5 ∈ Finset.range x2 with Nat.Prime x5, (1 : ℝ) / ↑x5",
+  "points": 315,
+  "zh": "在整数网格 (10^10, 10^12] 上证明同一条素数倒数和离散下界。"
+ },
+ "644146d13e2a49153dafa48d": {
+  "file": "lean\\Conjectures\\Cuts\\Cut373fd425e1ff4b3368cd47d0.lean",
+  "theorem": "Conjectures.Cuts.Cut373fd425e1ff4b3368cd47d0",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (12 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (14 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 538,
+  "zh": "L-goldbach-cut-79e31153082f60dc62ee49b0 的拆题前提 2/2"
+ },
+ "b5d93e724e331801cf5f4a53": {
+  "file": "lean\\Conjectures\\Cuts\\Cut399c7d170c4b4dc4bb2820d3.lean",
+  "theorem": "Conjectures.Cuts.Cut399c7d170c4b4dc4bb2820d3",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (12 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (13 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1 ∧ (10 : ℝ) ^ (12 : ℕ) ≤ x1",
+  "points": 379,
+  "zh": "L-goldbach-cut-74d80f4a3dc6aafad15e1b2b 的拆题前提 1/2"
+ },
+ "d93fefa9679d7e614ea9d7f6": {
+  "file": "lean\\Conjectures\\Cuts\\Cut399c7d170c4b4dc4bb2820d3.lean",
+  "theorem": "Conjectures.Cuts.Cut399c7d170c4b4dc4bb2820d3",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (13 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (14 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1 ∧ (10 : ℝ) ^ (12 : ℕ) ≤ x1",
+  "points": 379,
+  "zh": "L-goldbach-cut-74d80f4a3dc6aafad15e1b2b 的拆题前提 2/2"
+ },
+ "008da8e84cc39632e0dd14af": {
+  "file": "lean\\Conjectures\\Cuts\\Cut3be515c6b3c14380fbc74177.lean",
+  "theorem": "Conjectures.Cuts.Cut3be515c6b3c14380fbc74177",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log ↑x1 else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp (↑((2 : ℝ) * Real.pi * x2) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), ↑(x4 x6) * x2 (↑x6 * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → Set ℝ := fun (x5 : ℕ) => {x6 : ℝ | ∃ (x7 : ℕ) (x8 : ℕ), (1 : ℕ) ≤ x7 ∧ x7 ≤ x4 x5 ∧ x8 ≤ x7 ∧ x8.Coprime x7 ∧ |x6 - ↑x8 / ↑x7| ≤ ↑(x4 x5) / (↑x7 * ↑x5)}; have x6 : ℕ → ℕ → ℝ := fun (x6 x7 : ℕ) => if x7 ^ (3 : ℕ) ≤ x6 then x1 x7 else (0 : ℝ); have x7 : ℕ → ℕ → ℝ := fun (x7 x8 : ℕ) => x1 x8 - x6 x7 x8; have x8 : ℕ → ℕ := fun (x8 : ℕ) => Max.max (1 : ℕ) (Nat.log (2 : ℕ) x8 / (2 : ℕ)); have x9 : ℕ → ℝ → ℝ := fun (x9 : ℕ) (x10 : ℝ) => (∑ x11 ∈ Finset.range (x8 x9), Real.cos ((2 : ℝ) * Real.pi * (2 : ℝ) ^ (x11 + (1 : ℕ)) * x10)) / ↑(x8 x9); have x10 : ℕ → Set ℝ := fun (x10 : ℕ) => {x11 : ℝ | x11 ∉ x5 x10 ∧ (1 / 2 : ℝ) < x9 x10 x11}; have x11 : ℕ → (ℕ → Prop) → Set ℝ := fun (x11 : ℕ) (x12 : ℕ → Prop) => {x13 : ℝ | ∃ (x14 : ℕ) (x15 : ℕ), (1 : ℕ) ≤ x14 ∧ x14 ≤ x4 x11 ^ (2 : ℕ) ∧ x15 ≤ x14 ∧ x15.Coprime x14 ∧ x12 x14 ∧ |x13 - ↑x15 / ↑x14| ≤ ↑(x4 x11) ^ (2 : ℕ) / (↑x14 * ↑x11)}; have x12 : ℕ → ℝ → ℝ := fun (x12 : ℕ) (x13 : ℝ) => ‖x3 x12 (x7 x12) x13‖ ^ (2 : ℕ); have x13 : ℕ → ℝ := fun (x13 : ℕ) => ↑x13 * ((1 : ℝ) + Real.log ↑x13) ^ (4 : ℕ); have x14 : Set ℝ → (ℝ → ℝ) → ℝ := fun (x14 : Set ℝ) (x15 : ℝ → ℝ) => intervalIntegral (x14.indicator x15) (0 : ℝ) (1 : ℝ) MeasureTheory.MeasureSpace.volume; ∃ (x15 : ℕ), ∀ x16 ≥ x15, (10 : ℕ) ^ (12 : ℕ) < x16 → Even x16 → x14 ((x10 x16 \\ x11 x16 fun (x20 : ℕ) => True) ∩ {x20 : ℝ | x13 x16 < x12 x16 x20}) (x12 x16) ≤ ↑x16 / (14000 : ℝ)",
+  "points": 393,
+  "zh": "L-goldbach-cut-4ba52d9915a19db1ac011366 的拆题前提 2/2"
+ },
+ "0c2a6a36bd15e7e42d80ef89": {
+  "file": "lean\\Conjectures\\Cuts\\Cut3ca788e2c8573747948287b6.lean",
+  "theorem": "Conjectures.Cuts.Cut3ca788e2c8573747948287b6",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (0 : ℝ) < x1 → Real.exp (200 : ℝ) < x1 → ∑ x4 ∈ Finset.range ⌈x1⌉₊ with Nat.Prime x4, (1 : ℝ) / ↑x4 ≤ Real.log (Real.log x1) + (Real.eulerMascheroniConstant + ∑' (x4 : Nat.Primes), (Real.log ((1 : ℝ) - (1 : ℝ) / ↑↑x4) + (1 : ℝ) / ↑↑x4)) + 6836e-9 / Real.log x1",
+  "points": 314,
+  "zh": "尾部 x > exp 200 上的同一上界。"
+ },
+ "ddf42a4997c34cd531968b33": {
+  "file": "lean\\Conjectures\\Cuts\\Cut3d90c98a1cd08ca6c459e277.lean",
+  "theorem": "Conjectures.Cuts.Cut3d90c98a1cd08ca6c459e277",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log ↑x1 else (0 : ℝ); have x2 : ℕ → ℕ := fun (x2 : ℕ) => Nat.log (2 : ℕ) (x2 + (2 : ℕ)) ^ (2 : ℕ); have x3 : ℕ → Set ℝ := fun (x3 : ℕ) => {x4 : ℝ | ∃ (x5 : ℕ) (x6 : ℕ), (1 : ℕ) ≤ x5 ∧ x5 ≤ x2 x3 ∧ x6 ≤ x5 ∧ x6.Coprime x5 ∧ |x4 - ↑x6 / ↑x5| ≤ ↑(x2 x3) / (↑x5 * ↑x3)}; have x4 : ℕ → ℕ → ℝ := fun (x4 x5 : ℕ) => if x5 ^ (3 : ℕ) ≤ x4 then x1 x5 else (0 : ℝ); have x5 : ℕ → ℕ → ℝ := fun (x5 x6 : ℕ) => x1 x6 - x4 x5 x6; have x6 : ℕ → ℕ := fun (x6 : ℕ) => Max.max (1 : ℕ) (Nat.log (2 : ℕ) x6 / (2 : ℕ)); have x7 : ℕ → ℝ → ℝ := fun (x7 : ℕ) (x8 : ℝ) => (∑ x9 ∈ Finset.range (x6 x7), Real.cos ((2 : ℝ) * Real.pi * (2 : ℝ) ^ (x9 + (1 : ℕ)) * x8)) / ↑(x6 x7); have x8 : ℕ → Set ℝ := fun (x8 : ℕ) => {x9 : ℝ | x9 ∉ x3 x8 ∧ (1 / 2 : ℝ) < x7 x8 x9}; have x9 : ℕ → ℕ → ℝ := fun (x9 x10 : ℕ) => intervalIntegral ((x8 x9).indicator fun (x11 : ℝ) => Real.cos ((2 : ℝ) * Real.pi * ↑x10 * x11)) (0 : ℝ) (1 : ℝ) MeasureTheory.MeasureSpace.volume; have x10 : ℕ → ℕ → (ℕ → ℝ) → ℝ := fun (x10 x11 : ℕ) (x12 : ℕ → ℝ) => ∑ x13 ∈ Finset.range (x10 + (1 : ℕ) - x11), x12 x13 * x12 (x13 + x11); have x11 : ℕ → ℝ := fun (x11 : ℕ) => if (2 : ℕ) ∣ x11 then ((15 / 32 : ℝ) * if (3 : ℕ) ∣ x11 then (2 : ℝ) else (1 : ℝ)) * if (5 : ℕ) ∣ x11 then (4 : ℝ) else (3 : ℝ) else (0 : ℝ); ∃ (x12 : ℕ), ∀ x13 ≥ x12, Even x13 → ((2 : ℝ) * ∑ x16 ∈ Finset.Icc (x6 x13 ^ (2 : ℕ) + (1 : ℕ)) x13, if x13.sqrt < x16 ∧ x13 / (2 : ℕ) < x16 ∧ x16 ≤ x13 / (2 : ℕ) + x13 / (4 : ℕ) then (x10 x13 x16 (x5 x13) - ↑(x13 + (1 : ℕ) - x16) * x11 x16) * x9 x13 x16 else (0 : ℝ)) ≤ ↑x13 / (18432 : ℝ)",
+  "points": 228,
+  "zh": "极长段位移的近端：位移满足 ⌊n/2⌋ < h ≤ ⌊n/2⌋ + ⌊n/4⌋ 的部分，带符号超额至多为 n/18432。"
+ },
+ "8f1bc648893988255373518a": {
+  "file": "lean\\Conjectures\\Cuts\\Cut3d90c98a1cd08ca6c459e277.lean",
+  "theorem": "Conjectures.Cuts.Cut3d90c98a1cd08ca6c459e277",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log ↑x1 else (0 : ℝ); have x2 : ℕ → ℕ := fun (x2 : ℕ) => Nat.log (2 : ℕ) (x2 + (2 : ℕ)) ^ (2 : ℕ); have x3 : ℕ → Set ℝ := fun (x3 : ℕ) => {x4 : ℝ | ∃ (x5 : ℕ) (x6 : ℕ), (1 : ℕ) ≤ x5 ∧ x5 ≤ x2 x3 ∧ x6 ≤ x5 ∧ x6.Coprime x5 ∧ |x4 - ↑x6 / ↑x5| ≤ ↑(x2 x3) / (↑x5 * ↑x3)}; have x4 : ℕ → ℕ → ℝ := fun (x4 x5 : ℕ) => if x5 ^ (3 : ℕ) ≤ x4 then x1 x5 else (0 : ℝ); have x5 : ℕ → ℕ → ℝ := fun (x5 x6 : ℕ) => x1 x6 - x4 x5 x6; have x6 : ℕ → ℕ := fun (x6 : ℕ) => Max.max (1 : ℕ) (Nat.log (2 : ℕ) x6 / (2 : ℕ)); have x7 : ℕ → ℝ → ℝ := fun (x7 : ℕ) (x8 : ℝ) => (∑ x9 ∈ Finset.range (x6 x7), Real.cos ((2 : ℝ) * Real.pi * (2 : ℝ) ^ (x9 + (1 : ℕ)) * x8)) / ↑(x6 x7); have x8 : ℕ → Set ℝ := fun (x8 : ℕ) => {x9 : ℝ | x9 ∉ x3 x8 ∧ (1 / 2 : ℝ) < x7 x8 x9}; have x9 : ℕ → ℕ → ℝ := fun (x9 x10 : ℕ) => intervalIntegral ((x8 x9).indicator fun (x11 : ℝ) => Real.cos ((2 : ℝ) * Real.pi * ↑x10 * x11)) (0 : ℝ) (1 : ℝ) MeasureTheory.MeasureSpace.volume; have x10 : ℕ → ℕ → (ℕ → ℝ) → ℝ := fun (x10 x11 : ℕ) (x12 : ℕ → ℝ) => ∑ x13 ∈ Finset.range (x10 + (1 : ℕ) - x11), x12 x13 * x12 (x13 + x11); have x11 : ℕ → ℝ := fun (x11 : ℕ) => if (2 : ℕ) ∣ x11 then ((15 / 32 : ℝ) * if (3 : ℕ) ∣ x11 then (2 : ℝ) else (1 : ℝ)) * if (5 : ℕ) ∣ x11 then (4 : ℝ) else (3 : ℝ) else (0 : ℝ); ∃ (x12 : ℕ), ∀ x13 ≥ x12, Even x13 → ((2 : ℝ) * ∑ x16 ∈ Finset.Icc (x6 x13 ^ (2 : ℕ) + (1 : ℕ)) x13, if x13.sqrt < x16 ∧ x13 / (2 : ℕ) + x13 / (4 : ℕ) < x16 then (x10 x13 x16 (x5 x13) - ↑(x13 + (1 : ℕ) - x16) * x11 x16) * x9 x13 x16 else (0 : ℝ)) ≤ ↑x13 / (18432 : ℝ)",
+  "points": 228,
+  "zh": "极长段位移的尾端：位移满足 ⌊n/2⌋ + ⌊n/4⌋ < h 的部分，带符号超额至多为 n/18432。"
+ },
+ "165028150be5758c5fb9d421": {
+  "file": "lean\\Conjectures\\Cuts\\Cut3daffda900460affb02df3c5.lean",
+  "theorem": "Conjectures.Cuts.Cut3daffda900460affb02df3c5",
+  "binder_index": 1,
+  "statement": "RiemannHypothesis → ∀ (x2 x3 : ℝ), (10 : ℝ) ^ (13 : ℕ) ≤ x2 → x2 ≤ (10 : ℝ) ^ (16 : ℕ) → (0 : ℝ) < x3 → x3 ≤ (1 : ℝ) / (10 : ℝ) ^ (13 : ℕ) → (1 : ℝ) < x3 * x2 → ∫ (x9 : ℝ) in (1 : ℝ)..x2, (Chebyshev.theta (((1 : ℝ) + x3) * x9) - Chebyshev.theta x9 - x3 * x9) ^ (2 : ℕ) ≤ (25571 / 10000 : ℝ) * x3 * Real.log ((20001 / 10000 : ℝ) / x3) * x2 ^ (2 : ℕ)",
+  "points": 336,
+  "zh": "在 RH 与 10^13 ≤ x ≤ 10^16 的有限尺度段上成立该二阶矩估计。"
+ },
+ "cc06f2117ef76f499077bcc3": {
+  "file": "lean\\Conjectures\\Cuts\\Cut3e0fd5f3d3ade9fa91c279b0.lean",
+  "theorem": "Conjectures.Cuts.Cut3e0fd5f3d3ade9fa91c279b0",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (13 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (14 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 344,
+  "zh": "L-goldbach-cut-4d80f3eb77da87dbefecfa79 的拆题前提 1/2"
+ },
+ "3aec08a6b4a84fa39edeaee5": {
+  "file": "lean\\Conjectures\\Cuts\\Cut3e9fcbf12b08982a564fb2e1.lean",
+  "theorem": "Conjectures.Cuts.Cut3e9fcbf12b08982a564fb2e1",
+  "binder_index": 1,
+  "statement": "∃ (x1 : ℕ), ∀ x2 ≥ x1, Even x2 → {x5 ∈ Finset.Icc (1 : ℕ) x2 | (1 : ℕ) ≤ x5 ∧ ((2 : ℕ) ^ x5) ^ (2 : ℕ) ≤ x2 ∧ {x6 ∈ Finset.range (x2 + (1 : ℕ)) | Nat.Prime x6 ∧ Nat.Prime (x2 - (2 : ℕ) ^ x5 - x6) ∧ x6 + (x2 - (2 : ℕ) ^ x5 - x6) ≤ (3 : ℕ) * x6 ∧ (3 : ℕ) * x6 ≤ (2 : ℕ) * (x6 + (x2 - (2 : ℕ) ^ x5 - x6))}.card = (0 : ℕ)}.card < {x5 ∈ Finset.Icc (1 : ℕ) x2 | (1 : ℕ) ≤ x5 ∧ ((2 : ℕ) ^ x5) ^ (2 : ℕ) ≤ x2}.card",
+  "points": 780,
+  "zh": "未命中窗计数（解析输入）：对每个充分大的偶数 n，在满足 2^(2e) ≤ n 的非零移位 e 中，使 n − 2^e 不是中心窗内两素数之和的 e 的个数严格小于移位总数。"
+ },
+ "f488507aea050735db78964c": {
+  "file": "lean\\Conjectures\\Cuts\\Cut40726c89f6d452d7aefb298b.lean",
+  "theorem": "Conjectures.Cuts.Cut40726c89f6d452d7aefb298b",
+  "binder_index": 1,
+  "statement": "have x1 : ℝ → ℂ := fun (x1 : ℝ) => Complex.exp ((↑((2 : ℝ) * Real.pi * x1) : ℂ) * Complex.I); have x2 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x2 : ℕ) (x3 : ℕ → ℝ) (x4 : ℝ) => ∑ x5 ∈ Finset.range (x2 + (1 : ℕ)), (↑(x3 x5) : ℂ) * x1 ((↑x5 : ℝ) * x4); have x3 : ℕ → ℕ := fun (x3 : ℕ) => Nat.log (2 : ℕ) (x3 + (2 : ℕ)) ^ (2 : ℕ); have x4 : ℕ → ℕ := fun (x4 : ℕ) => ⌊(↑x4 : ℝ) ^ (1 / 3 : ℝ)⌋₊; have x5 : ℕ → ℕ := fun (x5 : ℕ) => (256 : ℕ) * x4 x5 * x3 x5; have x6 : ℕ → Set ℝ := fun (x6 : ℕ) => {x7 : ℝ | ∃ (x8 : ℕ) (x9 : ℕ), (1 : ℕ) ≤ x8 ∧ x8 ≤ x4 x6 ∧ x9 ≤ x8 ∧ x9.Coprime x8 ∧ |x7 - (↑x9 : ℝ) / (↑x8 : ℝ)| ≤ (↑(x5 x6) : ℝ) / ((↑x8 : ℝ) * (↑x6 : ℝ))}; have x7 : ArithmeticFunction ℝ := ArithmeticFunction.vonMangoldt; have x8 : ℕ → ℝ := fun (x8 : ℕ) => (↑((ArithmeticFunction.moebius : ℕ → ℤ) x8) : ℝ); have x9 : ℕ → ℕ := fun (x9 : ℕ) => ⌊(↑x9 : ℝ) ^ (1 / 16 : ℝ)⌋₊; have x10 : ℕ → ℕ := fun (x10 : ℕ) => ⌊(↑x10 : ℝ) ^ (1 / 3 : ℝ)⌋₊; have x11 : ℕ → ℕ := fun (x11 : ℕ) => ⌊(↑x11 : ℝ) ^ (2 / 3 : ℝ)⌋₊; have x12 : ℕ → ℕ → ℝ := fun (x12 x13 : ℕ) => ∑ x14 ∈ x13.divisors with x10 x12 < x14 ∧ x14 ≤ x11 x12 ∧ x9 x12 < x13 / x14, (∑ x15 ∈ x14.divisors with x9 x12 < x15, x8 x15) * (x7 : ℕ → ℝ) (x13 / x14); have x13 : ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℂ := fun (x13 : ℕ) (x14 x15 : ℕ → ℝ) => ∫ (x16 : ℝ) in (0 : ℝ)..(1 : ℝ), (x6 x13)ᶜ.indicator (fun (x17 : ℝ) => x2 x13 x14 x17 * x2 x13 x15 x17 * x1 (-(↑x13 : ℝ) * x17)) x16; ∀ (x14 : ℝ), (0 : ℝ) < x14 → ∃ (x16 : ℕ), ∀ (x17 : ℕ), x16 ≤ x17 → Even x17 → |(x13 x17 (x12 x17) (x12 x17)).re| ≤ x14 * (↑x17 : ℝ) / (2 : ℝ)",
+  "points": 602,
+  "zh": "该深次弧自配对积分的实部是 o(n)：对每个 e>0 存在 N，使所有偶数 n≥N 满足 |Re Jdeep| ≤ e·n/2。"
+ },
+ "fb8c9d71c1bef02355cc8046": {
+  "file": "lean\\Conjectures\\Cuts\\Cut40dbfd93fa3ee66183d369a3.lean",
+  "theorem": "Conjectures.Cuts.Cut40dbfd93fa3ee66183d369a3",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ ((10 : ℝ) ^ (10 : ℕ) + (10 : ℝ) ^ (19 : ℕ)) / (2 : ℝ) → x1 ≤ (10 : ℝ) ^ (15 : ℕ) → -(0.94 * √x1) ≤ Chebyshev.psi x1 - x1",
+  "points": 210,
+  "zh": "下段：10^10 ≤ x1 ≤ 10^15 上的同一单向 Chebyshev psi 下界。"
+ },
+ "ff33afb52859eb3c3f708d6b": {
+  "file": "lean\\Conjectures\\Cuts\\Cut40dbfd93fa3ee66183d369a3.lean",
+  "theorem": "Conjectures.Cuts.Cut40dbfd93fa3ee66183d369a3",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ ((10 : ℝ) ^ (10 : ℕ) + (10 : ℝ) ^ (19 : ℕ)) / (2 : ℝ) → (10 : ℝ) ^ (15 : ℕ) < x1 → -(0.94 * √x1) ≤ Chebyshev.psi x1 - x1",
+  "points": 210,
+  "zh": "上段：10^15 < x1 ≤ (10^10+10^19)/2 上的同一单向 psi 下界。"
+ },
+ "7c492909635718c9eca0ecc7": {
+  "file": "lean\\Conjectures\\Cuts\\Cut41a6c598be123e73278565df.lean",
+  "theorem": "Conjectures.Cuts.Cut41a6c598be123e73278565df",
+  "binder_index": 1,
+  "statement": "have x1 : ℝ := Real.eulerMascheroniConstant + ∑' (x1 : Nat.Primes), (Real.log ((1 : ℝ) - (1 : ℝ) / ↑↑x1) + (1 : ℝ) / ↑↑x1); ∀ (x2 : ℕ), (10 : ℕ) ^ (12 : ℕ) < x2 → x2 ≤ (10 : ℕ) ^ (13 : ℕ) → Real.log (Real.log ↑x2) + x1 - 2964e-9 / Real.log ↑x2 ≤ ∑ x5 ∈ Finset.range x2 with Nat.Prime x5, (1 : ℝ) / ↑x5",
+  "points": 306,
+  "zh": "在整数网格 (10^12, 10^13] 上证明同一条素数倒数和离散下界。"
+ },
+ "5a292751a069c7838a2f91ec": {
+  "file": "lean\\Conjectures\\Cuts\\Cut41a6c598be123e73278565df.lean",
+  "theorem": "Conjectures.Cuts.Cut41a6c598be123e73278565df",
+  "binder_index": 2,
+  "statement": "have x1 : ℝ := Real.eulerMascheroniConstant + ∑' (x1 : Nat.Primes), (Real.log ((1 : ℝ) - (1 : ℝ) / ↑↑x1) + (1 : ℝ) / ↑↑x1); ∀ (x2 : ℕ), (10 : ℕ) ^ (13 : ℕ) < x2 → x2 ≤ (10 : ℕ) ^ (15 : ℕ) → Real.log (Real.log ↑x2) + x1 - 2964e-9 / Real.log ↑x2 ≤ ∑ x5 ∈ Finset.range x2 with Nat.Prime x5, (1 : ℝ) / ↑x5",
+  "points": 306,
+  "zh": "在整数网格 (10^13, 10^15] 上证明同一条素数倒数和离散下界。"
+ },
+ "da667fd712ba58ef7afb08f7": {
+  "file": "lean\\Conjectures\\Cuts\\Cut41cbb412b2a5099f0a77486f.lean",
+  "theorem": "Conjectures.Cuts.Cut41cbb412b2a5099f0a77486f",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x1 ≤ (30 : ℕ) → x2 < x1 → x2.Coprime x1 → (1000000000000 : ℕ) ≤ x3 → -(↑x3 / ((840 : ℝ) * Real.log ↑x3)) ≤ ∑ x10 ∈ Finset.range (x3 + (1 : ℕ)) with x10 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x10 - ↑x3 / ↑x1.totient",
+  "points": 315,
+  "zh": "x3 >= 10^12 上的显式 BMOR von Mangoldt 下界。"
+ },
+ "a6c8c99cae3889242b761726": {
+  "file": "lean\\Conjectures\\Cuts\\Cut43a444e1774216f862c1636d.lean",
+  "theorem": "Conjectures.Cuts.Cut43a444e1774216f862c1636d",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (9999999999999999999 : ℝ) < x1 → (10 : ℝ) ^ (19 : ℕ) ≤ x1 → Real.log x1 ≤ (3000 : ℝ) → -(875e-9 * x1 / Real.log x1) ≤ Chebyshev.psi x1 - x1",
+  "points": 313,
+  "zh": "大范围：对每个大于 9999999999999999999 的 x1，结论的其余条件成立。"
+ },
+ "7e5ff2005703b9a02b246dae": {
+  "file": "lean\\Conjectures\\Cuts\\Cut454b075ab3cc10a5eb6c8cd3.lean",
+  "theorem": "Conjectures.Cuts.Cut454b075ab3cc10a5eb6c8cd3",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (8 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → (10 : ℝ) ^ (9 : ℕ) ≤ x1 → -(0.94 * √x1) ≤ Chebyshev.psi x1 - x1",
+  "points": 303,
+  "zh": "L-goldbach-cut-3d77fe474a6aca66963d9621 的拆题前提 2/2"
+ },
+ "19f1c98ff690e706a6948d0c": {
+  "file": "lean\\Conjectures\\Cuts\\Cut45ba46ea1bb7d2b014d939d8.lean",
+  "theorem": "Conjectures.Cuts.Cut45ba46ea1bb7d2b014d939d8",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log (↑x1 : ℝ) else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp ((↑((2 : ℝ) * Real.pi * x2) : ℂ) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), (↑(x4 x6) : ℂ) * x2 ((↑x6 : ℝ) * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → ℝ → ℂ := fun (x5 : ℕ) (x6 : ℝ) => x3 x5 x1 x6 ^ (2 : ℕ) * x2 (-(↑x5 : ℝ) * x6); have x6 : ℕ → ℕ := fun (x6 : ℕ) => ⌊(↑x6 : ℝ) ^ (1 / 3 : ℝ)⌋₊; have x7 : ℕ → ℕ := fun (x7 : ℕ) => (256 : ℕ) * x6 x7 * x4 x7; have x8 : ℕ → Set ℝ := fun (x8 : ℕ) => {x9 : ℝ | ∃ (x10 : ℕ) (x11 : ℕ), (1 : ℕ) ≤ x10 ∧ x10 ≤ x6 x8 ∧ x11 ≤ x10 ∧ x11.Coprime x10 ∧ |x9 - (↑x11 : ℝ) / (↑x10 : ℝ)| ≤ (↑(x7 x8) : ℝ) / ((↑x10 : ℝ) * (↑x8 : ℝ))}; have x9 : ℕ → ℕ := fun (x9 : ℕ) => ⌊√(↑x9 : ℝ) / (↑(Nat.log (2 : ℕ) (x9 + (2 : ℕ))) : ℝ) ^ (4 : ℕ)⌋₊; have x10 : ℕ → Set ℝ := fun (x10 : ℕ) => {x11 : ℝ | ∃ (x12 : ℕ) (x13 : ℕ), (1 : ℕ) ≤ x12 ∧ x12 ≤ x9 x10 ∧ x13 ≤ x12 ∧ x13.Coprime x12 ∧ |x11 - (↑x13 : ℝ) / (↑x12 : ℝ)| ≤ (↑((256 : ℕ) * x9 x10 * x4 x10) : ℝ) / ((↑x12 : ℝ) * (↑x10 : ℝ))}; ∀ (x11 : ℝ), (0 : ℝ) < x11 → ∃ (x13 : ℕ), ∀ (x14 : ℕ), x13 ≤ x14 → Even x14 → |(∫ (x17 : ℝ) in (0 : ℝ)..(1 : ℝ), (x10 x14 \\ x8 x14).indicator (x5 x14) x17).re| ≤ x11 * (↑x14 : ℝ) / (2 : ℝ)",
+  "points": 371,
+  "zh": "该平方根模数扩展弧带积分的实部是 o(n)：对每个 e>0 存在 N，使所有偶数 n≥N 满足 |Re J| ≤ e·n/2。"
+ },
+ "c9364cf718bd04ead568ad0d": {
+  "file": "lean\\Conjectures\\Cuts\\Cut462d783fc7a43d4691454bb0.lean",
+  "theorem": "Conjectures.Cuts.Cut462d783fc7a43d4691454bb0",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → ℝ → ℂ := fun (x1 : ℕ) (x2 : ℝ) => ∑ x3 ∈ Finset.range x1, (↑((ArithmeticFunction.vonMangoldt : ℕ → ℝ) x3) : ℂ) * Complex.exp ((↑((2 : ℝ) * Real.pi * (↑x3 : ℝ) * x2) : ℂ) * Complex.I); ∀ (x2 : ℝ),   (0 : ℝ) < x2 →     ∃ (x4 : ℕ),       ∀ (x5 : ℕ),         x4 ≤ x5 →           (2 : ℕ) ≤ x5 →             ∀ (x8 : ℕ → ℕ),               (∀ (x9 : ℕ), Nat.Prime x9 → x8 x9 < x9 ∧ (x8 x9).Coprime x9) →                 have x10 : Finset ℕ := {x10 ∈ Finset.Icc (2 : ℕ) x5.sqrt | Nat.Prime x10 ∧ x5 ≤ (4 : ℕ) * x10 ^ (2 : ℕ)};                 have x11 : ℕ → ℝ := fun (x11 : ℕ) => ‖x1 x5 ((↑(x8 x11) : ℝ) / (↑x11 : ℝ))‖;                 (↑{x12 ∈ x10 | (2 : ℕ) * x8 x12 ≤ x12 ∧ (↑x5 : ℝ) ^ (3 / 4 : ℝ) < x11 x12}.card : ℝ) ≤ (↑x5 : ℝ) ^ ((19 / 60 : ℝ) + x2)",
+  "points": 274,
+  "zh": "分子在前半的情形：对每个素分母 p 选定的分子满足 2a(p) ≤ p 时，振幅 |S(a(p)/p)| 超过 N^(3/4) 的分母个数最终至多 N^(19/60+δ)。"
+ },
+ "046def37b33e6508da8b7c2f": {
+  "file": "lean\\Conjectures\\Cuts\\Cut462d783fc7a43d4691454bb0.lean",
+  "theorem": "Conjectures.Cuts.Cut462d783fc7a43d4691454bb0",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → ℝ → ℂ := fun (x1 : ℕ) (x2 : ℝ) => ∑ x3 ∈ Finset.range x1, (↑((ArithmeticFunction.vonMangoldt : ℕ → ℝ) x3) : ℂ) * Complex.exp ((↑((2 : ℝ) * Real.pi * (↑x3 : ℝ) * x2) : ℂ) * Complex.I); ∀ (x2 : ℝ),   (0 : ℝ) < x2 →     ∃ (x4 : ℕ),       ∀ (x5 : ℕ),         x4 ≤ x5 →           (2 : ℕ) ≤ x5 →             ∀ (x8 : ℕ → ℕ),               (∀ (x9 : ℕ), Nat.Prime x9 → x8 x9 < x9 ∧ (x8 x9).Coprime x9) →                 have x10 : Finset ℕ := {x10 ∈ Finset.Icc (2 : ℕ) x5.sqrt | Nat.Prime x10 ∧ x5 ≤ (4 : ℕ) * x10 ^ (2 : ℕ)};                 have x11 : ℕ → ℝ := fun (x11 : ℕ) => ‖x1 x5 ((↑(x8 x11) : ℝ) / (↑x11 : ℝ))‖;                 (↑{x12 ∈ x10 | ¬(2 : ℕ) * x8 x12 ≤ x12 ∧ (↑x5 : ℝ) ^ (3 / 4 : ℝ) < x11 x12}.card : ℝ) ≤ (↑x5 : ℝ) ^ ((19 / 60 : ℝ) + x2)",
+  "points": 274,
+  "zh": "分子在后半的情形：2a(p) > p 的分母上的同一计数界。由共轭对称 |S(a/p)| = |S((p−a)/p)|，这一段可以化归到前半的情形。"
+ },
+ "09d6deb0cd8ac6095c15f4bf": {
+  "file": "lean\\Conjectures\\Cuts\\Cut47be1ab5af84e9c8f0890739.lean",
+  "theorem": "Conjectures.Cuts.Cut47be1ab5af84e9c8f0890739",
+  "binder_index": 1,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x2 < x1 → x2.Coprime x1 → (8000000000 : ℕ) ≤ x3 → x3 ≤ (9000000000 : ℕ) → |∑ x10 ∈ Finset.range (x3 + (1 : ℕ)) with x10 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x10 - ↑x3 / ↑x1.totient| ≤ (4 : ℝ) * √↑x3 + Real.log ↑x3",
+  "points": 509,
+  "zh": "低段 8·10^9 ≤ n ≤ 9·10^9 上，模数 3 ≤ q ≤ 105 的等差数列 ψ 误差不超过 4√n + log n。"
+ },
+ "ae6c37084cd335336bd8e620": {
+  "file": "lean\\Conjectures\\Cuts\\Cut47be1ab5af84e9c8f0890739.lean",
+  "theorem": "Conjectures.Cuts.Cut47be1ab5af84e9c8f0890739",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x2 < x1 → x2.Coprime x1 → (9000000000 : ℕ) ≤ x3 → x3 ≤ (10 : ℕ) ^ (10 : ℕ) → |∑ x10 ∈ Finset.range (x3 + (1 : ℕ)) with x10 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x10 - ↑x3 / ↑x1.totient| ≤ (4 : ℝ) * √↑x3 + Real.log ↑x3",
+  "points": 509,
+  "zh": "高段 9·10^9 ≤ n ≤ 10^10 上的同一误差界。"
+ },
+ "4fcb5826562a9dab3e08fcec": {
+  "file": "lean\\Conjectures\\Cuts\\Cut4d31eb56a5e40e49463a7aa5.lean",
+  "theorem": "Conjectures.Cuts.Cut4d31eb56a5e40e49463a7aa5",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (19 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (20 : ℕ) → Chebyshev.theta x1 - x1 ≤ 1e-6 * x1 / Real.log x1",
+  "points": 332,
+  "zh": "有界段 10^19 < x ≤ 10^20 上的 theta 上差界。"
+ },
+ "1a5a2eb9a0aba45e92aea7ec": {
+  "file": "lean\\Conjectures\\Cuts\\Cut4d31eb56a5e40e49463a7aa5.lean",
+  "theorem": "Conjectures.Cuts.Cut4d31eb56a5e40e49463a7aa5",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (20 : ℕ) < x1 → Chebyshev.theta x1 - x1 ≤ 1e-6 * x1 / Real.log x1",
+  "points": 332,
+  "zh": "尾部 x > 10^20 上的同一上差界。"
+ },
+ "f65de6732a207cbd5d722dd2": {
+  "file": "lean\\Conjectures\\Cuts\\Cut4e2fd7b21848f88dbba0bf13.lean",
+  "theorem": "Conjectures.Cuts.Cut4e2fd7b21848f88dbba0bf13",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (5 : ℝ) * (10 : ℝ) ^ (14 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 347,
+  "zh": "ψ 误差在 [10^14, 5·10^14] 上不超过 0.94√x。"
+ },
+ "6603fcbda3ce2c6ade3ec859": {
+  "file": "lean\\Conjectures\\Cuts\\Cut4e2fd7b21848f88dbba0bf13.lean",
+  "theorem": "Conjectures.Cuts.Cut4e2fd7b21848f88dbba0bf13",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (5 : ℝ) * (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (15 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 347,
+  "zh": "ψ 误差在 [5·10^14, 10^15] 上不超过 0.94√x。"
+ },
+ "d385aeb1db7ad006cf6e543c": {
+  "file": "lean\\Conjectures\\Cuts\\Cut4fc0fe70ec16fd41d69602c0.lean",
+  "theorem": "Conjectures.Cuts.Cut4fc0fe70ec16fd41d69602c0",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (19 : ℕ) ≤ x1 → Real.log x1 ≤ (1500 : ℝ) → Real.log x1 ≤ (750 : ℝ) → -(875e-9 * x1 / Real.log x1) ≤ Chebyshev.psi x1 - x1",
+  "points": 301,
+  "zh": "L-goldbach-cut-6cc45a99c22ef7553891b682 的拆题前提 1/2"
+ },
+ "7f8fce997928f73a0b650ccc": {
+  "file": "lean\\Conjectures\\Cuts\\Cut4fc0fe70ec16fd41d69602c0.lean",
+  "theorem": "Conjectures.Cuts.Cut4fc0fe70ec16fd41d69602c0",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (19 : ℕ) ≤ x1 → Real.log x1 ≤ (1500 : ℝ) → (750 : ℝ) ≤ Real.log x1 → -(875e-9 * x1 / Real.log x1) ≤ Chebyshev.psi x1 - x1",
+  "points": 301,
+  "zh": "L-goldbach-cut-6cc45a99c22ef7553891b682 的拆题前提 2/2"
+ },
+ "100ecdc67cb82f1c5aa88ff2": {
+  "file": "lean\\Conjectures\\Cuts\\Cut4fd60479a8bc6af25e6b0e99.lean",
+  "theorem": "Conjectures.Cuts.Cut4fd60479a8bc6af25e6b0e99",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ),   (1 : ℝ) < x1 →     (3 / 2 : ℝ) ≤ x1 →       x1 < (7 / 4 : ℝ) →         Irrational x1 →           (∃ (x6 : ℝ) (x7 : ℝ), (0 : ℝ) < x6 ∧ (0 : ℝ) < x7 ∧ ∀ (x8 : ℕ), (0 : ℕ) < x8 → ∀ (x10 : ℤ), x6 / ↑x8 ^ x7 ≤ |x1 - ↑x10 / ↑x8|) →             have x7 : ℕ → ℝ := fun (x7 : ℕ) => Int.fract (↑x7 / x1);             have x8 : ℕ → Finset ℝ := fun (x8 : ℕ) => Insert.insert (0 : ℝ) ((Finset.range (x8 + (1 : ℕ))).biUnion fun (x9 : ℕ) => {x7 x9, Int.fract (x7 x9 + (1 : ℝ) / x1)});             have x9 : ℝ → ℕ → Prop := fun (x9 : ℝ) (x10 : ℕ) => Int.fract (x9 - x7 x10) < (1 : ℝ) / x1;             ∃ (x10 : ℝ), (0 : ℝ) < x10 ∧ ∃ (x11 : ℕ), ∀ x12 ≥ x11, ∃ (x14 : Finset ℕ), ↑x14.card ≤ x10 * √↑x12 ∧ ∀ x15 ∈ Finset.Icc (4 : ℕ) x12, Even x15 → x15 ∉ x14 → ∀ x19 ∈ x8 x15, ∃ (x21 : ℕ) (x22 : ℕ), Nat.Prime x21 ∧ Nat.Prime x22 ∧ x21 + x22 = x15 ∧ x9 x19 x21 ∧ x9 x19 x22",
+  "points": 241,
+  "zh": "L-goldbach-cut-475f91a02177d685d2f65c36 的拆题前提 1/2"
+ },
+ "592a088bd055a12a970a181b": {
+  "file": "lean\\Conjectures\\Cuts\\Cut5100f71794df0e46628b7295.lean",
+  "theorem": "Conjectures.Cuts.Cut5100f71794df0e46628b7295",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → -(0.94 * √x1) ≤ Chebyshev.psi x1 - x1 ∧ (10 : ℝ) ^ (10 : ℕ) ≤ x1",
+  "points": 401,
+  "zh": "冻结的 Chebyshev psi 下界，附加已由 10^10 ≤ x1 蕴含的冗余条件。"
+ },
+ "42c06f9ff1d7c2077486027b": {
+  "file": "lean\\Conjectures\\Cuts\\Cut51cdd220110745cf535f5dbc.lean",
+  "theorem": "Conjectures.Cuts.Cut51cdd220110745cf535f5dbc",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → Bool := fun (x1 : ℕ) => Decidable.decide (Nat.Prime ((6 : ℕ) * x1 + (5 : ℕ)) ∧ ((6 : ℕ) * x1 + (7 : ℕ)).primeFactorsList.length ≤ (2 : ℕ)); let x2 : ℕ → Prop := fun (x2 : ℕ) => (1 : ℕ) ≤ x2 ∧ ¬(Nat.Prime ((6 : ℕ) * x2 ^ (3 : ℕ) + (1 : ℕ)) ∧ Nat.Prime ((2 : ℕ) * x2 ^ (3 : ℕ) + (1 : ℕ))) ∧ {x3 ∈ Finset.range ((x2 ^ (3 : ℕ) - (1 : ℕ)) / (2 : ℕ) + (1 : ℕ)) | x1 x3 = Bool.true ∧ x1 (x2 ^ (3 : ℕ) - (1 : ℕ) - x3) = Bool.true}.card = (0 : ℕ); ∃ (x3 : ℝ) (x4 : ℝ), (0 : ℝ) < x3 ∧ x3 < (1 : ℝ) ∧ (0 : ℝ) < x4 ∧ ∃ (x5 : ℕ), ∀ (x6 : ℕ), x5 ≤ x6 → (1000000 : ℕ) < x6 → ↑(Finset.filter x2 (Finset.Icc x6 ((2 : ℕ) * x6))).card ≤ x4 * ↑x6 ^ ((1 : ℝ) - x3)",
+  "points": 211,
+  "zh": "在 1000000 < x6 的窗口上该界成立"
+ },
+ "13a644f13680834761747a0d": {
+  "file": "lean\\Conjectures\\Cuts\\Cut527d31b21a9922b5bad27671.lean",
+  "theorem": "Conjectures.Cuts.Cut527d31b21a9922b5bad27671",
+  "binder_index": 2,
+  "statement": "∃ (x1 : ℝ), (0 : ℝ) < x1 ∧ ∀ (x2 : ℕ), (10 : ℕ) ^ (12 : ℕ) < x2 → (1 : ℕ) + ⌊x1 * Real.log ↑x2 ^ (2 : ℕ)⌋₊ ≤ {x4 ∈ Finset.Ioc x2 ⌊↑x2 + (123 : ℝ) * Real.log ↑x2 ^ (2 : ℕ)⌋₊ | (0 : ℕ) < {x5 ∈ Finset.range (x4 + (1 : ℕ)) | Nat.Prime x5 ∧ Odd x5 ∧ Nat.Prime (x4 - x5) ∧ Odd (x4 - x5)}.card}.card",
+  "points": 306,
+  "zh": "L-goldbach-cut-9f3743acc9edf847f2def5fc 的拆题前提 2/2"
+ },
+ "80a670279a79c97fd257ca60": {
+  "file": "lean\\Conjectures\\Cuts\\Cut55d5df927d1d361d061be433.lean",
+  "theorem": "Conjectures.Cuts.Cut55d5df927d1d361d061be433",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (12 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (14 : ℕ) → x1 ≤ (10 : ℝ) ^ (13 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 250,
+  "zh": "L-goldbach-cut-644146d13e2a49153dafa48d 的拆题前提 1/2"
+ },
+ "5f14d658274c7588198982f5": {
+  "file": "lean\\Conjectures\\Cuts\\Cut55d5df927d1d361d061be433.lean",
+  "theorem": "Conjectures.Cuts.Cut55d5df927d1d361d061be433",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (12 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (14 : ℕ) → (10 : ℝ) ^ (13 : ℕ) ≤ x1 → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 250,
+  "zh": "L-goldbach-cut-644146d13e2a49153dafa48d 的拆题前提 2/2"
+ },
+ "2ffa02759ae6099a3da0011e": {
+  "file": "lean\\Conjectures\\Cuts\\Cut5642923c052c3141608e5f47.lean",
+  "theorem": "Conjectures.Cuts.Cut5642923c052c3141608e5f47",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (9999999999999999999 : ℝ) < x1 → (10 : ℝ) ^ (19 : ℕ) ≤ x1 → Real.log x1 ≤ (3000 : ℝ) → |Chebyshev.psi x1 - x1| ≤ 875e-9 * x1 / Real.log x1",
+  "points": 357,
+  "zh": "大范围：对每个大于 9999999999999999999 的 x1，结论的其余条件成立。"
+ },
+ "ade2510f1bc14ad0c890343c": {
+  "file": "lean\\Conjectures\\Cuts\\Cut56d855778f89b89b2d29f879.lean",
+  "theorem": "Conjectures.Cuts.Cut56d855778f89b89b2d29f879",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => (∑ x2 ∈ Finset.range (x1 + (1 : ℕ)) with Nat.Prime x2 ∧ Odd x2 ∧ Nat.Prime (x1 - x2) ∧ Odd (x1 - x2), Real.log ↑x2 * Real.log ↑(x1 - x2)) / ↑x1; ∃ (x2 : ℝ),   (0 : ℝ) < x2 ∧     ∀ (x3 : ℝ),       (2 : ℝ) ≤ x3 →         have x5 : ℝ := Real.log x3 ^ (2 : ℕ);         have x6 : Finset ℕ := Finset.Ioc ⌊x3⌋₊ ⌊x3 + (123 : ℝ) * x5⌋₊;         x2 * x5 ≤ ∑ x7 ∈ x6, x1 x7",
+  "points": 822,
+  "zh": "在每个对数平方短窗内，按目标归一化的奇素数对对数权总质量至少为 a(log x)²，其中 a>0 与起点无关。"
+ },
+ "1d64a38b52884a2a6ffc9516": {
+  "file": "lean\\Conjectures\\Cuts\\Cut57f5f02f5ede21cb3510957c.lean",
+  "theorem": "Conjectures.Cuts.Cut57f5f02f5ede21cb3510957c",
+  "binder_index": 1,
+  "statement": "have x1 : ℝ := Real.eulerMascheroniConstant + ∑' (x1 : Nat.Primes), (Real.log ((1 : ℝ) - (1 : ℝ) / ↑↑x1) + (1 : ℝ) / ↑↑x1); ∀ (x2 : ℝ), (10 : ℝ) ^ (15 : ℕ) < x2 → x2 ≤ (10 : ℝ) ^ (17 : ℕ) → Real.log (Real.log x2) + x1 - 2964e-9 / Real.log x2 ≤ ∑ x5 ∈ Finset.range ⌈x2⌉₊ with Nat.Prime x5, (1 : ℝ) / ↑x5",
+  "points": 339,
+  "zh": "有限带上半段 10^15 至 10^17 的 Mertens 倒数素数和显式下界。"
+ },
+ "15ed229a7157d1f236313b9e": {
+  "file": "lean\\Conjectures\\Cuts\\Cut57f5f02f5ede21cb3510957c.lean",
+  "theorem": "Conjectures.Cuts.Cut57f5f02f5ede21cb3510957c",
+  "binder_index": 2,
+  "statement": "have x1 : ℝ := Real.eulerMascheroniConstant + ∑' (x1 : Nat.Primes), (Real.log ((1 : ℝ) - (1 : ℝ) / ↑↑x1) + (1 : ℝ) / ↑↑x1); ∀ (x2 : ℝ), (10 : ℝ) ^ (15 : ℕ) < x2 → x2 ≤ (10 : ℝ) ^ (17 : ℕ) → ∑ x5 ∈ Finset.range ⌈x2⌉₊ with Nat.Prime x5, (1 : ℝ) / ↑x5 ≤ Real.log (Real.log x2) + x1 + 6836e-9 / Real.log x2",
+  "points": 339,
+  "zh": "有限带下半段 10^15 至 10^17 的 Mertens 倒数素数和显式上界。"
+ },
+ "51749383e6acd2aa8290d939": {
+  "file": "lean\\Conjectures\\Cuts\\Cut58c544f33a4d814bdca237eb.lean",
+  "theorem": "Conjectures.Cuts.Cut58c544f33a4d814bdca237eb",
+  "binder_index": 1,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → x2 % (32 : ℕ) = (2 : ℕ) → ∃ (x6 : ℕ) (x7 : ℕ), Nat.Prime x6 ∧ Nat.Prime x7 ∧ ∃ (x8 : Fin (6 : ℕ) → ℕ), x2 = x6 + x7 + ∑ x9 : Fin (6 : ℕ), (2 : ℕ) ^ (x8 x9 + (1 : ℕ))",
+  "points": 451,
+  "zh": "模 32 余 2 的偶目标：存在起点，使每个不小于它的 32k+2 型偶数可表为两个素数与六个二的正整数次幂之和。"
+ },
+ "920fdcf058dd8e3d5e40eeab": {
+  "file": "lean\\Conjectures\\Cuts\\Cut58c544f33a4d814bdca237eb.lean",
+  "theorem": "Conjectures.Cuts.Cut58c544f33a4d814bdca237eb",
+  "binder_index": 2,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → x2 % (32 : ℕ) = (18 : ℕ) → ∃ (x6 : ℕ) (x7 : ℕ), Nat.Prime x6 ∧ Nat.Prime x7 ∧ ∃ (x8 : Fin (6 : ℕ) → ℕ), x2 = x6 + x7 + ∑ x9 : Fin (6 : ℕ), (2 : ℕ) ^ (x8 x9 + (1 : ℕ))",
+  "points": 451,
+  "zh": "模 32 余 18 的偶目标：存在起点，使每个不小于它的 32k+18 型偶数可表为两个素数与六个二的正整数次幂之和。"
+ },
+ "142d229b0119cc0dfcb68b4a": {
+  "file": "lean\\Conjectures\\Cuts\\Cut58e2c131e6c2c953b593565e.lean",
+  "theorem": "Conjectures.Cuts.Cut58e2c131e6c2c953b593565e",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (14 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1 ∧ (0 : ℝ) ≤ x1",
+  "points": 354,
+  "zh": "[10^10, 10^14] 上 ψ 误差不超过 0.94√x 且 x ≥ 0。"
+ },
+ "290016e4489b4d76e13ed94e": {
+  "file": "lean\\Conjectures\\Cuts\\Cut58e2c131e6c2c953b593565e.lean",
+  "theorem": "Conjectures.Cuts.Cut58e2c131e6c2c953b593565e",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1 ∧ (0 : ℝ) ≤ x1",
+  "points": 354,
+  "zh": "[10^14, 10^19] 上同一结论成立。"
+ },
+ "033fb09a5498287cb35d5752": {
+  "file": "lean\\Conjectures\\Cuts\\Cut59e15ab7ff89e20244401756.lean",
+  "theorem": "Conjectures.Cuts.Cut59e15ab7ff89e20244401756",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → ℕ := fun (x1 : ℕ) => {x2 ∈ Finset.range (x1 + (1 : ℕ)) | Nat.Prime x2 ∧ Nat.Prime (x1 - x2) ∧ x1 ≤ (3 : ℕ) * x2 ∧ (3 : ℕ) * x2 ≤ (2 : ℕ) * x1}.card; ∀ (x2 : ℝ), (0 : ℝ) < x2 → ∀ (x4 : ℕ), ∃ (x5 : ℝ), (0 : ℝ) < x5 ∧ ∃ (x6 : ℕ), ∀ (x7 x8 : ℕ), x6 ≤ x7 → x8 ≤ x7 → (↑x7 : ℝ) ^ ((7 / 120 : ℝ) + x2) ≤ (↑x8 : ℝ) → (↑x8 : ℝ) * ((1 : ℝ) + Real.log (↑x7 : ℝ)) ^ (x4 + (1 : ℕ)) < (↑x7.sqrt : ℝ) → (↑{x13 ∈ Finset.Icc (x7 - x8) x7 | Even x13 ∧ (0 : ℕ) < {x14 ∈ Finset.range (x13 + (1 : ℕ)) | Nat.Prime x14 ∧ Nat.Prime (x13 - x14)}.card ∧ x1 x13 < (8 : ℕ) ^ Nat.log (16 : ℕ) x13}.card : ℝ) ≤ x5 * (↑x8 : ℝ) / ((1 : ℝ) + Real.log (↑x7 : ℝ)) ^ x4",
+  "points": 289,
+  "zh": "中央表示偏少的新增损失：同一范围内，是两素数之和、但中央表示数 r(n)（两素数都在 [n/3, 2n/3]）小于 8^⌊log₁₆ n⌋ 的偶数至多 C·H/(1+log X)^A。这一段承载表示数下界的全部内容。"
+ },
+ "1a2086a9af1906243e63fb3a": {
+  "file": "lean\\Conjectures\\Cuts\\Cut5f71098b46b5ea77dbb91755.lean",
+  "theorem": "Conjectures.Cuts.Cut5f71098b46b5ea77dbb91755",
+  "binder_index": 2,
+  "statement": "∃ (x1 : ℝ), (0 : ℝ) < x1 ∧ ∀ (x2 : ℕ), (1000000 : ℕ) < x2 → ↑{x4 ∈ Finset.Icc (4 : ℕ) (x2 / (2 : ℕ)) | Even x4 ∧ ¬∃ x5 ∈ Finset.range (x4 + (1 : ℕ)), ((3 : ℕ) < x5 ∧ Nat.Prime x5 ∧ ¬(9 : ℕ) ∣ x5 + (2 : ℕ) ∧ ((x5 + (2 : ℕ)) / if (3 : ℕ) ∣ x5 + (2 : ℕ) then (3 : ℕ) else (1 : ℕ)).primeFactorsList.length ≤ (2 : ℕ)) ∧ (3 : ℕ) < x4 - x5 ∧ Nat.Prime (x4 - x5) ∧ ¬(9 : ℕ) ∣ x4 - x5 + (2 : ℕ) ∧ ((x4 - x5 + (2 : ℕ)) / if (3 : ℕ) ∣ x4 - x5 + (2 : ℕ) then (3 : ℕ) else (1 : ℕ)).primeFactorsList.length ≤ (2 : ℕ)}.card ≤ x1 * ↑x2 ^ ((1 : ℝ) - (1 / 10000 : ℝ))",
+  "points": 226,
+  "zh": "L-goldbach-cut-73ba2e7b574babbaab3c31cf 的拆题前提 2/2"
+ },
+ "ebb9a168e09321ccec8c0966": {
+  "file": "lean\\Conjectures\\Cuts\\Cut5fff84e200d91dd11a1c417a.lean",
+  "theorem": "Conjectures.Cuts.Cut5fff84e200d91dd11a1c417a",
+  "binder_index": 1,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → x2 % (64 : ℕ) = (2 : ℕ) → ∃ (x6 : ℕ) (x7 : ℕ), Nat.Prime x6 ∧ Nat.Prime x7 ∧ ∃ (x8 : Fin (6 : ℕ) → ℕ), x2 = x6 + x7 + ∑ x9 : Fin (6 : ℕ), (2 : ℕ) ^ (x8 x9 + (1 : ℕ))",
+  "points": 383,
+  "zh": "模 64 余 2 的偶目标：存在起点，使每个不小于它的 64k+2 型偶数可表为两个素数与六个二的正整数次幂之和。"
+ },
+ "3e68ee284d0a81171f0e3246": {
+  "file": "lean\\Conjectures\\Cuts\\Cut5fff84e200d91dd11a1c417a.lean",
+  "theorem": "Conjectures.Cuts.Cut5fff84e200d91dd11a1c417a",
+  "binder_index": 2,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → x2 % (64 : ℕ) = (34 : ℕ) → ∃ (x6 : ℕ) (x7 : ℕ), Nat.Prime x6 ∧ Nat.Prime x7 ∧ ∃ (x8 : Fin (6 : ℕ) → ℕ), x2 = x6 + x7 + ∑ x9 : Fin (6 : ℕ), (2 : ℕ) ^ (x8 x9 + (1 : ℕ))",
+  "points": 383,
+  "zh": "模 64 余 34 的偶目标：存在起点，使每个不小于它的 64k+34 型偶数可表为两个素数与六个二的正整数次幂之和。"
+ },
+ "a48869ceee23c3f6d0b5034a": {
+  "file": "lean\\Conjectures\\Cuts\\Cut638b110aea6c072bddd6f5f7.lean",
+  "theorem": "Conjectures.Cuts.Cut638b110aea6c072bddd6f5f7",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (9 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1 ∧ (0 : ℝ) ≤ x1",
+  "points": 378,
+  "zh": "[10^9, 10^10] 上同一结论成立。"
+ },
+ "c68c5d2627c08d3935572c5c": {
+  "file": "lean\\Conjectures\\Cuts\\Cut63e0752d5a3b0e6739e50a8c.lean",
+  "theorem": "Conjectures.Cuts.Cut63e0752d5a3b0e6739e50a8c",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 529,
+  "zh": "在 10^10 ≤ x ≤ 10^19 上证明 Büthe ψ 误差的单侧上界。"
+ },
+ "97f2c085ab74510f28eebdc0": {
+  "file": "lean\\Conjectures\\Cuts\\Cut64b14d4e519a7862d95c3a46.lean",
+  "theorem": "Conjectures.Cuts.Cut64b14d4e519a7862d95c3a46",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (13 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 341,
+  "zh": "L-goldbach-cut-21f722346401bff929a3538b 的拆题前提 1/2"
+ },
+ "772eda261d7e50c322099863": {
+  "file": "lean\\Conjectures\\Cuts\\Cut64b14d4e519a7862d95c3a46.lean",
+  "theorem": "Conjectures.Cuts.Cut64b14d4e519a7862d95c3a46",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (13 : ℕ) → x1 - Chebyshev.psi x1 ≤ 0.94 * √x1",
+  "points": 341,
+  "zh": "L-goldbach-cut-21f722346401bff929a3538b 的拆题前提 2/2"
+ },
+ "5fa50fcb3c9021265d7873c7": {
+  "file": "lean\\Conjectures\\Cuts\\Cut6531da75afb36cff625c4d7a.lean",
+  "theorem": "Conjectures.Cuts.Cut6531da75afb36cff625c4d7a",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (11 : ℕ) → x1 ≤ (50000000000 : ℝ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 289,
+  "zh": "L-goldbach-cut-70efadc0fd4c627e103bd08e 的拆题前提 1/2"
+ },
+ "97f3d1aa1231a2bae9a587f3": {
+  "file": "lean\\Conjectures\\Cuts\\Cut6531da75afb36cff625c4d7a.lean",
+  "theorem": "Conjectures.Cuts.Cut6531da75afb36cff625c4d7a",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (11 : ℕ) → (50000000000 : ℝ) < x1 → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 289,
+  "zh": "L-goldbach-cut-70efadc0fd4c627e103bd08e 的拆题前提 2/2"
+ },
+ "74a628f397f78655d9d36f91": {
+  "file": "lean\\Conjectures\\Cuts\\Cut685b4a454c6c7a0e560d8dc8.lean",
+  "theorem": "Conjectures.Cuts.Cut685b4a454c6c7a0e560d8dc8",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (1 : ℝ) < x1 → ∃ (x3 : ℕ), ∀ (x4 : ℕ), x3 ≤ x4 → Even x4 → (0 : ℕ) < {x7 ∈ (Finset.range (x4 + (1 : ℕ))).product (Fintype.piFinset fun (x7 : Fin (6 : ℕ)) => Finset.range (x4 + (1 : ℕ))) | Nat.Prime x7.1 ∧ Nat.Prime (x4 - (x7.1 + ∑ x8 : Fin (6 : ℕ), (2 : ℕ) ^ (x7.2 x8 + (1 : ℕ)))) ∧ (↑(∑ x8 : Fin (6 : ℕ), (2 : ℕ) ^ (x7.2 x8 + (1 : ℕ))) : ℝ) ≤ (↑x4 : ℝ) ^ x1}.card",
+  "points": 705,
+  "zh": "解析输入：对每个 ε>1，所有充分大偶数 n 的可容许 (p, e) 对数（p 素、补项 n−(p+Σ2^(e_j+1)) 为素数、偏移和 ≤ n^ε）为正。"
+ },
+ "8953c8c1f6b4925fa6164614": {
+  "file": "lean\\Conjectures\\Cuts\\Cut6baba32373b704e6c17cbd59.lean",
+  "theorem": "Conjectures.Cuts.Cut6baba32373b704e6c17cbd59",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (11 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 329,
+  "zh": "在十分之一段区间 10^10 ≤ x ≤ 10^11 上证明同一个双侧 psi 误差界。"
+ },
+ "2afe702aeaa546cee8e10585": {
+  "file": "lean\\Conjectures\\Cuts\\Cut6baba32373b704e6c17cbd59.lean",
+  "theorem": "Conjectures.Cuts.Cut6baba32373b704e6c17cbd59",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (11 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (12 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 329,
+  "zh": "在区间 10^11 ≤ x ≤ 10^12 上证明同一个双侧 psi 误差界。"
+ },
+ "6f90adf3986f360fc2f1a9b0": {
+  "file": "lean\\Conjectures\\Cuts\\Cut6baba32373b704e6c17cbd59.lean",
+  "theorem": "Conjectures.Cuts.Cut6baba32373b704e6c17cbd59",
+  "binder_index": 3,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (12 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (13 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 329,
+  "zh": "在区间 10^12 ≤ x ≤ 10^13 上证明同一个双侧 psi 误差界。"
+ },
+ "95468217d652731da2c29b74": {
+  "file": "lean\\Conjectures\\Cuts\\Cut6c414e49e2af4f712ab7ee78.lean",
+  "theorem": "Conjectures.Cuts.Cut6c414e49e2af4f712ab7ee78",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → ℝ → ℂ := fun (x1 : ℕ) (x2 : ℝ) => ∑ x3 ∈ Finset.range (x1 + (1 : ℕ)), (↑((ArithmeticFunction.vonMangoldt : ℕ → ℝ) x3 * (((16 : ℝ) * ((↑x3 : ℝ) / (↑x1 : ℝ)) - (1 : ℝ)).smoothTransition * ((15 : ℝ) - (16 : ℝ) * ((↑x3 : ℝ) / (↑x1 : ℝ))).smoothTransition)) : ℂ) * (fourier (↑x3 : ℤ) : AddCircle (1 : ℝ) → ℂ) (↑x2 : ℝ ⧸ AddSubgroup.zmultiples (1 : ℝ)); have x2 : ℝ → ℕ → Set ℝ := fun (x2 : ℝ) (x3 : ℕ) => ⋃ (x4 : ℕ), ⋃ (x5 : ℤ), if (1 : ℕ) ≤ x4 ∧ (↑x4 : ℝ) ≤ (↑x3 : ℝ) ^ x2 ∧ x5.natAbs.Coprime x4 then Set.Icc ((↑x5 : ℝ) / (↑x4 : ℝ) - (↑x3 : ℝ) ^ x2 / ((↑x4 : ℝ) * (↑x3 : ℝ))) ((↑x5 : ℝ) / (↑x4 : ℝ) + (↑x3 : ℝ) ^ x2 / ((↑x4 : ℝ) * (↑x3 : ℝ))) else ∅; ∃ (x3 : ℝ), (4 / 9 : ℝ) < x3 ∧ x3 < (9 / 20 : ℝ) ∧ ∃ (x4 : ℝ), (0 : ℝ) < x4 ∧ ∃ (x5 : ℕ), ∀ x6 ≥ x5, ∫ (x8 : ℝ) in (0 : ℝ)..(1 : ℝ), (x2 x3 x6)ᶜ.indicator (fun (x9 : ℝ) => ‖x1 x6 x9‖ ^ (2 : ℕ) * ‖x1 x6 x9‖ ^ (2 : ℕ)) x8 ≤ x4 * (↑x6 : ℝ) ^ (5 / 2 : ℝ) * Real.log (↑x6 : ℝ) ^ (100 : ℕ)",
+  "points": 264,
+  "zh": "L-goldbach-cut-79fe79e77dfbd0c56793ec98 的拆题前提 1/2"
+ },
+ "6a06a16dfed58dc8539b798f": {
+  "file": "lean\\Conjectures\\Cuts\\Cut6d42d1549c799d8270b885b5.lean",
+  "theorem": "Conjectures.Cuts.Cut6d42d1549c799d8270b885b5",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℕ), (10 : ℕ) ^ (11 : ℕ) ≤ x1 → x1 ≤ (500000000000 : ℕ) → ∑ x4 ∈ Finset.range (x1 + (1 : ℕ)), ArithmeticFunction.vonMangoldt x4 - ↑x1 ≤ (94 / 100 : ℝ) * √↑x1",
+  "points": 266,
+  "zh": "上侧单边界：在 10 的 11 次方到 5 乘 10 的 11 次方之间，冯·曼戈尔特函数的部分和减去 x1 至多为 0.94 乘以 x1 的平方根。"
+ },
+ "b18f7edca4f47990bc5b32db": {
+  "file": "lean\\Conjectures\\Cuts\\Cut6d42d1549c799d8270b885b5.lean",
+  "theorem": "Conjectures.Cuts.Cut6d42d1549c799d8270b885b5",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℕ), (10 : ℕ) ^ (11 : ℕ) ≤ x1 → x1 ≤ (500000000000 : ℕ) → ↑x1 - ∑ x4 ∈ Finset.range (x1 + (1 : ℕ)), ArithmeticFunction.vonMangoldt x4 ≤ (94 / 100 : ℝ) * √↑x1",
+  "points": 266,
+  "zh": "下侧单边界：同一区间上，x1 减去冯·曼戈尔特函数的部分和至多为 0.94 乘以 x1 的平方根。"
+ },
+ "8e2288900462483d83978c86": {
+  "file": "lean\\Conjectures\\Cuts\\Cut7075cf83ed520ba331e6dc2b.lean",
+  "theorem": "Conjectures.Cuts.Cut7075cf83ed520ba331e6dc2b",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (9 : ℕ) < x1 → x1 ≤ (5 : ℝ) * (10 : ℝ) ^ (9 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1 ∧ (0 : ℝ) ≤ x1",
+  "points": 371,
+  "zh": "(10^9, 5·10^9] 上 ψ 误差不超过 0.94√x 且 x ≥ 0。"
+ },
+ "e52d4b4893257a7012912e88": {
+  "file": "lean\\Conjectures\\Cuts\\Cut7075cf83ed520ba331e6dc2b.lean",
+  "theorem": "Conjectures.Cuts.Cut7075cf83ed520ba331e6dc2b",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (5 : ℝ) * (10 : ℝ) ^ (9 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1 ∧ (0 : ℝ) ≤ x1",
+  "points": 371,
+  "zh": "[5·10^9, 10^10] 上同一结论成立。"
+ },
+ "ed01bc2110840266d34f0ce9": {
+  "file": "lean\\Conjectures\\Cuts\\Cut71cf7d4f2c19c658c276b117.lean",
+  "theorem": "Conjectures.Cuts.Cut71cf7d4f2c19c658c276b117",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (99999999999999 : ℝ) < x1 → (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → x1 - Chebyshev.psi x1 ≤ 0.94 * √x1",
+  "points": 296,
+  "zh": "大范围：对每个大于 99999999999999 的 x1，结论的其余条件成立。"
+ },
+ "681a28b6adf32291eb4fa680": {
+  "file": "lean\\Conjectures\\Cuts\\Cut729a7df68065967a825e455f.lean",
+  "theorem": "Conjectures.Cuts.Cut729a7df68065967a825e455f",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), Real.exp (40 : ℝ) ≤ x1 → x1 ≤ Real.exp (45 : ℝ) → Chebyshev.psi x1 - x1 < 193378e-13 * x1",
+  "points": 207,
+  "zh": "L-goldbach-cut-8495951d3809b9582da6b3aa 的拆题前提 1/4"
+ },
+ "6b059c26693b9a6165ac540a": {
+  "file": "lean\\Conjectures\\Cuts\\Cut729a7df68065967a825e455f.lean",
+  "theorem": "Conjectures.Cuts.Cut729a7df68065967a825e455f",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), Real.exp (45 : ℝ) ≤ x1 → x1 ≤ Real.exp (50 : ℝ) → Chebyshev.psi x1 - x1 < 109073e-13 * x1",
+  "points": 207,
+  "zh": "L-goldbach-cut-8495951d3809b9582da6b3aa 的拆题前提 2/4"
+ },
+ "a1214a1477da2165aea11ed4": {
+  "file": "lean\\Conjectures\\Cuts\\Cut729a7df68065967a825e455f.lean",
+  "theorem": "Conjectures.Cuts.Cut729a7df68065967a825e455f",
+  "binder_index": 3,
+  "statement": "∀ (x1 : ℝ), Real.exp (50 : ℝ) ≤ x1 → x1 ≤ Real.exp (100 : ℝ) → Chebyshev.psi x1 - x1 < 111990e-14 * x1",
+  "points": 207,
+  "zh": "L-goldbach-cut-8495951d3809b9582da6b3aa 的拆题前提 3/4"
+ },
+ "410d76b6ae6ed1ecea38f4f3": {
+  "file": "lean\\Conjectures\\Cuts\\Cut729a7df68065967a825e455f.lean",
+  "theorem": "Conjectures.Cuts.Cut729a7df68065967a825e455f",
+  "binder_index": 4,
+  "statement": "∀ (x1 : ℝ), Real.exp (100 : ℝ) ≤ x1 → x1 ≤ Real.exp (2500 : ℝ) → Chebyshev.psi x1 - x1 < 245299e-17 * x1",
+  "points": 207,
+  "zh": "L-goldbach-cut-8495951d3809b9582da6b3aa 的拆题前提 4/4"
+ },
+ "2d754ffef25ac2f21d30f6f7": {
+  "file": "lean\\Conjectures\\Cuts\\Cut7341bad8ffd17f00326ac892.lean",
+  "theorem": "Conjectures.Cuts.Cut7341bad8ffd17f00326ac892",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℕ), (10 : ℕ) < x1 → (2 : ℕ) ≤ x1 → ∀ x4 ⊆ Finset.range x1, (2 : ℕ) ≤ x4.card → ∃ (x7 : ℝ), (0 : ℝ) < x7 ∧ ∀ (x8 : ℕ), ↑{x9 ∈ {x9 ∈ Finset.Ico (x1 ^ x8) (x1 ^ (x8 + (1 : ℕ))) | ((x1.digits x9).all fun (x10 : ℕ) => Decidable.decide (x10 ∈ x4)) = Bool.true} | Even x9 ∧ ∀ x10 ∈ Finset.range (x9 + (1 : ℕ)), ¬(Nat.Prime x10 ∧ Nat.Prime (x9 - x10))}.card ≤ x7 * √↑x4.card ^ x8",
+  "points": 303,
+  "zh": "大参数段 10 < x1 上的同一计数界。"
+ },
+ "21f722346401bff929a3538b": {
+  "file": "lean\\Conjectures\\Cuts\\Cut73707b9cd9f889f94398a24c.lean",
+  "theorem": "Conjectures.Cuts.Cut73707b9cd9f889f94398a24c",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (13 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 348,
+  "zh": "ψ 误差在 [10^10, 10^13] 上不超过 0.94√x。"
+ },
+ "4d80f3eb77da87dbefecfa79": {
+  "file": "lean\\Conjectures\\Cuts\\Cut73707b9cd9f889f94398a24c.lean",
+  "theorem": "Conjectures.Cuts.Cut73707b9cd9f889f94398a24c",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (13 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (15 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 348,
+  "zh": "ψ 误差在 [10^13, 10^15] 上不超过 0.94√x。"
+ },
+ "fd1bfeefe576e2700cc35623": {
+  "file": "lean\\Conjectures\\Cuts\\Cut738ab211d94fcfad85d29df9.lean",
+  "theorem": "Conjectures.Cuts.Cut738ab211d94fcfad85d29df9",
+  "binder_index": 1,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (30 : ℕ) → x2 < x1 → x2.Coprime x1 → (8000000000 : ℕ) ≤ x3 → x3 ≤ (10 : ℕ) ^ (12 : ℕ) → (1024 : ℕ) ∣ x3 - (8000000000 : ℕ) → |∑ x11 ∈ Finset.range (x3 + (1 : ℕ)) with x11 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x11 - ↑x3 / ↑x1.totient| ≤ (2 : ℝ) * √↑x3",
+  "points": 393,
+  "zh": "小模数段 3 ≤ q ≤ 30 上，网格剩余类的 ψ 偏离不超过 2√y（可逐个模数枚举）。"
+ },
+ "1dc9bdfadde6ea6a8820229c": {
+  "file": "lean\\Conjectures\\Cuts\\Cut738ab211d94fcfad85d29df9.lean",
+  "theorem": "Conjectures.Cuts.Cut738ab211d94fcfad85d29df9",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (31 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x2 < x1 → x2.Coprime x1 → (8000000000 : ℕ) ≤ x3 → x3 ≤ (10 : ℕ) ^ (12 : ℕ) → (1024 : ℕ) ∣ x3 - (8000000000 : ℕ) → |∑ x11 ∈ Finset.range (x3 + (1 : ℕ)) with x11 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x11 - ↑x3 / ↑x1.totient| ≤ (2 : ℝ) * √↑x3",
+  "points": 393,
+  "zh": "较大模数段 31 ≤ q ≤ 105 上，同一偏离界成立。"
+ },
+ "69bf9ed2e4d2814782b983b3": {
+  "file": "lean\\Conjectures\\Cuts\\Cut7494ac699ba5e87cafc5cfcb.lean",
+  "theorem": "Conjectures.Cuts.Cut7494ac699ba5e87cafc5cfcb",
+  "binder_index": 1,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → Odd x1 → ¬Nat.Prime x1 → x2 < x1 → x2.Coprime x1 → (10 : ℕ) ^ (12 : ℕ) ≤ x3 → (10 : ℕ) ^ (13 : ℕ) < x3 → |∑ x12 ∈ Finset.range (x3 + (1 : ℕ)) with x12 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x12 - ↑x3 / ↑x1.totient| ≤ ↑x3 / ((3360 : ℝ) * Real.log ↑x3)",
+  "points": 300,
+  "zh": "大 x 分支 x3 大于 10 的 13 次方，对所有奇合数模统一成立。"
+ },
+ "ce118ba595c8acdefcfb4802": {
+  "file": "lean\\Conjectures\\Cuts\\Cut7494ac699ba5e87cafc5cfcb.lean",
+  "theorem": "Conjectures.Cuts.Cut7494ac699ba5e87cafc5cfcb",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → Odd x1 → ¬Nat.Prime x1 → x2 < x1 → x2.Coprime x1 → (10 : ℕ) ^ (12 : ℕ) ≤ x3 → (100 : ℕ) < x1 → |∑ x12 ∈ Finset.range (x3 + (1 : ℕ)) with x12 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x12 - ↑x3 / ↑x1.totient| ≤ ↑x3 / ((3360 : ℝ) * Real.log ↑x3)",
+  "points": 300,
+  "zh": "模大于 100 的分支，此时 3 到 105 之间只剩 105 这个奇合数模。"
+ },
+ "a288cdcb9b13dd799c31e530": {
+  "file": "lean\\Conjectures\\Cuts\\Cut77d83ded80cedf94c2dbdd7f.lean",
+  "theorem": "Conjectures.Cuts.Cut77d83ded80cedf94c2dbdd7f",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (17 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 506,
+  "zh": "在 10^14 到 10^17 上给出同一上界，这一段留给显式公式加有限零点求和。"
+ },
+ "f71f8c3d84b8363f6f2a7975": {
+  "file": "lean\\Conjectures\\Cuts\\Cut7b23d8eec81b54344586961a.lean",
+  "theorem": "Conjectures.Cuts.Cut7b23d8eec81b54344586961a",
+  "binder_index": 1,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → (3 : ℕ) ∣ x2 → ∃ (x5 : ℕ) (x6 : ℕ), Nat.Prime x5 ∧ Nat.Prime x6 ∧ x5 + x6 = (2 : ℕ) * x2 ^ (6 : ℕ)",
+  "points": 286,
+  "zh": "当 3 整除 x 时，对充分大的 x，2·x^6 是两个素数之和（此时 3 整除目标，奇异级数含额外的 3 进因子）。"
+ },
+ "7dee3ef443c6e4b9035e78b3": {
+  "file": "lean\\Conjectures\\Cuts\\Cut7b23d8eec81b54344586961a.lean",
+  "theorem": "Conjectures.Cuts.Cut7b23d8eec81b54344586961a",
+  "binder_index": 2,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → ¬(3 : ℕ) ∣ x2 → ∃ (x5 : ℕ) (x6 : ℕ), Nat.Prime x5 ∧ Nat.Prime x6 ∧ x5 + x6 = (2 : ℕ) * x2 ^ (6 : ℕ)",
+  "points": 286,
+  "zh": "当 3 不整除 x 时，对充分大的 x，2·x^6 是两个素数之和（此时目标模 3 余 2，无 3 进增益）。"
+ },
+ "e82add5d162f6b1361c1aa9d": {
+  "file": "lean\\Conjectures\\Cuts\\Cut7b645680053dd176337bdcc9.lean",
+  "theorem": "Conjectures.Cuts.Cut7b645680053dd176337bdcc9",
+  "binder_index": 2,
+  "statement": "∀ (x1 : Polynomial ℤ),   x1.natDegree = (3 : ℕ) →     (0 : ℤ) < x1.leadingCoeff →       ∀ (x4 : ℝ),         (0 : ℝ) < x4 →           x4 ≤ (3 / 8 : ℝ) →             ∃ (x7 : ℝ),               (0 : ℝ) < x7 ∧                 ∀ (x8 : ℕ),                   (10 : ℕ) ^ (14 : ℕ) ≤ x8 →                     have x10 : ℕ → Prop := fun (x10 : ℕ) =>                       have x11 : ℤ := (2 : ℤ) * Polynomial.eval (↑x10 : ℤ) x1;                       ¬∃ (x12 : ℕ) (x13 : ℕ), Nat.Prime x12 ∧ Nat.Prime x13 ∧ (↑x12 : ℤ) + (↑x13 : ℤ) = x11 ∧ |(↑x12 : ℤ) - (↑x13 : ℤ)| ^ (3 : ℕ) ≤ x11 ^ (2 : ℕ);                     (↑{x11 : ℕ | x11 ∈ Finset.Icc (1 : ℕ) x8 ∧ x10 x11}.ncard : ℝ) ≤ x7 * (↑x8 : ℝ) ^ ((5 / 8 : ℝ) + x4)",
+  "points": 294,
+  "zh": "x8 >= 10^14 段上的同阶估计。"
+ },
+ "afbf366ef0003b16d3e1e0e4": {
+  "file": "lean\\Conjectures\\Cuts\\Cut7cb3d97be555401c15cc74fd.lean",
+  "theorem": "Conjectures.Cuts.Cut7cb3d97be555401c15cc74fd",
+  "binder_index": 1,
+  "statement": "have x1 : ℝ := Real.eulerMascheroniConstant + ∑' (x1 : Nat.Primes), (Real.log ((1 : ℝ) - (1 : ℝ) / (↑(↑x1 : ℕ) : ℝ)) + (1 : ℝ) / (↑(↑x1 : ℕ) : ℝ)); ∀ (x2 : ℝ), (10 : ℝ) ^ (12 : ℕ) < x2 → x2 ≤ (10 : ℝ) ^ (15 : ℕ) → Real.log (Real.log x2) + x1 - 2964e-9 / Real.log x2 ≤ ∑ x5 ∈ Finset.range ⌈x2⌉₊ with Nat.Prime x5, (1 : ℝ) / (↑x5 : ℝ)",
+  "points": 569,
+  "zh": "在 10^12 < x ≤ 10^15 上证明 Mertens 倒数素数和的显式单侧下界。"
+ },
+ "6692165cc8d1578a1f18fde8": {
+  "file": "lean\\Conjectures\\Cuts\\Cut7cb3d97be555401c15cc74fd.lean",
+  "theorem": "Conjectures.Cuts.Cut7cb3d97be555401c15cc74fd",
+  "binder_index": 2,
+  "statement": "have x1 : ℝ := Real.eulerMascheroniConstant + ∑' (x1 : Nat.Primes), (Real.log ((1 : ℝ) - (1 : ℝ) / (↑(↑x1 : ℕ) : ℝ)) + (1 : ℝ) / (↑(↑x1 : ℕ) : ℝ)); ∀ (x2 : ℝ), (10 : ℝ) ^ (12 : ℕ) < x2 → x2 ≤ (10 : ℝ) ^ (15 : ℕ) → ∑ x5 ∈ Finset.range ⌈x2⌉₊ with Nat.Prime x5, (1 : ℝ) / (↑x5 : ℝ) ≤ Real.log (Real.log x2) + x1 + 6836e-9 / Real.log x2",
+  "points": 569,
+  "zh": "在 10^12 < x ≤ 10^15 上证明 Mertens 倒数素数和的显式单侧上界。"
+ },
+ "d2e0fc4eecd1be3fdb965e9e": {
+  "file": "lean\\Conjectures\\Cuts\\Cut7d7d0d4b0db57df4d312e5fc.lean",
+  "theorem": "Conjectures.Cuts.Cut7d7d0d4b0db57df4d312e5fc",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → Even x1 → ¬(4 : ℕ) ∣ x1 → x2 < x1 → x2.Coprime x1 → (9000000000 : ℕ) ≤ x3 → x3 ≤ (10 : ℕ) ^ (10 : ℕ) → |∑ x12 ∈ Finset.range (x3 + (1 : ℕ)) with x12 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x12 - ↑x3 / ↑x1.totient| ≤ (4 : ℝ) * √↑x3 + Real.log ↑x3",
+  "points": 310,
+  "zh": "L-goldbach-cut-47ef845d4edf5cf86c58aa24 的拆题前提 2/2"
+ },
+ "3d77fe474a6aca66963d9621": {
+  "file": "lean\\Conjectures\\Cuts\\Cut7e4b1b970d9e48ec868e33d8.lean",
+  "theorem": "Conjectures.Cuts.Cut7e4b1b970d9e48ec868e33d8",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (8 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → -(0.94 * √x1) ≤ Chebyshev.psi x1 - x1",
+  "points": 309,
+  "zh": "ψ 的单侧下界在 [10^8, 10^10] 上成立。"
+ },
+ "73efa3fe67144a41bc1e7ad8": {
+  "file": "lean\\Conjectures\\Cuts\\Cut7e8352af644c413a66f83c17.lean",
+  "theorem": "Conjectures.Cuts.Cut7e8352af644c413a66f83c17",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (17 : ℕ) → x1 ≤ (10 : ℝ) ^ (15 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 348,
+  "zh": "L-goldbach-cut-656a6caa09625d69e11d0884 的拆题前提 1/2"
+ },
+ "65bd841390246846e2e0e7cf": {
+  "file": "lean\\Conjectures\\Cuts\\Cut7e8352af644c413a66f83c17.lean",
+  "theorem": "Conjectures.Cuts.Cut7e8352af644c413a66f83c17",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (17 : ℕ) → (10 : ℝ) ^ (15 : ℕ) ≤ x1 → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 348,
+  "zh": "L-goldbach-cut-656a6caa09625d69e11d0884 的拆题前提 2/2"
+ },
+ "f4519b86b2d5b3e5c8bfcc8e": {
+  "file": "lean\\Conjectures\\Cuts\\Cut7faec2da708a70f92116c981.lean",
+  "theorem": "Conjectures.Cuts.Cut7faec2da708a70f92116c981",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → Finset ℕ := fun (x1 : ℕ) => Finset.Icc ((x1 + (2 : ℕ)) / (3 : ℕ)) ((2 : ℕ) * x1 / (3 : ℕ)); have x2 : ℕ → Finset ℕ := fun (x2 : ℕ) => Finset.filter Nat.Prime (Finset.Icc (2 : ℕ) x2); have x3 : ℕ → ℕ → ℝ := fun (x3 x4 : ℕ) => (↑(x1 x3).card : ℝ) * (↑x3.totient : ℝ) / (↑x3 : ℝ) * ∏ x5 ∈ x2 x4 with ¬x5 ∣ x3, ((1 : ℝ) - (2 : ℝ) / (↑x5 : ℝ)); have x4 : ℕ → ℕ → ℕ := fun (x4 x5 : ℕ) => {x6 ∈ x1 x4 | x6.Coprime x4 ∧ x5 < (x6 * (x4 - x6)).minFac}.card; have x5 : ℕ → ℕ := fun (x5 : ℕ) => ⌊(↑x5 : ℝ) ^ (1 / 3 : ℝ)⌋₊; have x6 : ℝ := (Real.exp Real.eulerMascheroniConstant * ((1 : ℝ) + Real.log (2 : ℝ)) / (3 : ℝ)) ^ (2 : ℕ); ∀ (x7 : ℝ), (0 : ℝ) < x7 → ∃ (x9 : ℕ), ∀ x10 ≥ x9, x10 % (4 : ℕ) = (0 : ℕ) → x10 % (3 : ℕ) = (0 : ℕ) → |(↑(x4 x10 (x5 x10)) : ℝ) / x3 x10 (x5 x10) - x6| ≤ x7",
+  "points": 249,
+  "zh": "只对既是 4 的倍数又是 3 的倍数的 x10 给出同样的渐近密度结论。"
+ },
+ "9e665313f511e04926555456": {
+  "file": "lean\\Conjectures\\Cuts\\Cut7faec2da708a70f92116c981.lean",
+  "theorem": "Conjectures.Cuts.Cut7faec2da708a70f92116c981",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → Finset ℕ := fun (x1 : ℕ) => Finset.Icc ((x1 + (2 : ℕ)) / (3 : ℕ)) ((2 : ℕ) * x1 / (3 : ℕ)); have x2 : ℕ → Finset ℕ := fun (x2 : ℕ) => Finset.filter Nat.Prime (Finset.Icc (2 : ℕ) x2); have x3 : ℕ → ℕ → ℝ := fun (x3 x4 : ℕ) => (↑(x1 x3).card : ℝ) * (↑x3.totient : ℝ) / (↑x3 : ℝ) * ∏ x5 ∈ x2 x4 with ¬x5 ∣ x3, ((1 : ℝ) - (2 : ℝ) / (↑x5 : ℝ)); have x4 : ℕ → ℕ → ℕ := fun (x4 x5 : ℕ) => {x6 ∈ x1 x4 | x6.Coprime x4 ∧ x5 < (x6 * (x4 - x6)).minFac}.card; have x5 : ℕ → ℕ := fun (x5 : ℕ) => ⌊(↑x5 : ℝ) ^ (1 / 3 : ℝ)⌋₊; have x6 : ℝ := (Real.exp Real.eulerMascheroniConstant * ((1 : ℝ) + Real.log (2 : ℝ)) / (3 : ℝ)) ^ (2 : ℕ); ∀ (x7 : ℝ), (0 : ℝ) < x7 → ∃ (x9 : ℕ), ∀ x10 ≥ x9, x10 % (4 : ℕ) = (0 : ℕ) → x10 % (3 : ℕ) ≠ (0 : ℕ) → |(↑(x4 x10 (x5 x10)) : ℝ) / x3 x10 (x5 x10) - x6| ≤ x7",
+  "points": 249,
+  "zh": "只对是 4 的倍数但不是 3 的倍数的 x10 给出同样的渐近密度结论。"
+ },
+ "05e9327b945ca13cb66bcb77": {
+  "file": "lean\\Conjectures\\Cuts\\Cut8018625f8e504d8f9209a148.lean",
+  "theorem": "Conjectures.Cuts.Cut8018625f8e504d8f9209a148",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x1 ≤ (15 : ℕ) → x2 < x1 → x2.Coprime x1 → (1000000000000 : ℕ) ≤ x3 → ∑ x10 ∈ Finset.range (x3 + (1 : ℕ)) with x10 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x10 - ↑x3 / ↑x1.totient ≤ ↑x3 / ((840 : ℝ) * Real.log ↑x3)",
+  "points": 301,
+  "zh": "L-goldbach-cut-601166c75b136066768c6290 的拆题前提 2/2"
+ },
+ "365fbaf6e6bd346af75a4945": {
+  "file": "lean\\Conjectures\\Cuts\\Cut801c8003906e22646f992a18.lean",
+  "theorem": "Conjectures.Cuts.Cut801c8003906e22646f992a18",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (0 : ℝ) < x1 → x1 ≤ (1 / 2 : ℝ) → ∃ (x4 : ℕ), ∀ (x5 : ℕ), x4 ≤ x5 → Even x5 → (∑ x8 ∈ Finset.range (x5 + (1 : ℕ)) with (3 : ℕ) * x8 ≤ (2 : ℕ) * x5 ∧ (2 : ℕ) * x5 ≤ (6 : ℕ) * x8, ∑ x9 ∈ Finset.range (3 : ℕ), (if Nat.Prime x8 then Real.log ↑x8 else (0 : ℝ)) * if (x5 + (2 : ℕ) * x9 - (2 : ℕ) - x8).Coprime (30 : ℕ) then (15 / 4 : ℝ) else (0 : ℝ)) ≤ ((2 : ℝ) * ∑ x8 ∈ Finset.range (x5 + (1 : ℕ)) with (3 : ℕ) * x8 ≤ (2 : ℕ) * x5 ∧ (2 : ℕ) * x5 ≤ (6 : ℕ) * x8, ∑ x9 ∈ Finset.range (3 : ℕ), (if Nat.Prime x8 then Real.log ↑x8 else (0 : ℝ)) * if Nat.Prime (x5 + (2 : ℕ) * x9 - (2 : ℕ) - x8) then Real.log ↑(x5 + (2 : ℕ) * x9 - (2 : ℕ) - x8) else (0 : ℝ)) + x1 * ↑x5",
+  "points": 528,
+  "zh": "容差在 (0, 1/2] 上的单侧模型比较"
+ },
+ "bbd626e377335baddf0f78d3": {
+  "file": "lean\\Conjectures\\Cuts\\Cut801c8003906e22646f992a18.lean",
+  "theorem": "Conjectures.Cuts.Cut801c8003906e22646f992a18",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (1 / 2 : ℝ) < x1 → x1 ≤ (1 : ℝ) → ∃ (x4 : ℕ), ∀ (x5 : ℕ), x4 ≤ x5 → Even x5 → (∑ x8 ∈ Finset.range (x5 + (1 : ℕ)) with (3 : ℕ) * x8 ≤ (2 : ℕ) * x5 ∧ (2 : ℕ) * x5 ≤ (6 : ℕ) * x8, ∑ x9 ∈ Finset.range (3 : ℕ), (if Nat.Prime x8 then Real.log ↑x8 else (0 : ℝ)) * if (x5 + (2 : ℕ) * x9 - (2 : ℕ) - x8).Coprime (30 : ℕ) then (15 / 4 : ℝ) else (0 : ℝ)) ≤ ((2 : ℝ) * ∑ x8 ∈ Finset.range (x5 + (1 : ℕ)) with (3 : ℕ) * x8 ≤ (2 : ℕ) * x5 ∧ (2 : ℕ) * x5 ≤ (6 : ℕ) * x8, ∑ x9 ∈ Finset.range (3 : ℕ), (if Nat.Prime x8 then Real.log ↑x8 else (0 : ℝ)) * if Nat.Prime (x5 + (2 : ℕ) * x9 - (2 : ℕ) - x8) then Real.log ↑(x5 + (2 : ℕ) * x9 - (2 : ℕ) - x8) else (0 : ℝ)) + x1 * ↑x5",
+  "points": 528,
+  "zh": "容差在 (1/2, 1] 上的单侧模型比较"
+ },
+ "29eef1db5fbd281a0f1a843c": {
+  "file": "lean\\Conjectures\\Cuts\\Cut808be034f24f3b582fcb0f19.lean",
+  "theorem": "Conjectures.Cuts.Cut808be034f24f3b582fcb0f19",
+  "binder_index": 1,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → (1000 : ℕ) < x2 → Even x2 → {x6 ∈ Finset.Icc (1 : ℕ) x2 | (1 : ℕ) ≤ x6 ∧ ((2 : ℕ) ^ x6) ^ (2 : ℕ) ≤ x2 ∧ {x7 ∈ Finset.range (x2 + (1 : ℕ)) | Nat.Prime x7 ∧ Nat.Prime (x2 - (2 : ℕ) ^ x6 - x7) ∧ x7 + (x2 - (2 : ℕ) ^ x6 - x7) ≤ (3 : ℕ) * x7 ∧ (3 : ℕ) * x7 ≤ (2 : ℕ) * (x7 + (x2 - (2 : ℕ) ^ x6 - x7))}.card = (0 : ℕ)}.card < {x6 ∈ Finset.Icc (1 : ℕ) x2 | (1 : ℕ) ≤ x6 ∧ ((2 : ℕ) ^ x6) ^ (2 : ℕ) ≤ x2}.card",
+  "points": 308,
+  "zh": "存在阈值，使所有 ≥ 阈值的偶数满足二幂陈型计数不等式。"
+ },
+ "4f8c7de36f7ef5230565d6f8": {
+  "file": "lean\\Conjectures\\Cuts\\Cut80c44b6e2cb7eccd94b3d30b.lean",
+  "theorem": "Conjectures.Cuts.Cut80c44b6e2cb7eccd94b3d30b",
+  "binder_index": 2,
+  "statement": "have x1 : ℝ := Real.eulerMascheroniConstant + ∑' (x1 : Nat.Primes), (Real.log ((1 : ℝ) - (1 : ℝ) / (↑(↑x1 : ℕ) : ℝ)) + (1 : ℝ) / (↑(↑x1 : ℕ) : ℝ)); ∀ (x2 : ℝ), (10 : ℝ) ^ (19 : ℕ) < x2 → ∑ x4 ∈ Finset.range ⌈x2⌉₊ with Nat.Prime x4, (1 : ℝ) / (↑x4 : ℝ) ≤ Real.log (Real.log x2) + x1 + 6836e-9 / Real.log x2",
+  "points": 513,
+  "zh": "在 10^19 < x 上证明 Mertens 倒数素数和的显式上界。"
+ },
+ "10977f96488db8504a37009c": {
+  "file": "lean\\Conjectures\\Cuts\\Cut8103b80720469a75928d6d50.lean",
+  "theorem": "Conjectures.Cuts.Cut8103b80720469a75928d6d50",
+  "binder_index": 1,
+  "statement": "∀ (x1 x2 x3 : ℕ), (31 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x2 < x1 → x2.Coprime x1 → (10 : ℕ) ^ (12 : ℕ) ≤ x3 → ∑ x9 ∈ Finset.range (x3 + (1 : ℕ)) with x9 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x9 - ↑x3 / ↑x1.totient ≤ ↑x3 / ((6720 : ℝ) * Real.log ↑x3)",
+  "points": 210,
+  "zh": "正偏差：31 ≤ q ≤ 105、a 与 q 互素、x ≥ 10¹² 时，该剩余类上的 ψ 误差不超过 x/(6720·log x)。"
+ },
+ "d01ea712b82c5962ce2d67a1": {
+  "file": "lean\\Conjectures\\Cuts\\Cut8103b80720469a75928d6d50.lean",
+  "theorem": "Conjectures.Cuts.Cut8103b80720469a75928d6d50",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (31 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x2 < x1 → x2.Coprime x1 → (10 : ℕ) ^ (12 : ℕ) ≤ x3 → -(∑ x9 ∈ Finset.range (x3 + (1 : ℕ)) with x9 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x9 - ↑x3 / ↑x1.totient) ≤ ↑x3 / ((6720 : ℝ) * Real.log ↑x3)",
+  "points": 210,
+  "zh": "负偏差：同一假设下，该剩余类上的 ψ 误差的相反数也不超过 x/(6720·log x)。"
+ },
+ "1ed10939dbc1615955d9abef": {
+  "file": "lean\\Conjectures\\Cuts\\Cut8265219e04d77416e4f1075a.lean",
+  "theorem": "Conjectures.Cuts.Cut8265219e04d77416e4f1075a",
+  "binder_index": 1,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → Odd x1 → x2 < x1 → x2.Coprime x1 → (8000000000 : ℕ) ≤ x3 → x3 ≤ (9000000000 : ℕ) → |∑ x11 ∈ Finset.range (x3 + (1 : ℕ)) with x11 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x11 - ↑x3 / ↑x1.totient| ≤ (4 : ℝ) * √↑x3 + Real.log ↑x3",
+  "points": 332,
+  "zh": "等差数列 von Mangoldt 误差在 8·10^9 ≤ x3 ≤ 9·10^9 段上不超过 4√x3 + log x3。"
+ },
+ "2dd176e64d9c1b2e13683e47": {
+  "file": "lean\\Conjectures\\Cuts\\Cut8265219e04d77416e4f1075a.lean",
+  "theorem": "Conjectures.Cuts.Cut8265219e04d77416e4f1075a",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → Odd x1 → x2 < x1 → x2.Coprime x1 → (9000000000 : ℕ) ≤ x3 → x3 ≤ (10 : ℕ) ^ (10 : ℕ) → |∑ x11 ∈ Finset.range (x3 + (1 : ℕ)) with x11 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x11 - ↑x3 / ↑x1.totient| ≤ (4 : ℝ) * √↑x3 + Real.log ↑x3",
+  "points": 332,
+  "zh": "同一误差界在 9·10^9 ≤ x3 ≤ 10^10 段上成立。"
+ },
+ "b6ae12e39c90361601d9cbc3": {
+  "file": "lean\\Conjectures\\Cuts\\Cut8473e850f6b800343b523efc.lean",
+  "theorem": "Conjectures.Cuts.Cut8473e850f6b800343b523efc",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → ℕ := fun (x1 : ℕ) => Max.max (1 : ℕ) (Nat.log (2 : ℕ) x1 / (2 : ℕ)); have x2 : ℕ → ℕ := fun (x2 : ℕ) => Nat.log (2 : ℕ) (x2 + (2 : ℕ)) ^ (2 : ℕ); have x3 : ℕ → ℕ → Set ℝ := fun (x3 x4 : ℕ) => {x5 : ℝ | ∃ (x6 : ℕ) (x7 : ℕ), (1 : ℕ) ≤ x6 ∧ x6 ≤ x4 ∧ x7 ≤ x6 ∧ x7.Coprime x6 ∧ |x5 - (↑x7 : ℝ) / (↑x6 : ℝ)| ≤ (↑x4 : ℝ) / ((↑x6 : ℝ) * (↑x3 : ℝ))}; have x4 : ℕ → ℝ → Prop := fun (x4 : ℕ) (x5 : ℝ) => (1 / 2 : ℝ) < (∑ x6 ∈ Finset.range (x1 x4), Real.cos ((2 : ℝ) * Real.pi * (2 : ℝ) ^ (x6 + (1 : ℕ)) * x5)) / (↑(x1 x4) : ℝ); have x5 : ℕ → ℕ := fun (x5 : ℕ) => ⌊(↑x5 : ℝ) ^ (2 / 7 : ℝ)⌋₊; have x6 : ℕ → Set ℝ := fun (x6 : ℕ) => {x7 : ℝ | x7 ∉ x3 x6 (x2 x6) ∧ x4 x6 x7 ∧ x7 ∉ x3 x6 (x2 x6 ^ (2 : ℕ))} \\ x3 x6 (x5 x6); have x7 : ℕ → ℕ → ℝ := fun (x7 x8 : ℕ) =>   have x9 : ℕ := ⌊(↑x7 : ℝ) ^ (1 / 16 : ℝ)⌋₊;   ∑ x10 ∈ x8.divisors with x9 < x10 ∧ x9 < x8 / x10, (∑ x11 ∈ x10.divisors with x9 < x11, (↑((ArithmeticFunction.moebius : ℕ → ℤ) x11) : ℝ)) * if Nat.Prime (x8 / x10) ∧ x7.sqrt < x8 / x10 then Real.log (↑(x8 / x10) : ℝ) else (0 : ℝ); have x8 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x8 : ℕ) (x9 : ℕ → ℝ) (x10 : ℝ) => ∑ x11 ∈ Finset.range (x8 + (1 : ℕ)), (↑(x9 x11) : ℂ) * Complex.exp ((↑((2 : ℝ) * Real.pi * ((↑x11 : ℝ) * x10)) : ℂ) * Complex.I); ∃ (x9 : ℕ),   ∀ x10 ≥ x9,     Even x10 →       ∀ (x13 : ℕ),         (2601 : ℕ) * x1 x10 < (10000 : ℕ) * x13 →           have x15 : ℝ := (2 : ℝ) ^ x13 * ((↑x10 : ℝ) * ((1 : ℝ) + Real.log (↑x10 : ℝ)) ^ (4 : ℕ));           x15 < (↑x10 : ℝ) ^ (1601 / 1000 : ℝ) → x15 * ∫ (x17 : ℝ) in (0 : ℝ)..(1 : ℝ), ((x6 x10 ∩ {x18 : ℝ | x15 / (2 : ℝ) < ‖x8 x10 (x7 x10) x18‖ ^ (2 : ℕ) ∧ ‖x8 x10 (x7 x10) x18‖ ^ (2 : ℕ) ≤ (4 : ℝ) * x15}) \\ x3 x10 ⌊(↑x10 : ℝ) ^ (2 / 5 : ℝ)⌋₊).indicator (fun (x18 : ℝ) => (1 : ℝ)) x17 ≤ (↑x10 : ℝ) / ((800000 : ℝ) * ((1 : ℝ) + Real.log (↑x10 : ℝ)) ^ (2 : ℕ))",
+  "points": 389,
+  "zh": "保留同一冻结共振掩膜和长素数平方高度带，限制到宽弧外，证明另一半预算。"
+ },
+ "23818adc0abc636f3d432d13": {
+  "file": "lean\\Conjectures\\Cuts\\Cut85fe2fd12f54c4b06524bfaf.lean",
+  "theorem": "Conjectures.Cuts.Cut85fe2fd12f54c4b06524bfaf",
+  "binder_index": 2,
+  "statement": "let x1 : ℕ → ℤ → ℤ → Prop := fun (x1 : ℕ) (x2 x3 : ℤ) => (3 : ℤ) ∣ x2 ∧ (3 : ℤ) ∣ x3 ∨ (3 : ℤ) ∣ x2 ∧ ¬(3 : ℤ) ∣ x3 ∧ ¬(3 : ℤ) ∣ (↑x1 : ℤ) - x3 ∨ ¬(3 : ℤ) ∣ x2 ∧ (3 : ℤ) ∣ x3 ∧ ¬(3 : ℤ) ∣ (↑x1 : ℤ) - x2 ∨ ¬(3 : ℤ) ∣ x2 ∧ ¬(3 : ℤ) ∣ x3 ∧ (3 : ℤ) ∣ (↑x1 : ℤ) - x2 - x3; have x2 : ℕ → ℤ → ℤ → Finset ℕ := fun (x2 : ℕ) (x3 x4 : ℤ) => {x5 ∈ Finset.range (x2 + (1 : ℕ)) | Nat.Prime x5 ∧ Nat.Prime (x2 - x5) ∧ (1 : ℤ) < (↑x5 : ℤ) + x3 ∧ (1 : ℤ) < (↑(x2 - x5) : ℤ) + x4 ∧ ((↑x5 : ℤ) + x3).toNat.primeFactorsList.length ≤ (2 : ℕ) ∧ ((↑(x2 - x5) : ℤ) + x4).toNat.primeFactorsList.length ≤ (2 : ℕ)}; ∀ (x3 : ℕ),   ∃ (x4 : ℝ),     (0 : ℝ) < x4 ∧       x4 < (1 : ℝ) ∧         ∃ (x5 : ℕ),           ∀ (x6 : ℕ),             x5 ≤ x6 →               ∀ (x8 x9 : ℤ),                 x8 ≠ (0 : ℤ) →                   x9 ≠ (0 : ℤ) →                     Even x8 →                       Even x9 →                         (↑x8.natAbs : ℝ) ≤ Real.log (↑x6 : ℝ) ^ x3 →                           (↑x9.natAbs : ℝ) ≤ Real.log (↑x6 : ℝ) ^ x3 →                             let x16 : ℕ → Prop := fun (x16 : ℕ) => Even x16 ∧ x1 x16 x8 x9 ∧ ¬{x17 ∈ Finset.range (x16 + (1 : ℕ)) | Nat.Prime x17 ∧ Nat.Prime (x16 - x17)}.card = (0 : ℕ) ∧ (x2 x16 x8 x9).card = (0 : ℕ);                             (↑(Finset.filter x16 (Finset.Icc (4 : ℕ) x6)).card : ℝ) ≤ (↑x6 : ℝ) ^ ((1 : ℝ) - x4)",
+  "points": 303,
+  "zh": "移位陈氏约束的新增损失：对 |h|, |k| ≤ (log X)^K 的非零偶数移位，满足模 3 可容许条件、是两素数之和、但没有 p + q 使 p+h 与 q+k 至多两个素因子的偶数至多 X^(1−δ)。这一段承载移位陈氏条件的全部内容。"
+ },
+ "8a0bbbc3f8f71d343d073b03": {
+  "file": "lean\\Conjectures\\Cuts\\Cut86f679f5a0364607ea5a7f77.lean",
+  "theorem": "Conjectures.Cuts.Cut86f679f5a0364607ea5a7f77",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (15 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 488,
+  "zh": "ψ 误差在 [10^10, 10^15] 上不超过 0.94√x。"
+ },
+ "3034fd8e483ce423767f8842": {
+  "file": "lean\\Conjectures\\Cuts\\Cut86f679f5a0364607ea5a7f77.lean",
+  "theorem": "Conjectures.Cuts.Cut86f679f5a0364607ea5a7f77",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (15 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 488,
+  "zh": "ψ 误差在 [10^15, 10^19] 上不超过 0.94√x。"
+ },
+ "dc953309e262dd1c92603548": {
+  "file": "lean\\Conjectures\\Cuts\\Cut88d48bb96cec3691b6d73397.lean",
+  "theorem": "Conjectures.Cuts.Cut88d48bb96cec3691b6d73397",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (9999999999 : ℝ) < x1 → (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (14 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 337,
+  "zh": "大范围：对每个大于 9999999999 的 x1，结论的其余条件成立。"
+ },
+ "d9f080958ad3af50edbe611e": {
+  "file": "lean\\Conjectures\\Cuts\\Cut891bd6b3d40e21cc5eb65cd1.lean",
+  "theorem": "Conjectures.Cuts.Cut891bd6b3d40e21cc5eb65cd1",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (11 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (12 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 326,
+  "zh": "ψ 误差在 [10^11, 10^12] 上不超过 0.94√x。"
+ },
+ "8e78ac21647ba04105f97cb2": {
+  "file": "lean\\Conjectures\\Cuts\\Cut892734562c9338c0b9d8918f.lean",
+  "theorem": "Conjectures.Cuts.Cut892734562c9338c0b9d8918f",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (8 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 510,
+  "zh": "高段 [10^8, 10^10] 上的同一双侧误差界。"
+ },
+ "31859da965d329992f3b577e": {
+  "file": "lean\\Conjectures\\Cuts\\Cut8a221aeb23bc10c7f2cef128.lean",
+  "theorem": "Conjectures.Cuts.Cut8a221aeb23bc10c7f2cef128",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log ↑x1 else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp (↑((2 : ℝ) * Real.pi * x2) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), ↑(x4 x6) * x2 (↑x6 * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → Set ℝ := fun (x5 : ℕ) => {x6 : ℝ | ∃ (x7 : ℕ) (x8 : ℕ), (1 : ℕ) ≤ x7 ∧ x7 ≤ x4 x5 ∧ x8 ≤ x7 ∧ x8.Coprime x7 ∧ |x6 - ↑x8 / ↑x7| ≤ ↑(x4 x5) / (↑x7 * ↑x5)}; have x6 : ℕ → ℕ → ℝ := fun (x6 x7 : ℕ) => if x7 ^ (3 : ℕ) ≤ x6 then x1 x7 else (0 : ℝ); have x7 : ℕ → ℕ → ℝ := fun (x7 x8 : ℕ) => x1 x8 - x6 x7 x8; have x8 : ℕ → ℕ := fun (x8 : ℕ) => Max.max (1 : ℕ) (Nat.log (2 : ℕ) x8 / (2 : ℕ)); have x9 : ℕ → ℝ → ℝ := fun (x9 : ℕ) (x10 : ℝ) => (∑ x11 ∈ Finset.range (x8 x9), Real.cos ((2 : ℝ) * Real.pi * (2 : ℝ) ^ (x11 + (1 : ℕ)) * x10)) / ↑(x8 x9); have x10 : ℕ → Set ℝ := fun (x10 : ℕ) => {x11 : ℝ | x11 ∉ x5 x10 ∧ (1 / 2 : ℝ) < x9 x10 x11}; have x11 : ℕ → (ℕ → Prop) → Set ℝ := fun (x11 : ℕ) (x12 : ℕ → Prop) => {x13 : ℝ | ∃ (x14 : ℕ) (x15 : ℕ), (1 : ℕ) ≤ x14 ∧ x14 ≤ x4 x11 ^ (2 : ℕ) ∧ x15 ≤ x14 ∧ x15.Coprime x14 ∧ x12 x14 ∧ |x13 - ↑x15 / ↑x14| ≤ ↑(x4 x11) ^ (2 : ℕ) / (↑x14 * ↑x11)}; have x12 : ℕ → ℝ → ℝ := fun (x12 : ℕ) (x13 : ℝ) => ‖x3 x12 (x7 x12) x13‖ ^ (2 : ℕ); have x13 : ℕ → ℝ := fun (x13 : ℕ) => ↑x13 * ((1 : ℝ) + Real.log ↑x13) ^ (4 : ℕ); have x14 : Set ℝ → (ℝ → ℝ) → ℝ := fun (x14 : Set ℝ) (x15 : ℝ → ℝ) => intervalIntegral (x14.indicator x15) (0 : ℝ) (1 : ℝ) MeasureTheory.MeasureSpace.volume; ∃ (x15 : ℕ), ∀ x16 ≥ x15, (10 : ℕ) ^ (12 : ℕ) < x16 → Even x16 → x14 ((x10 x16 \\ x11 x16 fun (x20 : ℕ) => True) ∩ {x20 : ℝ | x13 x16 < x12 x16 x20}) (x12 x16) ≤ ↑x16 / (9216 : ℝ)",
+  "points": 400,
+  "zh": "L-goldbach-cut-937da55a61b14460db0558dc 的拆题前提 1/2"
+ },
+ "4ba52d9915a19db1ac011366": {
+  "file": "lean\\Conjectures\\Cuts\\Cut8a221aeb23bc10c7f2cef128.lean",
+  "theorem": "Conjectures.Cuts.Cut8a221aeb23bc10c7f2cef128",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log ↑x1 else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp (↑((2 : ℝ) * Real.pi * x2) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), ↑(x4 x6) * x2 (↑x6 * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → Set ℝ := fun (x5 : ℕ) => {x6 : ℝ | ∃ (x7 : ℕ) (x8 : ℕ), (1 : ℕ) ≤ x7 ∧ x7 ≤ x4 x5 ∧ x8 ≤ x7 ∧ x8.Coprime x7 ∧ |x6 - ↑x8 / ↑x7| ≤ ↑(x4 x5) / (↑x7 * ↑x5)}; have x6 : ℕ → ℕ → ℝ := fun (x6 x7 : ℕ) => if x7 ^ (3 : ℕ) ≤ x6 then x1 x7 else (0 : ℝ); have x7 : ℕ → ℕ → ℝ := fun (x7 x8 : ℕ) => x1 x8 - x6 x7 x8; have x8 : ℕ → ℕ := fun (x8 : ℕ) => Max.max (1 : ℕ) (Nat.log (2 : ℕ) x8 / (2 : ℕ)); have x9 : ℕ → ℝ → ℝ := fun (x9 : ℕ) (x10 : ℝ) => (∑ x11 ∈ Finset.range (x8 x9), Real.cos ((2 : ℝ) * Real.pi * (2 : ℝ) ^ (x11 + (1 : ℕ)) * x10)) / ↑(x8 x9); have x10 : ℕ → Set ℝ := fun (x10 : ℕ) => {x11 : ℝ | x11 ∉ x5 x10 ∧ (1 / 2 : ℝ) < x9 x10 x11}; have x11 : ℕ → (ℕ → Prop) → Set ℝ := fun (x11 : ℕ) (x12 : ℕ → Prop) => {x13 : ℝ | ∃ (x14 : ℕ) (x15 : ℕ), (1 : ℕ) ≤ x14 ∧ x14 ≤ x4 x11 ^ (2 : ℕ) ∧ x15 ≤ x14 ∧ x15.Coprime x14 ∧ x12 x14 ∧ |x13 - ↑x15 / ↑x14| ≤ ↑(x4 x11) ^ (2 : ℕ) / (↑x14 * ↑x11)}; have x12 : ℕ → ℝ → ℝ := fun (x12 : ℕ) (x13 : ℝ) => ‖x3 x12 (x7 x12) x13‖ ^ (2 : ℕ); have x13 : ℕ → ℝ := fun (x13 : ℕ) => ↑x13 * ((1 : ℝ) + Real.log ↑x13) ^ (4 : ℕ); have x14 : Set ℝ → (ℝ → ℝ) → ℝ := fun (x14 : Set ℝ) (x15 : ℝ → ℝ) => intervalIntegral (x14.indicator x15) (0 : ℝ) (1 : ℝ) MeasureTheory.MeasureSpace.volume; ∃ (x15 : ℕ), ∀ x16 ≥ x15, (10 : ℕ) ^ (12 : ℕ) < x16 → Even x16 → x14 ((x10 x16 \\ x11 x16 fun (x20 : ℕ) => True) ∩ {x20 : ℝ | x13 x16 < x12 x16 x20}) (x12 x16) ≤ ↑x16 / (8000 : ℝ)",
+  "points": 400,
+  "zh": "L-goldbach-cut-937da55a61b14460db0558dc 的拆题前提 2/2"
+ },
+ "3d23a626e72d6dbbbb5f614f": {
+  "file": "lean\\Conjectures\\Cuts\\Cut91cd2d61d5f70a1c404018bc.lean",
+  "theorem": "Conjectures.Cuts.Cut91cd2d61d5f70a1c404018bc",
+  "binder_index": 2,
+  "statement": "let x1 : ℕ → Prop := fun (x1 : ℕ) => Nat.Prime x1 ∧ (x1 + (2 : ℕ)).primeFactorsList.length ≤ (2 : ℕ); let x2 : ℕ → Prop := fun (x2 : ℕ) => x2 % (6 : ℕ) = (4 : ℕ) ∧ ¬{x3 ∈ Finset.range (x2 + (1 : ℕ)) | Nat.Prime x3 ∧ Nat.Prime (x2 - x3)}.card = (0 : ℕ) ∧ {x3 ∈ Finset.range (x2 + (1 : ℕ)) | x1 x3 ∧ x1 (x2 - x3)}.card = (0 : ℕ); ∃ (x3 : ℝ), (0 : ℝ) < x3 ∧ x3 < (1 : ℝ) ∧ ∃ (x4 : ℕ), ∀ x5 ≥ x4, ∀ (x7 : ℕ), x5 ≤ x7 → x7 ≤ (8 : ℕ) * x5 → (↑(Finset.filter x2 (Finset.Ico (x7 * x5) ((x7 + (1 : ℕ)) * x5))).card : ℝ) ≤ (↑x5 : ℝ) ^ ((1 : ℝ) - x3)",
+  "points": 308,
+  "zh": "陈氏约束的新增损失：同一批区块中，n ≡ 4 (mod 6)、是两素数之和、但没有两个陈氏素数之和表示的数至多 H^(1−δ)。这一段承载 p+2 与 q+2 至多两个素因子这一约束的全部内容。"
+ },
+ "8b74fab952887cc361b3050a": {
+  "file": "lean\\Conjectures\\Cuts\\Cut91d205d67ef033900470e486.lean",
+  "theorem": "Conjectures.Cuts.Cut91d205d67ef033900470e486",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ),   (0 : ℝ) < x1 →     ∃ (x3 : ℕ),       ∀ (x4 : ℕ),         x3 ≤ x4 →           Even x4 →             have x7 : ℕ := ⌊(↑x4 : ℝ) ^ (1 / 16 : ℝ)⌋₊;             have x8 : ℕ := ⌊(↑x4 : ℝ) ^ (1 / 3 : ℝ)⌋₊;             have x9 : ℝ → ℂ := fun (x9 : ℝ) => Complex.exp ((↑((2 : ℝ) * Real.pi * x9) : ℂ) * Complex.I);             have x10 : (ℕ → ℝ) → ℝ → ℂ := fun (x10 : ℕ → ℝ) (x11 : ℝ) => ∑ x12 ∈ Finset.range (x4 + (1 : ℕ)), (↑(x10 x12) : ℂ) * x9 ((↑x12 : ℝ) * x11);             have x11 : Set ℝ := {x11 : ℝ | ∃ (x12 : ℕ) (x13 : ℕ), (1 : ℕ) ≤ x12 ∧ x12 ≤ x8 ∧ x13 ≤ x12 ∧ x13.Coprime x12 ∧ |x11 - (↑x13 : ℝ) / (↑x12 : ℝ)| ≤ (↑((256 : ℕ) * x8 * Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ)) : ℝ) / ((↑x12 : ℝ) * (↑x4 : ℝ))};             have x12 : ℕ → ℝ := fun (x12 : ℕ) => ∑ x13 ∈ x12.divisors with ⌊(↑x4 : ℝ) ^ (1 / 4 : ℝ)⌋₊ < x13 ∧ x13 ≤ x8 ∧ x7 < x12 / x13, (∑ x14 ∈ x13.divisors with x7 < x14, (↑((ArithmeticFunction.moebius : ℕ → ℤ) x14) : ℝ)) * (ArithmeticFunction.vonMangoldt : ℕ → ℝ) (x12 / x13);             have x13 : ℕ → ℝ := fun (x13 : ℕ) => ∑ x14 ∈ x13.divisors with x8 < x14 ∧ x14 ≤ ⌊(↑x4 : ℝ) ^ (2 / 3 : ℝ)⌋₊ ∧ x7 < x13 / x14, (∑ x15 ∈ x14.divisors with x7 < x15, (↑((ArithmeticFunction.moebius : ℕ → ℤ) x15) : ℝ)) * (ArithmeticFunction.vonMangoldt : ℕ → ℝ) (x13 / x14);             (∫ (x14 : ℝ) in (0 : ℝ)..(1 / 2 : ℝ), x11ᶜ.indicator (fun (x15 : ℝ) => x10 x12 x15 * x10 x13 x15 * x9 (-(↑x4 : ℝ) * x15)) x14).re ≤ x1 * (↑x4 : ℝ) / (4 : ℝ)",
+  "points": 230,
+  "zh": "单侧上界：该加权主积分的实部不超过 eps n / 4。"
+ },
+ "17c761e18e79f6d930e43c05": {
+  "file": "lean\\Conjectures\\Cuts\\Cut91d205d67ef033900470e486.lean",
+  "theorem": "Conjectures.Cuts.Cut91d205d67ef033900470e486",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ),   (0 : ℝ) < x1 →     ∃ (x3 : ℕ),       ∀ (x4 : ℕ),         x3 ≤ x4 →           Even x4 →             have x7 : ℕ := ⌊(↑x4 : ℝ) ^ (1 / 16 : ℝ)⌋₊;             have x8 : ℕ := ⌊(↑x4 : ℝ) ^ (1 / 3 : ℝ)⌋₊;             have x9 : ℝ → ℂ := fun (x9 : ℝ) => Complex.exp ((↑((2 : ℝ) * Real.pi * x9) : ℂ) * Complex.I);             have x10 : (ℕ → ℝ) → ℝ → ℂ := fun (x10 : ℕ → ℝ) (x11 : ℝ) => ∑ x12 ∈ Finset.range (x4 + (1 : ℕ)), (↑(x10 x12) : ℂ) * x9 ((↑x12 : ℝ) * x11);             have x11 : Set ℝ := {x11 : ℝ | ∃ (x12 : ℕ) (x13 : ℕ), (1 : ℕ) ≤ x12 ∧ x12 ≤ x8 ∧ x13 ≤ x12 ∧ x13.Coprime x12 ∧ |x11 - (↑x13 : ℝ) / (↑x12 : ℝ)| ≤ (↑((256 : ℕ) * x8 * Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ)) : ℝ) / ((↑x12 : ℝ) * (↑x4 : ℝ))};             have x12 : ℕ → ℝ := fun (x12 : ℕ) => ∑ x13 ∈ x12.divisors with ⌊(↑x4 : ℝ) ^ (1 / 4 : ℝ)⌋₊ < x13 ∧ x13 ≤ x8 ∧ x7 < x12 / x13, (∑ x14 ∈ x13.divisors with x7 < x14, (↑((ArithmeticFunction.moebius : ℕ → ℤ) x14) : ℝ)) * (ArithmeticFunction.vonMangoldt : ℕ → ℝ) (x12 / x13);             have x13 : ℕ → ℝ := fun (x13 : ℕ) => ∑ x14 ∈ x13.divisors with x8 < x14 ∧ x14 ≤ ⌊(↑x4 : ℝ) ^ (2 / 3 : ℝ)⌋₊ ∧ x7 < x13 / x14, (∑ x15 ∈ x14.divisors with x7 < x15, (↑((ArithmeticFunction.moebius : ℕ → ℤ) x15) : ℝ)) * (ArithmeticFunction.vonMangoldt : ℕ → ℝ) (x13 / x14);             -(x1 * (↑x4 : ℝ) / (4 : ℝ)) ≤ (∫ (x14 : ℝ) in (0 : ℝ)..(1 / 2 : ℝ), x11ᶜ.indicator (fun (x15 : ℝ) => x10 x12 x15 * x10 x13 x15 * x9 (-(↑x4 : ℝ) * x15)) x14).re",
+  "points": 230,
+  "zh": "单侧下界：同一实部不小于负的 eps n / 4。"
+ },
+ "2bb2934b738e53e0e90edcb0": {
+  "file": "lean\\Conjectures\\Cuts\\Cut9222eb1e2a2ce04397286f50.lean",
+  "theorem": "Conjectures.Cuts.Cut9222eb1e2a2ce04397286f50",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → ℕ := fun (x1 : ℕ) => {x2 ∈ Finset.Icc (2 : ℕ) x1 | Nat.Prime x2 ∧ Nat.Prime (x1 - x2)}.card; ∃ (x2 : ℝ) (x3 : ℝ), (0 : ℝ) < x2 ∧ (0 : ℝ) < x3 ∧ ∃ (x4 : ℕ), ∀ x5 ≥ x4, Even x5 → ↑{x8 ∈ Finset.Ico (x5 / (2 : ℕ)) x5 | Even x8 ∧ ↑(x1 x8) < x2 * ↑x5 / Real.log ↑x5 ^ (2 : ℕ)}.card ≤ x3 * ↑x5 ^ (37 / 50 : ℝ)",
+  "points": 271,
+  "zh": "L-goldbach-cut-16532aa2f1447a9534adc137 的拆题前提 1/2"
+ },
+ "a1d09451cfecc4ce2f5ac6ec": {
+  "file": "lean\\Conjectures\\Cuts\\Cut9222eb1e2a2ce04397286f50.lean",
+  "theorem": "Conjectures.Cuts.Cut9222eb1e2a2ce04397286f50",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → ℕ := fun (x1 : ℕ) => {x2 ∈ Finset.Icc (2 : ℕ) x1 | Nat.Prime x2 ∧ Nat.Prime (x1 - x2)}.card; ∃ (x2 : ℝ) (x3 : ℝ), (0 : ℝ) < x2 ∧ (0 : ℝ) < x3 ∧ ∃ (x4 : ℕ), ∀ x5 ≥ x4, Even x5 → ↑{x8 ∈ Finset.Ico x5 ((2 : ℕ) * x5) | Even x8 ∧ ↑(x1 x8) < x2 * ↑x5 / Real.log ↑x5 ^ (2 : ℕ)}.card ≤ x3 * ↑x5 ^ (37 / 50 : ℝ)",
+  "points": 271,
+  "zh": "L-goldbach-cut-16532aa2f1447a9534adc137 的拆题前提 2/2"
+ },
+ "c6498fe956c98a261585a195": {
+  "file": "lean\\Conjectures\\Cuts\\Cut92d16a4cd5dc86320d945ee7.lean",
+  "theorem": "Conjectures.Cuts.Cut92d16a4cd5dc86320d945ee7",
+  "binder_index": 1,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → Even x1 → ¬(4 : ℕ) ∣ x1 → x2 < x1 → x2.Coprime x1 → (10 : ℕ) ^ (12 : ℕ) ≤ x3 → ∑ x11 ∈ Finset.range (x3 + (1 : ℕ)) with x11 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x11 - ↑x3 / ↑x1.totient ≤ ↑x3 / ((3360 : ℝ) * Real.log ↑x3)",
+  "points": 300,
+  "zh": "上侧误差界 E ≤ B。"
+ },
+ "228a41dc12bdea27707c9d9c": {
+  "file": "lean\\Conjectures\\Cuts\\Cut92d16a4cd5dc86320d945ee7.lean",
+  "theorem": "Conjectures.Cuts.Cut92d16a4cd5dc86320d945ee7",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → Even x1 → ¬(4 : ℕ) ∣ x1 → x2 < x1 → x2.Coprime x1 → (10 : ℕ) ^ (12 : ℕ) ≤ x3 → -(↑x3 / ((3360 : ℝ) * Real.log ↑x3)) ≤ ∑ x11 ∈ Finset.range (x3 + (1 : ℕ)) with x11 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x11 - ↑x3 / ↑x1.totient",
+  "points": 300,
+  "zh": "下侧误差界 -B ≤ E。"
+ },
+ "ffbcf027af838c0e7f50ad0c": {
+  "file": "lean\\Conjectures\\Cuts\\Cut935074c50fbcd07b3fb25c36.lean",
+  "theorem": "Conjectures.Cuts.Cut935074c50fbcd07b3fb25c36",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (9 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1 ∧ (0 : ℝ) ≤ x1",
+  "points": 398,
+  "zh": "后段 (10^9, 10^10] 上的显式 ψ 上界。"
+ },
+ "b15f88eeb9895ccb81db8704": {
+  "file": "lean\\Conjectures\\Cuts\\Cut936ac936737e08f6f918a9ac.lean",
+  "theorem": "Conjectures.Cuts.Cut936ac936737e08f6f918a9ac",
+  "binder_index": 1,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → x2 % (8 : ℕ) = (2 : ℕ) → ∃ (x6 : ℕ) (x7 : ℕ), Nat.Prime x6 ∧ Nat.Prime x7 ∧ ∃ (x8 : Fin (6 : ℕ) → ℕ), x2 = x6 + x7 + ∑ x9 : Fin (6 : ℕ), (2 : ℕ) ^ (x8 x9 + (1 : ℕ))",
+  "points": 458,
+  "zh": "模 8 余 2 的偶目标：存在起点，使每个不小于它的 8k+2 型偶数可表为两个素数与六个二的正整数次幂之和。"
+ },
+ "38f34598d950b939207a8b78": {
+  "file": "lean\\Conjectures\\Cuts\\Cut936ac936737e08f6f918a9ac.lean",
+  "theorem": "Conjectures.Cuts.Cut936ac936737e08f6f918a9ac",
+  "binder_index": 2,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → x2 % (8 : ℕ) = (6 : ℕ) → ∃ (x6 : ℕ) (x7 : ℕ), Nat.Prime x6 ∧ Nat.Prime x7 ∧ ∃ (x8 : Fin (6 : ℕ) → ℕ), x2 = x6 + x7 + ∑ x9 : Fin (6 : ℕ), (2 : ℕ) ^ (x8 x9 + (1 : ℕ))",
+  "points": 458,
+  "zh": "模 8 余 6 的偶目标：存在起点，使每个不小于它的 8k+6 型偶数可表为两个素数与六个二的正整数次幂之和。"
+ },
+ "6afea168d6b09ab0fa7dc834": {
+  "file": "lean\\Conjectures\\Cuts\\Cut957b77d5ebe20414f6c7da92.lean",
+  "theorem": "Conjectures.Cuts.Cut957b77d5ebe20414f6c7da92",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x1 ≤ (30 : ℕ) → Even x1 → x1 ≤ (10 : ℕ) → x1 ≤ (6 : ℕ) → (4 : ℕ) < x1 → x2 < x1 → x2.Coprime x1 → (10 : ℕ) ^ (10 : ℕ) < x3 → |∑ x14 ∈ Finset.range (x3 + (1 : ℕ)) with x14 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x14 - ↑x3 / ↑x1.totient| ≤ ↑x3 / ((840 : ℝ) * Real.log ↑x3)",
+  "points": 213,
+  "zh": "尾部 x3 > 10^10 上的同一误差界。"
+ },
+ "8e37576b7ffd1e8942a78919": {
+  "file": "lean\\Conjectures\\Cuts\\Cut976d81a0fc92d94f29ba3207.lean",
+  "theorem": "Conjectures.Cuts.Cut976d81a0fc92d94f29ba3207",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x1 ≤ (30 : ℕ) → x2 < x1 → x2.Coprime x1 → (1000000000000 : ℕ) ≤ x3 → ∑ x10 ∈ Finset.range (x3 + (1 : ℕ)) with x10 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x10 - ↑x3 / ↑x1.totient ≤ ↑x3 / ((840 : ℝ) * Real.log ↑x3)",
+  "points": 320,
+  "zh": "x3 >= 10^12 上的显式 BMOR von Mangoldt 上界。"
+ },
+ "ab9189870344560559764860": {
+  "file": "lean\\Conjectures\\Cuts\\Cut9797e247112a485236b8cae4.lean",
+  "theorem": "Conjectures.Cuts.Cut9797e247112a485236b8cae4",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (6 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → -(0.94 * √x1) ≤ Chebyshev.psi x1 - x1 ∧ (10 : ℝ) ^ (6 : ℕ) ≤ x1",
+  "points": 377,
+  "zh": "冻结的 Chebyshev psi 下界，附加已由 10^6 ≤ x1 蕴含的冗余条件。"
+ },
+ "61479c61b516db709cb61184": {
+  "file": "lean\\Conjectures\\Cuts\\Cut980cc940d7cc6320f36a2f0d.lean",
+  "theorem": "Conjectures.Cuts.Cut980cc940d7cc6320f36a2f0d",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (19 : ℕ) < x1 → x1 ≤ (3 : ℝ) * (10 : ℝ) ^ (19 : ℕ) → Chebyshev.theta x1 - x1 ≤ 1e-6 * x1 / Real.log x1",
+  "points": 245,
+  "zh": "左半 10^19 < x ≤ 3·10^19 上的 theta 上差界。"
+ },
+ "58410a859e61ded7e20734cb": {
+  "file": "lean\\Conjectures\\Cuts\\Cut980cc940d7cc6320f36a2f0d.lean",
+  "theorem": "Conjectures.Cuts.Cut980cc940d7cc6320f36a2f0d",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (3 : ℝ) * (10 : ℝ) ^ (19 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (20 : ℕ) → Chebyshev.theta x1 - x1 ≤ 1e-6 * x1 / Real.log x1",
+  "points": 245,
+  "zh": "右半 3·10^19 < x ≤ 10^20 上的同一上差界。"
+ },
+ "c462be1c087ae5be0f360e2b": {
+  "file": "lean\\Conjectures\\Cuts\\Cut98ac0861c43673edd5e69c84.lean",
+  "theorem": "Conjectures.Cuts.Cut98ac0861c43673edd5e69c84",
+  "binder_index": 1,
+  "statement": "∀ (x1 x2 x3 : ℕ), (31 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x2 < x1 → x2.Coprime x1 → (8000000000 : ℕ) ≤ x3 → x3 ≤ (10 : ℕ) ^ (12 : ℕ) → (1024 : ℕ) ∣ x3 - (8000000000 : ℕ) → ∑ x11 ∈ Finset.range (x3 + (1 : ℕ)) with x11 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x11 - ↑x3 / ↑x1.totient ≤ (2 : ℝ) * √↑x3",
+  "points": 300,
+  "zh": "上侧误差界 E ≤ B。"
+ },
+ "b36b10faaacd3eb712512f75": {
+  "file": "lean\\Conjectures\\Cuts\\Cut98ac0861c43673edd5e69c84.lean",
+  "theorem": "Conjectures.Cuts.Cut98ac0861c43673edd5e69c84",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (31 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x2 < x1 → x2.Coprime x1 → (8000000000 : ℕ) ≤ x3 → x3 ≤ (10 : ℕ) ^ (12 : ℕ) → (1024 : ℕ) ∣ x3 - (8000000000 : ℕ) → -((2 : ℝ) * √↑x3) ≤ ∑ x11 ∈ Finset.range (x3 + (1 : ℕ)) with x11 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x11 - ↑x3 / ↑x1.totient",
+  "points": 300,
+  "zh": "下侧误差界 -B ≤ E。"
+ },
+ "74d80f4a3dc6aafad15e1b2b": {
+  "file": "lean\\Conjectures\\Cuts\\Cut98ceb8221cfe8e7fa19e1cd9.lean",
+  "theorem": "Conjectures.Cuts.Cut98ceb8221cfe8e7fa19e1cd9",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (12 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (14 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1 ∧ (10 : ℝ) ^ (12 : ℕ) ≤ x1",
+  "points": 383,
+  "zh": "冻结的 Chebyshev psi 上界，附加已由 10^12 ≤ x1 蕴含的冗余条件。"
+ },
+ "68174836c1f3e738ed570b2e": {
+  "file": "lean\\Conjectures\\Cuts\\Cut9b6ee9c2448e16ace298c4b7.lean",
+  "theorem": "Conjectures.Cuts.Cut9b6ee9c2448e16ace298c4b7",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (19 : ℕ) ≤ x1 → Real.log x1 ≤ (1500 : ℝ) → x1 - Chebyshev.psi x1 ≤ 875e-9 * x1 / Real.log x1",
+  "points": 243,
+  "zh": "同一区间上，ψ 误差的下侧显式界成立。"
+ },
+ "68d312f81f232f73b64c06f8": {
+  "file": "lean\\Conjectures\\Cuts\\Cut9faf25b7a839721f5b2afef9.lean",
+  "theorem": "Conjectures.Cuts.Cut9faf25b7a839721f5b2afef9",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (999999 : ℝ) < x1 → (10 : ℝ) ^ (6 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → -(0.94 * √x1) ≤ Chebyshev.psi x1 - x1",
+  "points": 315,
+  "zh": "大范围：对每个大于 999999 的 x1，结论的其余条件成立。"
+ },
+ "a6e50b492bf9a8829d1790f1": {
+  "file": "lean\\Conjectures\\Cuts\\Cut9fd90eb720110cf26ba8e5af.lean",
+  "theorem": "Conjectures.Cuts.Cut9fd90eb720110cf26ba8e5af",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (3 : ℝ) * (10 : ℝ) ^ (9 : ℕ) < x1 → x1 ≤ (6 : ℝ) * (10 : ℝ) ^ (9 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 379,
+  "zh": "ψ 误差在 (3·10^9, 6·10^9] 上不超过 0.94√x。"
+ },
+ "bf45fabd0b83a6587310b175": {
+  "file": "lean\\Conjectures\\Cuts\\Cut9fd90eb720110cf26ba8e5af.lean",
+  "theorem": "Conjectures.Cuts.Cut9fd90eb720110cf26ba8e5af",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (6 : ℝ) * (10 : ℝ) ^ (9 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 379,
+  "zh": "ψ 误差在 [6·10^9, 10^10] 上不超过 0.94√x。"
+ },
+ "0b87ebedfa63e360be39db47": {
+  "file": "lean\\Conjectures\\Cuts\\Cuta13144b9d303bab846df4c52.lean",
+  "theorem": "Conjectures.Cuts.Cuta13144b9d303bab846df4c52",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℕ), (10 : ℕ) ^ (12 : ℕ) < x1 → (0 : ℝ) < ∑ x3 ∈ Finset.range ((2 : ℕ) * x1 ^ (6 : ℕ) + (1 : ℕ)) with Nat.Prime x3, (if Nat.Prime x3 then Real.log ↑x3 else (0 : ℝ)) * if Nat.Prime ((2 : ℕ) * x1 ^ (6 : ℕ) - x3) then Real.log ↑((2 : ℕ) * x1 ^ (6 : ℕ) - x3) else (0 : ℝ)",
+  "points": 230,
+  "zh": "L-goldbach-cut-902043ca991c5f6f0160a854 的拆题前提 2/2"
+ },
+ "b8a8850df22ecf689ecca274": {
+  "file": "lean\\Conjectures\\Cuts\\Cuta4428bea4941f18f1b179f73.lean",
+  "theorem": "Conjectures.Cuts.Cuta4428bea4941f18f1b179f73",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ),   (1 : ℝ) < x1 →     x1 < (3 / 2 : ℝ) →       Irrational x1 →         (∃ (x5 : ℝ) (x6 : ℝ), (0 : ℝ) < x5 ∧ (0 : ℝ) < x6 ∧ ∀ (x7 : ℕ), (0 : ℕ) < x7 → ∀ (x9 : ℤ), x5 / ↑x7 ^ x6 ≤ |x1 - ↑x9 / ↑x7|) →           have x6 : ℕ → ℝ := fun (x6 : ℕ) => Int.fract (↑x6 / x1);           have x7 : ℕ → Finset ℝ := fun (x7 : ℕ) => Insert.insert (0 : ℝ) ((Finset.range (x7 + (1 : ℕ))).biUnion fun (x8 : ℕ) => {x6 x8, Int.fract (x6 x8 + (1 : ℝ) / x1)});           have x8 : ℝ → ℕ → Prop := fun (x8 : ℝ) (x9 : ℕ) => Int.fract (x8 - x6 x9) < (1 : ℝ) / x1;           ∃ (x9 : ℝ), (0 : ℝ) < x9 ∧ ∃ (x10 : ℕ), ∀ x11 ≥ x10, ∃ (x13 : Finset ℕ), ↑x13.card ≤ x9 * √↑x11 ∧ ∀ x14 ∈ Finset.Icc (4 : ℕ) x11, Even x14 → x14 ∉ x13 → ∀ x18 ∈ x7 x14, ∃ (x20 : ℕ) (x21 : ℕ), Nat.Prime x20 ∧ Nat.Prime x21 ∧ x20 + x21 = x14 ∧ x8 x18 x20 ∧ x8 x18 x21",
+  "points": 248,
+  "zh": "L-goldbach-cut-618043cbdda5c1b23cb67848 的拆题前提 1/2"
+ },
+ "e0184e7f409fd5939210ad12": {
+  "file": "lean\\Conjectures\\Cuts\\Cuta48ab1cc0295abff0b38236e.lean",
+  "theorem": "Conjectures.Cuts.Cuta48ab1cc0295abff0b38236e",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (15 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (17 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 489,
+  "zh": "ψ 误差在 [10^15, 10^17] 上不超过 0.94√x。"
+ },
+ "4b747af91cdb3631d7271685": {
+  "file": "lean\\Conjectures\\Cuts\\Cuta4f460920f769d6db330b5c7.lean",
+  "theorem": "Conjectures.Cuts.Cuta4f460920f769d6db330b5c7",
+  "binder_index": 2,
+  "statement": "∃ (x1 : ℕ), ∀ x2 ≥ x1, (10 : ℕ) ^ (6 : ℕ) < x2 → Even x2 → {x6 ∈ Finset.Icc (1 : ℕ) x2 | (1 : ℕ) ≤ x6 ∧ ((2 : ℕ) ^ x6) ^ (2 : ℕ) ≤ x2 ∧ {x7 ∈ Finset.range (x2 + (1 : ℕ)) | Nat.Prime x7 ∧ Nat.Prime (x2 - (2 : ℕ) ^ x6 - x7) ∧ x7 + (x2 - (2 : ℕ) ^ x6 - x7) ≤ (3 : ℕ) * x7 ∧ (3 : ℕ) * x7 ≤ (2 : ℕ) * (x7 + (x2 - (2 : ℕ) ^ x6 - x7))}.card = (0 : ℕ)}.card < {x6 ∈ Finset.Icc (1 : ℕ) x2 | (1 : ℕ) ≤ x6 ∧ ((2 : ℕ) ^ x6) ^ (2 : ℕ) ≤ x2}.card ∧ x1 ≤ x2",
+  "points": 291,
+  "zh": "尾部 x2 > 10^6 上存在局部阈值使结论成立。"
+ },
+ "c0dd957e1313266340c3412e": {
+  "file": "lean\\Conjectures\\Cuts\\Cuta79c164b597f97110ffdf7b8.lean",
+  "theorem": "Conjectures.Cuts.Cuta79c164b597f97110ffdf7b8",
+  "binder_index": 2,
+  "statement": "RiemannHypothesis → ∀ (x2 x3 : ℝ), (10 : ℝ) ^ (16 : ℕ) ≤ x2 → (0 : ℝ) < x3 → x3 ≤ (1 : ℝ) / (10 : ℝ) ^ (13 : ℕ) → (1 : ℝ) < x3 * x2 → ∫ (x8 : ℝ) in (1 : ℝ)..x2, (Chebyshev.theta (((1 : ℝ) + x3) * x8) - Chebyshev.theta x8 - x3 * x8) ^ (2 : ℕ) ≤ (25571 / 10000 : ℝ) * x3 * Real.log ((20001 / 10000 : ℝ) / x3) * x2 ^ (2 : ℕ)",
+  "points": 336,
+  "zh": "在 RH 与 x ≥ 10^16 的尾段上成立同一二阶矩估计。"
+ },
+ "18e20f2d20915c7e83320043": {
+  "file": "lean\\Conjectures\\Cuts\\Cuta7c12ac61ba69a0e193d96f5.lean",
+  "theorem": "Conjectures.Cuts.Cuta7c12ac61ba69a0e193d96f5",
+  "binder_index": 1,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → (10 : ℕ) ^ (12 : ℕ) < x2 → ∃ (x5 : ℕ) (x6 : ℕ), Nat.Prime x5 ∧ Nat.Prime x6 ∧ x5 + x6 = (2 : ℕ) * x2 ^ (6 : ℕ) ∧ x5 ≤ x6",
+  "points": 412,
+  "zh": "冻结的充分大六次幂两素数和表示，附加 p ≤ q 的次序。"
+ },
+ "3167f7255ddb1f48586bf9f5": {
+  "file": "lean\\Conjectures\\Cuts\\Cuta7c12ac61ba69a0e193d96f5.lean",
+  "theorem": "Conjectures.Cuts.Cuta7c12ac61ba69a0e193d96f5",
+  "binder_index": 2,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → (10 : ℕ) ^ (12 : ℕ) < x2 → ∃ (x5 : ℕ) (x6 : ℕ), Nat.Prime x5 ∧ Nat.Prime x6 ∧ x5 + x6 = (2 : ℕ) * x2 ^ (6 : ℕ) ∧ x6 ≤ x5",
+  "points": 412,
+  "zh": "同一表示，附加相反的次序 q ≤ p。"
+ },
+ "6dc132d919d50426d5825acc": {
+  "file": "lean\\Conjectures\\Cuts\\Cuta8cae035ba30e0cb9cafbb6e.lean",
+  "theorem": "Conjectures.Cuts.Cuta8cae035ba30e0cb9cafbb6e",
+  "binder_index": 1,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 x3 : ℕ), x1 ≤ x2 → x2 ≤ x3 ^ (2 : ℕ) → x3 ≤ x2 → (13 : ℕ) * x3 ≤ (200 : ℕ) * {x7 ∈ Finset.Ico (x2 + x3 / (2 : ℕ)) (x2 + x3 / (2 : ℕ) + (x3 - x3 / (2 : ℕ)) / (2 : ℕ)) | Odd x7 ∧ (0 : ℕ) < {x8 ∈ Finset.Icc (1 : ℕ) (Nat.log (2 : ℕ) x7) | Nat.Prime (x7 - (2 : ℕ) ^ x8)}.card}.card",
+  "points": 450,
+  "zh": "L-goldbach-cut-9e6934976343c25c1739f883 的拆题前提 1/2"
+ },
+ "58f4662b4705462cd6da6211": {
+  "file": "lean\\Conjectures\\Cuts\\Cuta8cae035ba30e0cb9cafbb6e.lean",
+  "theorem": "Conjectures.Cuts.Cuta8cae035ba30e0cb9cafbb6e",
+  "binder_index": 2,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 x3 : ℕ), x1 ≤ x2 → x2 ≤ x3 ^ (2 : ℕ) → x3 ≤ x2 → (13 : ℕ) * x3 ≤ (200 : ℕ) * {x7 ∈ Finset.Ico (x2 + x3 / (2 : ℕ) + (x3 - x3 / (2 : ℕ)) / (2 : ℕ)) (x2 + x3) | Odd x7 ∧ (0 : ℕ) < {x8 ∈ Finset.Icc (1 : ℕ) (Nat.log (2 : ℕ) x7) | Nat.Prime (x7 - (2 : ℕ) ^ x8)}.card}.card",
+  "points": 450,
+  "zh": "L-goldbach-cut-9e6934976343c25c1739f883 的拆题前提 2/2"
+ },
+ "74614476cc6b2a6b3d3acad9": {
+  "file": "lean\\Conjectures\\Cuts\\Cuta95ed1b913b0e2def4bb355e.lean",
+  "theorem": "Conjectures.Cuts.Cuta95ed1b913b0e2def4bb355e",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (9999999999999999999 : ℝ) < x1 → (10 : ℝ) ^ (19 : ℕ) ≤ x1 → Real.log x1 ≤ (3000 : ℝ) → Chebyshev.psi x1 - x1 ≤ 875e-9 * x1 / Real.log x1",
+  "points": 307,
+  "zh": "大范围：对每个大于 9999999999999999999 的 x1，结论的其余条件成立。"
+ },
+ "2c9b03df984d9012afda8f0d": {
+  "file": "lean\\Conjectures\\Cuts\\Cuta9db620fe8af3294ee9e10da.lean",
+  "theorem": "Conjectures.Cuts.Cuta9db620fe8af3294ee9e10da",
+  "binder_index": 1,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → ∃ (x4 : ℕ) (x5 : ℕ), Nat.Prime x4 ∧ Nat.Prime x5 ∧ x4 + x5 = (2 : ℕ) * x2 ^ (6 : ℕ)",
+  "points": 505,
+  "zh": "L-goldbach-cut-12d3c02167c2602dbf388c6e 的拆题前提 1/2"
+ },
+ "9f3743acc9edf847f2def5fc": {
+  "file": "lean\\Conjectures\\Cuts\\Cutabf16701807f501ba882db3d.lean",
+  "theorem": "Conjectures.Cuts.Cutabf16701807f501ba882db3d",
+  "binder_index": 2,
+  "statement": "∃ (x1 : ℝ), (0 : ℝ) < x1 ∧ ∀ (x2 : ℕ), (10 : ℕ) ^ (9 : ℕ) ≤ x2 → (1 : ℕ) + ⌊x1 * Real.log ↑x2 ^ (2 : ℕ)⌋₊ ≤ {x4 ∈ Finset.Ioc x2 ⌊↑x2 + (123 : ℝ) * Real.log ↑x2 ^ (2 : ℕ)⌋₊ | (0 : ℕ) < {x5 ∈ Finset.range (x4 + (1 : ℕ)) | Nat.Prime x5 ∧ Odd x5 ∧ Nat.Prime (x4 - x5) ∧ Odd (x4 - x5)}.card}.card",
+  "points": 334,
+  "zh": "对数平方窗正密度在起点 x2 ≥ 10^9 的高段上成立。"
+ },
+ "fb1d3b3602e949b7d39cc64c": {
+  "file": "lean\\Conjectures\\Cuts\\Cutae837e0af3d96b8a4f9d6617.lean",
+  "theorem": "Conjectures.Cuts.Cutae837e0af3d96b8a4f9d6617",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (17 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 506,
+  "zh": "在 10^17 到 10^19 上给出同一上界，这一段用 theta 的部分求和加显式误差即可。"
+ },
+ "f6cbb0302d163f2812cd76cc": {
+  "file": "lean\\Conjectures\\Cuts\\Cutae837e0af3d96b8a4f9d6617.lean",
+  "theorem": "Conjectures.Cuts.Cutae837e0af3d96b8a4f9d6617",
+  "binder_index": 3,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → x1 - Chebyshev.psi x1 ≤ 0.94 * √x1",
+  "points": 524,
+  "zh": "同一高段上 ψ 误差的下侧：x − ψ(x) ≤ 0.94√x，来自零点表负向计数与主项下界。"
+ },
+ "8ad20b50f23b0177733da610": {
+  "file": "lean\\Conjectures\\Cuts\\Cutafc1cebbf19f37a34f0d619f.lean",
+  "theorem": "Conjectures.Cuts.Cutafc1cebbf19f37a34f0d619f",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (15 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (17 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 325,
+  "zh": "ψ 误差在 [10^15, 10^17] 上不超过 0.94√x。"
+ },
+ "b6d76c238037b44b1f695498": {
+  "file": "lean\\Conjectures\\Cuts\\Cutafc1cebbf19f37a34f0d619f.lean",
+  "theorem": "Conjectures.Cuts.Cutafc1cebbf19f37a34f0d619f",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (17 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 373,
+  "zh": "ψ 误差在 [10^17, 10^19] 上不超过 0.94√x。"
+ },
+ "cf9ddd268acbbe8832b4cebc": {
+  "file": "lean\\Conjectures\\Cuts\\Cutb08a8abc609522d208f1dad1.lean",
+  "theorem": "Conjectures.Cuts.Cutb08a8abc609522d208f1dad1",
+  "binder_index": 2,
+  "statement": "have x1 : ℝ → ℂ := fun (x1 : ℝ) => Complex.exp ((↑((2 : ℝ) * Real.pi * x1) : ℂ) * Complex.I); have x2 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x2 : ℕ) (x3 : ℕ → ℝ) (x4 : ℝ) => ∑ x5 ∈ Finset.range (x2 + (1 : ℕ)), (↑(x3 x5) : ℂ) * x1 ((↑x5 : ℝ) * x4); have x3 : ℕ → ℕ := fun (x3 : ℕ) => Nat.log (2 : ℕ) (x3 + (2 : ℕ)) ^ (2 : ℕ); have x4 : ℕ → ℕ := fun (x4 : ℕ) => ⌊(↑x4 : ℝ) ^ (1 / 3 : ℝ)⌋₊; have x5 : ℕ → ℕ := fun (x5 : ℕ) => (256 : ℕ) * x4 x5 * x3 x5; have x6 : ℕ → Set ℝ := fun (x6 : ℕ) => {x7 : ℝ | ∃ (x8 : ℕ) (x9 : ℕ), (1 : ℕ) ≤ x8 ∧ x8 ≤ x4 x6 ∧ x9 ≤ x8 ∧ x9.Coprime x8 ∧ |x7 - (↑x9 : ℝ) / (↑x8 : ℝ)| ≤ (↑(x5 x6) : ℝ) / ((↑x8 : ℝ) * (↑x6 : ℝ))}; have x7 : ArithmeticFunction ℝ := ArithmeticFunction.vonMangoldt; have x8 : ℕ → ℝ := fun (x8 : ℕ) => (↑((ArithmeticFunction.moebius : ℕ → ℤ) x8) : ℝ); have x9 : ℕ → ℕ := fun (x9 : ℕ) => ⌊(↑x9 : ℝ) ^ (1 / 16 : ℝ)⌋₊; have x10 : ℕ → ℕ := fun (x10 : ℕ) => ⌊(↑x10 : ℝ) ^ (1 / 4 : ℝ)⌋₊; have x11 : ℕ → ℕ := fun (x11 : ℕ) => ⌊(↑x11 : ℝ) ^ (1 / 3 : ℝ)⌋₊; have x12 : ℕ → ℕ := fun (x12 : ℕ) => ⌊(↑x12 : ℝ) ^ (2 / 3 : ℝ)⌋₊; have x13 : ℕ → ℕ → ℕ → ℕ → ℝ := fun (x13 x14 x15 x16 : ℕ) => ∑ x17 ∈ x16.divisors with x14 < x17 ∧ x17 ≤ x15 ∧ x9 x13 < x16 / x17, (∑ x18 ∈ x17.divisors with x9 x13 < x18, x8 x18) * (x7 : ℕ → ℝ) (x16 / x17); have x14 : ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℂ := fun (x14 : ℕ) (x15 x16 : ℕ → ℝ) => ∫ (x17 : ℝ) in (0 : ℝ)..(1 : ℝ), (x6 x14)ᶜ.indicator (fun (x18 : ℝ) => x2 x14 x15 x18 * x2 x14 x16 x18 * x1 (-(↑x14 : ℝ) * x18)) x17; have x15 : ℕ → ℕ → ℝ := fun (x15 x16 : ℕ) => x13 x15 (x10 x15) (x11 x15) x16 + x13 x15 (x11 x15) (x12 x15) x16; ∀ (x16 : ℝ), (0 : ℝ) < x16 → ∃ (x18 : ℕ), ∀ (x19 : ℕ), x18 ≤ x19 → Even x19 → (10 : ℕ) ^ (12 : ℕ) < x19 → ‖x14 x19 (x15 x19) (x15 x19)‖ ≤ x16 * (↑x19 : ℝ)",
+  "points": 255,
+  "zh": "L-goldbach-cut-56d0ab61ccd5b0fa2ddef0d1 的拆题前提 2/2"
+ },
+ "2e9a920ef909dde91dceb5be": {
+  "file": "lean\\Conjectures\\Cuts\\Cutb1a8b7654d14bb9a04ee11e0.lean",
+  "theorem": "Conjectures.Cuts.Cutb1a8b7654d14bb9a04ee11e0",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 524,
+  "zh": "高段 [10^14, 10^19] 上 ψ 误差的上侧：ψ(x) − x ≤ 0.94√x，来自该高度段零点表的显式公式主项截断。"
+ },
+ "c69ff96dd27b279d2abd2b10": {
+  "file": "lean\\Conjectures\\Cuts\\Cutb2226094d24edacda34f7b40.lean",
+  "theorem": "Conjectures.Cuts.Cutb2226094d24edacda34f7b40",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log ↑x1 else (0 : ℝ); have x2 : ℕ → ℝ := fun (x2 : ℕ) => ∑ x3 ∈ Finset.range (x2 + (1 : ℕ)) with x2 ≤ (3 : ℕ) * x3 ∧ (3 : ℕ) * x3 ≤ (2 : ℕ) * x2, x1 x3 * x1 (x2 - x3); ∃ (x3 : ℝ),   (0 : ℝ) < x3 ∧     ∃ (x4 : ℕ),       ∀ (x5 : ℕ),         x4 ≤ x5 →           (10 : ℕ) ^ (6 : ℕ) ≤ x5 →             have x8 : Finset ℕ := Finset.Icc (x5 / (4 : ℕ) + (1 : ℕ)) ((x5 / (4 : ℕ) + (1 : ℕ) + x5 / (2 : ℕ)) / (2 : ℕ));             x3 * ↑x8.card * (2 : ℝ) ^ x5 ≤ ∑ x9 ∈ x8, x2 ((2 : ℕ) ^ x5 - (2 : ℕ) ^ x9)",
+  "points": 321,
+  "zh": "L-goldbach-cut-35d05a47eb26f61a1d223d68 的拆题前提 1/2"
+ },
+ "845e45376bef9f780647ba13": {
+  "file": "lean\\Conjectures\\Cuts\\Cutb437a1ba4a92d9fa202b3425.lean",
+  "theorem": "Conjectures.Cuts.Cutb437a1ba4a92d9fa202b3425",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℕ), (8000000000 : ℕ) ≤ x1 → x1 ≤ (50000000000 : ℕ) → |∑ x4 ∈ Finset.range (x1 + (1 : ℕ)), ArithmeticFunction.vonMangoldt x4 - ↑x1| ≤ (94 / 100 : ℝ) * √↑x1",
+  "points": 484,
+  "zh": "ψ 误差在 [8·10^9, 5·10^10] 上不超过 0.94√x。"
+ },
+ "205278aa2a17617033c3bd76": {
+  "file": "lean\\Conjectures\\Cuts\\Cutb437a1ba4a92d9fa202b3425.lean",
+  "theorem": "Conjectures.Cuts.Cutb437a1ba4a92d9fa202b3425",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℕ), (50000000000 : ℕ) ≤ x1 → x1 ≤ (10 : ℕ) ^ (11 : ℕ) → |∑ x4 ∈ Finset.range (x1 + (1 : ℕ)), ArithmeticFunction.vonMangoldt x4 - ↑x1| ≤ (94 / 100 : ℝ) * √↑x1",
+  "points": 484,
+  "zh": "ψ 误差在 [5·10^10, 10^11] 上不超过 0.94√x。"
+ },
+ "d484db132394829625bad094": {
+  "file": "lean\\Conjectures\\Cuts\\Cutb52dac84b1bd5ab40da7e4ca.lean",
+  "theorem": "Conjectures.Cuts.Cutb52dac84b1bd5ab40da7e4ca",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (19 : ℕ) ≤ x1 → Real.log x1 ≤ (1500 : ℝ) → Real.log x1 ≤ (750 : ℝ) → Chebyshev.psi x1 - x1 ≤ 875e-9 * x1 / Real.log x1",
+  "points": 298,
+  "zh": "L-goldbach-cut-38ee8dfebe36ac6e2613b8ab 的拆题前提 1/2"
+ },
+ "6f57ef9694c01b2eca192144": {
+  "file": "lean\\Conjectures\\Cuts\\Cutb52dac84b1bd5ab40da7e4ca.lean",
+  "theorem": "Conjectures.Cuts.Cutb52dac84b1bd5ab40da7e4ca",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (19 : ℕ) ≤ x1 → Real.log x1 ≤ (1500 : ℝ) → (750 : ℝ) ≤ Real.log x1 → Chebyshev.psi x1 - x1 ≤ 875e-9 * x1 / Real.log x1",
+  "points": 298,
+  "zh": "L-goldbach-cut-38ee8dfebe36ac6e2613b8ab 的拆题前提 2/2"
+ },
+ "e6eab5319642a8453c53c335": {
+  "file": "lean\\Conjectures\\Cuts\\Cutb7b36932354b3038e42ade99.lean",
+  "theorem": "Conjectures.Cuts.Cutb7b36932354b3038e42ade99",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → Prop := fun (x1 : ℕ) => (4 : ℕ) ≤ x1 ∧ Even x1 ∧ ¬∃ (x2 : ℕ) (x3 : ℕ), Nat.Prime x2 ∧ Nat.Prime x3 ∧ x2 + x3 = x1; ∀ (x2 : ℝ), (0 : ℝ) < x2 → ∃ (x4 : ℕ), ∀ (x5 : ℕ), x4 ≤ x5 → (↑{x7 : ℕ | x7 ∈ (↑(Finset.Ioc x5 ((2 : ℕ) * x5)) : Set ℕ) ∧ ((4 : ℕ) ≤ x7 ∧ Even x7 ∧ ¬∃ (x8 : ℕ) (x9 : ℕ), Nat.Prime x8 ∧ Nat.Prime x9 ∧ x8 + x9 = x7) ∧ x7 % (6 : ℕ) = (2 : ℕ)}.ncard : ℝ) ≤ x2 * √(↑x5 : ℝ)",
+  "points": 307,
+  "zh": "L-goldbach-cut-7f13ea231801a253532c4c73 的拆题前提 1/2"
+ },
+ "d2c086b5e72b2fd858fc88d5": {
+  "file": "lean\\Conjectures\\Cuts\\Cutb7b36932354b3038e42ade99.lean",
+  "theorem": "Conjectures.Cuts.Cutb7b36932354b3038e42ade99",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → Prop := fun (x1 : ℕ) => (4 : ℕ) ≤ x1 ∧ Even x1 ∧ ¬∃ (x2 : ℕ) (x3 : ℕ), Nat.Prime x2 ∧ Nat.Prime x3 ∧ x2 + x3 = x1; ∀ (x2 : ℝ), (0 : ℝ) < x2 → ∃ (x4 : ℕ), ∀ (x5 : ℕ), x4 ≤ x5 → (↑{x7 : ℕ | x7 ∈ (↑(Finset.Ioc x5 ((2 : ℕ) * x5)) : Set ℕ) ∧ ((4 : ℕ) ≤ x7 ∧ Even x7 ∧ ¬∃ (x8 : ℕ) (x9 : ℕ), Nat.Prime x8 ∧ Nat.Prime x9 ∧ x8 + x9 = x7) ∧ x7 % (6 : ℕ) = (4 : ℕ)}.ncard : ℝ) ≤ x2 * √(↑x5 : ℝ)",
+  "points": 307,
+  "zh": "L-goldbach-cut-7f13ea231801a253532c4c73 的拆题前提 2/2"
+ },
+ "6dd9c5671c5150dd94a2badd": {
+  "file": "lean\\Conjectures\\Cuts\\Cutb903333c6f1c6c88df5f49e0.lean",
+  "theorem": "Conjectures.Cuts.Cutb903333c6f1c6c88df5f49e0",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (17 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → x1 ≤ (10 : ℝ) ^ (18 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 328,
+  "zh": "L-goldbach-cut-b6d76c238037b44b1f695498 的拆题前提 1/2"
+ },
+ "000ca2ccf10ec88f4dacb1f7": {
+  "file": "lean\\Conjectures\\Cuts\\Cutb903333c6f1c6c88df5f49e0.lean",
+  "theorem": "Conjectures.Cuts.Cutb903333c6f1c6c88df5f49e0",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (17 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → (10 : ℝ) ^ (18 : ℕ) ≤ x1 → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 328,
+  "zh": "L-goldbach-cut-b6d76c238037b44b1f695498 的拆题前提 2/2"
+ },
+ "ebbbdc81caa7093e14e8d48f": {
+  "file": "lean\\Conjectures\\Cuts\\Cutba1dca709d910d75e8d11d5b.lean",
+  "theorem": "Conjectures.Cuts.Cutba1dca709d910d75e8d11d5b",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (9 : ℕ) < x1 → x1 ≤ (5 : ℝ) * (10 : ℝ) ^ (9 : ℕ) → (3 : ℝ) * (10 : ℝ) ^ (9 : ℕ) ≤ x1 → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1 ∧ (0 : ℝ) ≤ x1",
+  "points": 305,
+  "zh": "L-goldbach-cut-8e2288900462483d83978c86 的拆题前提 2/2"
+ },
+ "040d8d8f2816e8f815aa3f05": {
+  "file": "lean\\Conjectures\\Cuts\\Cutbc9fbd419194e4dd2ac76e2b.lean",
+  "theorem": "Conjectures.Cuts.Cutbc9fbd419194e4dd2ac76e2b",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (9 : ℕ) ≤ x1 → x1 ≤ (5000000000 : ℝ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 210,
+  "zh": "L-goldbach-cut-62a7d6af88024a3646d5edd4 的拆题前提 1/2"
+ },
+ "8c8d4336aafe8cf26e14733f": {
+  "file": "lean\\Conjectures\\Cuts\\Cutbfb5c17a32b56a32ad57908c.lean",
+  "theorem": "Conjectures.Cuts.Cutbfb5c17a32b56a32ad57908c",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (9999999999 : ℝ) < x1 → (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → -(0.94 * √x1) ≤ Chebyshev.psi x1 - x1",
+  "points": 314,
+  "zh": "大范围：对每个大于 9999999999 的 x1，结论的其余条件成立。"
+ },
+ "e35f9dfbba99169f375fd88b": {
+  "file": "lean\\Conjectures\\Cuts\\Cutc4cccadd37b30cf64fac043c.lean",
+  "theorem": "Conjectures.Cuts.Cutc4cccadd37b30cf64fac043c",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log ↑x1 else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp (↑((2 : ℝ) * Real.pi * x2) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), ↑(x4 x6) * x2 (↑x6 * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → Set ℝ := fun (x5 : ℕ) => {x6 : ℝ | ∃ (x7 : ℕ) (x8 : ℕ), (1 : ℕ) ≤ x7 ∧ x7 ≤ x4 x5 ∧ x8 ≤ x7 ∧ x8.Coprime x7 ∧ |x6 - ↑x8 / ↑x7| ≤ ↑(x4 x5) / (↑x7 * ↑x5)}; have x6 : ℕ → ℕ → ℝ := fun (x6 x7 : ℕ) => if x7 ^ (3 : ℕ) ≤ x6 then x1 x7 else (0 : ℝ); have x7 : ℕ → ℕ → ℝ := fun (x7 x8 : ℕ) => x1 x8 - x6 x7 x8; have x8 : ℕ → ℕ := fun (x8 : ℕ) => Max.max (1 : ℕ) (Nat.log (2 : ℕ) x8 / (2 : ℕ)); have x9 : ℕ → ℝ → ℝ := fun (x9 : ℕ) (x10 : ℝ) => (∑ x11 ∈ Finset.range (x8 x9), Real.cos ((2 : ℝ) * Real.pi * (2 : ℝ) ^ (x11 + (1 : ℕ)) * x10)) / ↑(x8 x9); have x10 : ℕ → Set ℝ := fun (x10 : ℕ) => {x11 : ℝ | x11 ∉ x5 x10 ∧ (1 / 2 : ℝ) < x9 x10 x11}; have x11 : ℕ → (ℕ → Prop) → Set ℝ := fun (x11 : ℕ) (x12 : ℕ → Prop) => {x13 : ℝ | ∃ (x14 : ℕ) (x15 : ℕ), (1 : ℕ) ≤ x14 ∧ x14 ≤ x4 x11 ^ (2 : ℕ) ∧ x15 ≤ x14 ∧ x15.Coprime x14 ∧ x12 x14 ∧ |x13 - ↑x15 / ↑x14| ≤ ↑(x4 x11) ^ (2 : ℕ) / (↑x14 * ↑x11)}; have x12 : ℕ → ℝ → ℝ := fun (x12 : ℕ) (x13 : ℝ) => ‖x3 x12 (x7 x12) x13‖ ^ (2 : ℕ); have x13 : ℕ → ℝ := fun (x13 : ℕ) => ↑x13 * ((1 : ℝ) + Real.log ↑x13) ^ (4 : ℕ); have x14 : Set ℝ → (ℝ → ℝ) → ℝ := fun (x14 : Set ℝ) (x15 : ℝ → ℝ) => intervalIntegral (x14.indicator x15) (0 : ℝ) (1 : ℝ) MeasureTheory.MeasureSpace.volume; ∃ (x15 : ℕ), ∀ x16 ≥ x15, (10 : ℕ) ^ (12 : ℕ) < x16 → Even x16 → x14 ((x10 x16 \\ x11 x16 fun (x20 : ℕ) => True) ∩ {x20 : ℝ | x13 x16 < x12 x16 x20}) (x12 x16) ≤ ↑x16 / (12000 : ℝ)",
+  "points": 393,
+  "zh": "L-goldbach-cut-2a53a58ba9e0bd9efbc34bc7 的拆题前提 2/2"
+ },
+ "6404a645138474663a23a558": {
+  "file": "lean\\Conjectures\\Cuts\\Cutc5838c7a4d4ccba3e5d4d2c9.lean",
+  "theorem": "Conjectures.Cuts.Cutc5838c7a4d4ccba3e5d4d2c9",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (12 : ℕ) ≤ x1 → x1 ≤ (25 : ℝ) * (10 : ℝ) ^ (11 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 309,
+  "zh": "L-goldbach-cut-6f90adf3986f360fc2f1a9b0 的拆题前提 1/4"
+ },
+ "812e3a374e7fafc74e4a1b4c": {
+  "file": "lean\\Conjectures\\Cuts\\Cutc5838c7a4d4ccba3e5d4d2c9.lean",
+  "theorem": "Conjectures.Cuts.Cutc5838c7a4d4ccba3e5d4d2c9",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (25 : ℝ) * (10 : ℝ) ^ (11 : ℕ) < x1 → x1 ≤ (5 : ℝ) * (10 : ℝ) ^ (12 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 309,
+  "zh": "L-goldbach-cut-6f90adf3986f360fc2f1a9b0 的拆题前提 2/4"
+ },
+ "55cbc7703cb275ccd2356327": {
+  "file": "lean\\Conjectures\\Cuts\\Cutc5838c7a4d4ccba3e5d4d2c9.lean",
+  "theorem": "Conjectures.Cuts.Cutc5838c7a4d4ccba3e5d4d2c9",
+  "binder_index": 3,
+  "statement": "∀ (x1 : ℝ), (5 : ℝ) * (10 : ℝ) ^ (12 : ℕ) < x1 → x1 ≤ (75 : ℝ) * (10 : ℝ) ^ (11 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 309,
+  "zh": "L-goldbach-cut-6f90adf3986f360fc2f1a9b0 的拆题前提 3/4"
+ },
+ "498840293f696e4e9bc7dcd0": {
+  "file": "lean\\Conjectures\\Cuts\\Cutc5838c7a4d4ccba3e5d4d2c9.lean",
+  "theorem": "Conjectures.Cuts.Cutc5838c7a4d4ccba3e5d4d2c9",
+  "binder_index": 4,
+  "statement": "∀ (x1 : ℝ), (75 : ℝ) * (10 : ℝ) ^ (11 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (13 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 309,
+  "zh": "L-goldbach-cut-6f90adf3986f360fc2f1a9b0 的拆题前提 4/4"
+ },
+ "f75e3abab42a3088dd3b7aa6": {
+  "file": "lean\\Conjectures\\Cuts\\Cutc678a01ce0fbbf6001b42b94.lean",
+  "theorem": "Conjectures.Cuts.Cutc678a01ce0fbbf6001b42b94",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → Finset ℕ := fun (x1 : ℕ) => Finset.Icc ((x1 + (2 : ℕ)) / (3 : ℕ)) ((2 : ℕ) * x1 / (3 : ℕ)); have x2 : ℕ → ℕ := fun (x2 : ℕ) => ⌊(↑x2 : ℝ) ^ (1 / 3 : ℝ)⌋₊; have x3 : ℕ → Finset ℕ := fun (x3 : ℕ) => {x4 ∈ x1 x3 | (x2 x3 < x4.minFac ∧ Nat.Prime x4.minFac ∧ Nat.Prime (x4 / x4.minFac)) ∧ x2 x3 < (x3 - x4).minFac ∧ Nat.Prime (x3 - x4).minFac ∧ Nat.Prime ((x3 - x4) / (x3 - x4).minFac)}; have x4 : ℕ → ℝ := fun (x4 : ℕ) => (↑(x1 x4).card : ℝ) * (↑x4.totient : ℝ) / (↑x4 : ℝ) * ∏ x5 ∈ Finset.filter Nat.Prime (Finset.Icc (2 : ℕ) x4.sqrt) with ¬x5 ∣ x4, ((1 : ℝ) - (2 : ℝ) / (↑x5 : ℝ)); have x5 : ℕ → ℝ → ℕ := fun (x5 : ℕ) (x6 : ℝ) => ⌊(↑x5 : ℝ) ^ ((1 / 2 : ℝ) - x6)⌋₊; have x6 : ℕ → ℕ := fun (x6 : ℕ) => ⌊(↑x6 : ℝ) ^ (2 / 5 : ℝ)⌋₊; have x7 : ℕ → ℝ → ℝ → Finset ℕ := fun (x7 : ℕ) (x8 x9 : ℝ) => {x10 ∈ x3 x7 | x10.minFac ≤ x5 x7 x8 ∧ (x7 - x10).minFac ≤ x5 x7 x8 ∧ x6 x7 < x10.minFac ∧ (↑(x7 - x10).minFac : ℝ) * (↑x7 : ℝ) ^ x9 < (↑x10.minFac : ℝ)}; ∀ (x8 x9 : ℝ), (0 : ℝ) < x8 → x8 < (1 / 10 : ℝ) → (0 : ℝ) < x9 → ∃ (x13 : ℕ), ∀ (x14 : ℕ), x13 ≤ x14 → Even x14 → (↑{x17 ∈ x7 x14 x8 x9 | x6 x14 < (x14 - x17).minFac ∧ ¬(x17.minFac = x17 / x17.minFac ∨ (x14 - x17).minFac = (x14 - x17) / (x14 - x17).minFac)}.card : ℝ) ≤ (157 / 2000 : ℝ) * x4 x14",
+  "points": 274,
+  "zh": "两边都是两个不同素因子乘积的主力情形，已剥离平方对角项；这正是二维上界筛要处理的主体，预算为 (157/2000) * V(n)。"
+ },
+ "c83fcd7a65be97e2bbaf87e7": {
+  "file": "lean\\Conjectures\\Cuts\\Cutc6da099a56a122457a8b084c.lean",
+  "theorem": "Conjectures.Cuts.Cutc6da099a56a122457a8b084c",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → Even x1 → (4 : ℕ) ∣ x1 → x2 < x1 → x2.Coprime x1 → (10 : ℕ) ^ (11 : ℕ) ≤ x3 → x3 ≤ (10 : ℕ) ^ (12 : ℕ) → |∑ x12 ∈ Finset.range (x3 + (1 : ℕ)) with x12 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x12 - ↑x3 / ↑x1.totient| ≤ (4 : ℝ) * √↑x3 + Real.log ↑x3",
+  "points": 310,
+  "zh": "L-goldbach-cut-388db3aa983ee245ed3ff9b0 的拆题前提 2/2"
+ },
+ "58bd11b56d9ab16f5b0c3796": {
+  "file": "lean\\Conjectures\\Cuts\\Cutca1cd9415c704fbd6178f447.lean",
+  "theorem": "Conjectures.Cuts.Cutca1cd9415c704fbd6178f447",
+  "binder_index": 1,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → ∃ (x5 : ℕ) (x6 : ℕ), Nat.Prime x5 ∧ Nat.Prime x6 ∧ ∃ (x7 : Fin (5 : ℕ) → ℕ), x2 = x5 + x6 + ∑ x8 : Fin (5 : ℕ), (2 : ℕ) ^ (x7 x8 + (1 : ℕ))",
+  "points": 544,
+  "zh": "证明充分大偶数的两个素数与五个正指数二幂表示，不要求两个素数有序。"
+ },
+ "319c8c9ce11f69a667b147b6": {
+  "file": "lean\\Conjectures\\Cuts\\Cutcb26338a435c5196cedc6099.lean",
+  "theorem": "Conjectures.Cuts.Cutcb26338a435c5196cedc6099",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (12 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (13 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 327,
+  "zh": "ψ 误差在 [10^12, 10^13] 上不超过 0.94√x。"
+ },
+ "58e8d3c3fbe8538117030d77": {
+  "file": "lean\\Conjectures\\Cuts\\Cutcbf29d2b45a1ae0ee521822e.lean",
+  "theorem": "Conjectures.Cuts.Cutcbf29d2b45a1ae0ee521822e",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (8000000000 : ℝ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 335,
+  "zh": "在实数区间 [8×10⁹, 10¹⁰] 上，ψ 的绝对误差至多为 0.94√x。"
+ },
+ "788578bb93ebdd0679480167": {
+  "file": "lean\\Conjectures\\Cuts\\Cutcced202aa6fe6f0b3a3073bf.lean",
+  "theorem": "Conjectures.Cuts.Cutcced202aa6fe6f0b3a3073bf",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log ↑x1 else (0 : ℝ); have x2 : ℕ → ℕ := fun (x2 : ℕ) => Nat.log (2 : ℕ) (x2 + (2 : ℕ)) ^ (2 : ℕ); have x3 : ℕ → Set ℝ := fun (x3 : ℕ) => {x4 : ℝ | ∃ (x5 : ℕ) (x6 : ℕ), (1 : ℕ) ≤ x5 ∧ x5 ≤ x2 x3 ∧ x6 ≤ x5 ∧ x6.Coprime x5 ∧ |x4 - ↑x6 / ↑x5| ≤ ↑(x2 x3) / (↑x5 * ↑x3)}; have x4 : ℕ → ℕ → ℝ := fun (x4 x5 : ℕ) => if x5 ^ (3 : ℕ) ≤ x4 then x1 x5 else (0 : ℝ); have x5 : ℕ → ℕ → ℝ := fun (x5 x6 : ℕ) => x1 x6 - x4 x5 x6; have x6 : ℕ → ℕ := fun (x6 : ℕ) => Max.max (1 : ℕ) (Nat.log (2 : ℕ) x6 / (2 : ℕ)); have x7 : ℕ → ℝ → ℝ := fun (x7 : ℕ) (x8 : ℝ) => (∑ x9 ∈ Finset.range (x6 x7), Real.cos ((2 : ℝ) * Real.pi * (2 : ℝ) ^ (x9 + (1 : ℕ)) * x8)) / ↑(x6 x7); have x8 : ℕ → Set ℝ := fun (x8 : ℕ) => {x9 : ℝ | x9 ∉ x3 x8 ∧ (1 / 2 : ℝ) < x7 x8 x9}; have x9 : ℕ → ℕ → ℝ := fun (x9 x10 : ℕ) => intervalIntegral ((x8 x9).indicator fun (x11 : ℝ) => Real.cos ((2 : ℝ) * Real.pi * ↑x10 * x11)) (0 : ℝ) (1 : ℝ) MeasureTheory.MeasureSpace.volume; have x10 : ℕ → ℕ → (ℕ → ℝ) → ℝ := fun (x10 x11 : ℕ) (x12 : ℕ → ℝ) => ∑ x13 ∈ Finset.range (x10 + (1 : ℕ) - x11), x12 x13 * x12 (x13 + x11); have x11 : ℕ → ℝ := fun (x11 : ℕ) => if (2 : ℕ) ∣ x11 then ((15 / 32 : ℝ) * if (3 : ℕ) ∣ x11 then (2 : ℝ) else (1 : ℝ)) * if (5 : ℕ) ∣ x11 then (4 : ℝ) else (3 : ℝ) else (0 : ℝ); ∃ (x12 : ℕ), ∀ x13 ≥ x12, Even x13 → ((2 : ℝ) * ∑ x16 ∈ Finset.Icc (x6 x13 ^ (2 : ℕ) + (1 : ℕ)) x13, if x13.sqrt < x16 ∧ x13 / (2 : ℕ) + x13 / (4 : ℕ) < x16 ∧ x16 ≤ x13 / (2 : ℕ) + x13 / (4 : ℕ) + x13 / (4 : ℕ) then (x10 x13 x16 (x5 x13) - ↑(x13 + (1 : ℕ) - x16) * x11 x16) * x9 x13 x16 else (0 : ℝ)) ≤ ↑x13 / (36864 : ℝ)",
+  "points": 220,
+  "zh": "极长段位移尾段的近端：位移满足 ⌊n/2⌋ + ⌊n/4⌋ < h ≤ ⌊n/2⌋ + ⌊n/4⌋ + ⌊n/8⌋ 的部分，带符号超额至多为 n/36864。"
+ },
+ "3682c2ccd12c2f4d70ac58f2": {
+  "file": "lean\\Conjectures\\Cuts\\Cutcf87e44860d5c2e690c19dff.lean",
+  "theorem": "Conjectures.Cuts.Cutcf87e44860d5c2e690c19dff",
+  "binder_index": 1,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → Even x1 → ¬(4 : ℕ) ∣ x1 → x2 < x1 → x2.Coprime x1 → (10 : ℕ) ^ (10 : ℕ) ≤ x3 → x3 ≤ (10 : ℕ) ^ (11 : ℕ) → |∑ x12 ∈ Finset.range (x3 + (1 : ℕ)) with x12 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x12 - ↑x3 / ↑x1.totient| ≤ (4 : ℝ) * √↑x3 + Real.log ↑x3",
+  "points": 315,
+  "zh": "层 q = 2 mod 4 上 10^10 <= x3 <= 10^11 的显式 von Mangoldt 估计。"
+ },
+ "7aebf8488cf942446345e284": {
+  "file": "lean\\Conjectures\\Cuts\\Cutcf87e44860d5c2e690c19dff.lean",
+  "theorem": "Conjectures.Cuts.Cutcf87e44860d5c2e690c19dff",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → Even x1 → ¬(4 : ℕ) ∣ x1 → x2 < x1 → x2.Coprime x1 → (10 : ℕ) ^ (11 : ℕ) ≤ x3 → x3 ≤ (10 : ℕ) ^ (12 : ℕ) → |∑ x12 ∈ Finset.range (x3 + (1 : ℕ)) with x12 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x12 - ↑x3 / ↑x1.totient| ≤ (4 : ℝ) * √↑x3 + Real.log ↑x3",
+  "points": 315,
+  "zh": "层 q = 2 mod 4 上 10^11 <= x3 <= 10^12 的显式 von Mangoldt 估计。"
+ },
+ "04df4eba61dbdc71c27274b7": {
+  "file": "lean\\Conjectures\\Cuts\\Cutd1467bea9b7a452e03cd2ecc.lean",
+  "theorem": "Conjectures.Cuts.Cutd1467bea9b7a452e03cd2ecc",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℕ), (8000000000 : ℕ) ≤ x1 → x1 ≤ (10 : ℕ) ^ (11 : ℕ) → |∑ x4 ∈ Finset.range (x1 + (1 : ℕ)), ArithmeticFunction.vonMangoldt x4 - ↑x1| ≤ (94 / 100 : ℝ) * √↑x1",
+  "points": 503,
+  "zh": "在 8e9 到 1e11 的窗口上核验该误差界，可用已发表的零点表分段完成。"
+ },
+ "9735a555a6e03c94a8c560af": {
+  "file": "lean\\Conjectures\\Cuts\\Cutd1467bea9b7a452e03cd2ecc.lean",
+  "theorem": "Conjectures.Cuts.Cutd1467bea9b7a452e03cd2ecc",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℕ), (10 : ℕ) ^ (11 : ℕ) ≤ x1 → x1 ≤ (10 : ℕ) ^ (12 : ℕ) → |∑ x4 ∈ Finset.range (x1 + (1 : ℕ)), ArithmeticFunction.vonMangoldt x4 - ↑x1| ≤ (94 / 100 : ℝ) * √↑x1",
+  "points": 503,
+  "zh": "在 1e11 到 1e12 的窗口上核验同一误差界，这一段留给显式公式加短零和。"
+ },
+ "369a7ef54fc51f740f18db80": {
+  "file": "lean\\Conjectures\\Cuts\\Cutd1533440d54b51babd3089b7.lean",
+  "theorem": "Conjectures.Cuts.Cutd1533440d54b51babd3089b7",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (15 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 395,
+  "zh": "前半区间 10^10 ≤ x ≤ 10^15 上的单侧 ψ 误差上界。"
+ },
+ "a6b044f03f377dca4f339ede": {
+  "file": "lean\\Conjectures\\Cuts\\Cutd1533440d54b51babd3089b7.lean",
+  "theorem": "Conjectures.Cuts.Cutd1533440d54b51babd3089b7",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (15 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 395,
+  "zh": "后半区间 10^15 < x ≤ 10^19 上的同一上界。"
+ },
+ "0c1e7654fb0f02318c37df62": {
+  "file": "lean\\Conjectures\\Cuts\\Cutd42083e259d68d7dfbda2ffe.lean",
+  "theorem": "Conjectures.Cuts.Cutd42083e259d68d7dfbda2ffe",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → ℝ → ℂ := fun (x1 : ℕ) (x2 : ℝ) => ∑ x3 ∈ Finset.range x1, (↑((ArithmeticFunction.vonMangoldt : ℕ → ℝ) x3) : ℂ) * Complex.exp ((↑((2 : ℝ) * Real.pi * (↑x3 : ℝ) * x2) : ℂ) * Complex.I); ∀ (x2 : ℝ),   (0 : ℝ) < x2 →     ∃ (x4 : ℕ),       ∀ (x5 : ℕ),         x4 ≤ x5 →           (2 : ℕ) ≤ x5 →             ∀ (x8 : ℕ → ℕ),               (∀ (x9 : ℕ), Nat.Prime x9 → x8 x9 < x9 ∧ (x8 x9).Coprime x9) →                 have x10 : Finset ℕ := {x10 ∈ Finset.Icc (2 : ℕ) x5.sqrt | Nat.Prime x10 ∧ x5 ≤ (4 : ℕ) * x10 ^ (2 : ℕ)};                 have x11 : ℕ → ℝ := fun (x11 : ℕ) => ‖x1 x5 ((↑(x8 x11) : ℝ) / (↑x11 : ℝ))‖;                 (↑{x12 ∈ x10 | (2 : ℕ) * x8 x12 ≤ x12 ∧ (↑x5 : ℝ) ^ (17 / 24 : ℝ) < x11 x12 ∧ x11 x12 ≤ (↑x5 : ℝ) ^ (3 / 4 : ℝ)}.card : ℝ) ≤ (↑x5 : ℝ) ^ ((5 / 12 : ℝ) + x2)",
+  "points": 272,
+  "zh": "分子在前半的情形：对每个素分母 p 选定的分子满足 2a(p) ≤ p 时，振幅 |S(a(p)/p)| 落在 (N^(17/24), N^(3/4)] 的分母个数最终至多 N^(5/12+δ)。"
+ },
+ "16a175ba4f0eaf2aabd6cf45": {
+  "file": "lean\\Conjectures\\Cuts\\Cutd42083e259d68d7dfbda2ffe.lean",
+  "theorem": "Conjectures.Cuts.Cutd42083e259d68d7dfbda2ffe",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → ℝ → ℂ := fun (x1 : ℕ) (x2 : ℝ) => ∑ x3 ∈ Finset.range x1, (↑((ArithmeticFunction.vonMangoldt : ℕ → ℝ) x3) : ℂ) * Complex.exp ((↑((2 : ℝ) * Real.pi * (↑x3 : ℝ) * x2) : ℂ) * Complex.I); ∀ (x2 : ℝ),   (0 : ℝ) < x2 →     ∃ (x4 : ℕ),       ∀ (x5 : ℕ),         x4 ≤ x5 →           (2 : ℕ) ≤ x5 →             ∀ (x8 : ℕ → ℕ),               (∀ (x9 : ℕ), Nat.Prime x9 → x8 x9 < x9 ∧ (x8 x9).Coprime x9) →                 have x10 : Finset ℕ := {x10 ∈ Finset.Icc (2 : ℕ) x5.sqrt | Nat.Prime x10 ∧ x5 ≤ (4 : ℕ) * x10 ^ (2 : ℕ)};                 have x11 : ℕ → ℝ := fun (x11 : ℕ) => ‖x1 x5 ((↑(x8 x11) : ℝ) / (↑x11 : ℝ))‖;                 (↑{x12 ∈ x10 | ¬(2 : ℕ) * x8 x12 ≤ x12 ∧ (↑x5 : ℝ) ^ (17 / 24 : ℝ) < x11 x12 ∧ x11 x12 ≤ (↑x5 : ℝ) ^ (3 / 4 : ℝ)}.card : ℝ) ≤ (↑x5 : ℝ) ^ ((5 / 12 : ℝ) + x2)",
+  "points": 272,
+  "zh": "分子在后半的情形：2a(p) > p 的分母上的同一计数界。由共轭对称 |S(a/p)| = |S((p−a)/p)|，这一段可以化归到前半的情形。"
+ },
+ "bf99458b63cd7d88a67f5614": {
+  "file": "lean\\Conjectures\\Cuts\\Cutd79e3a7be0a26039c02815a3.lean",
+  "theorem": "Conjectures.Cuts.Cutd79e3a7be0a26039c02815a3",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (5 : ℝ) * (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (75 : ℝ) * (10 : ℝ) ^ (13 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 310,
+  "zh": "L-goldbach-cut-6603fcbda3ce2c6ade3ec859 的拆题前提 1/2"
+ },
+ "af6b70c951568623abfc80d0": {
+  "file": "lean\\Conjectures\\Cuts\\Cutd79e3a7be0a26039c02815a3.lean",
+  "theorem": "Conjectures.Cuts.Cutd79e3a7be0a26039c02815a3",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (75 : ℝ) * (10 : ℝ) ^ (13 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (15 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 310,
+  "zh": "L-goldbach-cut-6603fcbda3ce2c6ade3ec859 的拆题前提 2/2"
+ },
+ "216dc015acb82222fdc3f779": {
+  "file": "lean\\Conjectures\\Cuts\\Cutd7fed5c6ea2fd296afe6e6a3.lean",
+  "theorem": "Conjectures.Cuts.Cutd7fed5c6ea2fd296afe6e6a3",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (1 / 2 : ℝ) < x1 → ∃ (x3 : ℕ), ∀ (x4 : ℕ), x3 ≤ x4 → Even x4 → (0 : ℕ) < {x7 ∈ (Finset.range (x4 + (1 : ℕ))).product (Fintype.piFinset fun (x7 : Fin (6 : ℕ)) => Finset.range (x4 + (1 : ℕ))) | Nat.Prime x7.1 ∧ Nat.Prime (x4 - (x7.1 + ∑ x8 : Fin (6 : ℕ), (2 : ℕ) ^ (x7.2 x8 + (1 : ℕ)))) ∧ (↑(∑ x8 : Fin (6 : ℕ), (2 : ℕ) ^ (x7.2 x8 + (1 : ℕ))) : ℝ) ≤ (↑x4 : ℝ) ^ x1}.card",
+  "points": 538,
+  "zh": "松约束制度 x1 > 1/2：同一约束放宽，用筛法计数即可给出正解数。"
+ },
+ "b1073c4d43472c2b7cdd7319": {
+  "file": "lean\\Conjectures\\Cuts\\Cutd92ecffcaaa381e058a72648.lean",
+  "theorem": "Conjectures.Cuts.Cutd92ecffcaaa381e058a72648",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (14 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (15 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 338,
+  "zh": "右半 (10^14, 10^15] 上的同一双侧界。"
+ },
+ "1a84cf0e5a18f577266c9f75": {
+  "file": "lean\\Conjectures\\Cuts\\Cutd99b5ce72a08a43ced60a594.lean",
+  "theorem": "Conjectures.Cuts.Cutd99b5ce72a08a43ced60a594",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (25 : ℝ) * (10 : ℝ) ^ (9 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 311,
+  "zh": "L-goldbach-cut-8953c8c1f6b4925fa6164614 的拆题前提 1/4"
+ },
+ "37c554ff148b52930367d702": {
+  "file": "lean\\Conjectures\\Cuts\\Cutd99b5ce72a08a43ced60a594.lean",
+  "theorem": "Conjectures.Cuts.Cutd99b5ce72a08a43ced60a594",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (25 : ℝ) * (10 : ℝ) ^ (9 : ℕ) < x1 → x1 ≤ (5 : ℝ) * (10 : ℝ) ^ (10 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 311,
+  "zh": "L-goldbach-cut-8953c8c1f6b4925fa6164614 的拆题前提 2/4"
+ },
+ "522f13a6f9214d80c614e960": {
+  "file": "lean\\Conjectures\\Cuts\\Cutd99b5ce72a08a43ced60a594.lean",
+  "theorem": "Conjectures.Cuts.Cutd99b5ce72a08a43ced60a594",
+  "binder_index": 3,
+  "statement": "∀ (x1 : ℝ), (5 : ℝ) * (10 : ℝ) ^ (10 : ℕ) < x1 → x1 ≤ (75 : ℝ) * (10 : ℝ) ^ (9 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 311,
+  "zh": "L-goldbach-cut-8953c8c1f6b4925fa6164614 的拆题前提 3/4"
+ },
+ "31d10d83c9e7c45cb4a3a1a1": {
+  "file": "lean\\Conjectures\\Cuts\\Cutd99b5ce72a08a43ced60a594.lean",
+  "theorem": "Conjectures.Cuts.Cutd99b5ce72a08a43ced60a594",
+  "binder_index": 4,
+  "statement": "∀ (x1 : ℝ), (75 : ℝ) * (10 : ℝ) ^ (9 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (11 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 311,
+  "zh": "L-goldbach-cut-8953c8c1f6b4925fa6164614 的拆题前提 4/4"
+ },
+ "8ee887b3d92e71b72a9fbd09": {
+  "file": "lean\\Conjectures\\Cuts\\Cutdcd39b1cbbbd502a6791f947.lean",
+  "theorem": "Conjectures.Cuts.Cutdcd39b1cbbbd502a6791f947",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (12 : ℕ) → x1 - Chebyshev.psi x1 ≤ 0.94 * √x1",
+  "points": 376,
+  "zh": "在 10^10 <= x <= 10^12 上证明 Chebyshev psi 误差的单侧下界：x - psi(x) <= 0.94 * sqrt(x)。"
+ },
+ "759a0ee7f6e84185be9fcd56": {
+  "file": "lean\\Conjectures\\Cuts\\Cutdd104d9a738ceea6c4a65826.lean",
+  "theorem": "Conjectures.Cuts.Cutdd104d9a738ceea6c4a65826",
+  "binder_index": 2,
+  "statement": "have x1 : ℝ := Real.eulerMascheroniConstant + ∑' (x1 : Nat.Primes), (Real.log ((1 : ℝ) - (1 : ℝ) / (↑(↑x1 : ℕ) : ℝ)) + (1 : ℝ) / (↑(↑x1 : ℕ) : ℝ)); ∀ (x2 : ℝ), (10 : ℝ) ^ (8 : ℕ) < x2 → x2 ≤ (10 : ℝ) ^ (12 : ℕ) → ∑ x5 ∈ Finset.range ⌈x2⌉₊ with Nat.Prime x5, (1 : ℝ) / (↑x5 : ℝ) ≤ Real.log (Real.log x2) + x1 + (2 : ℝ) / (√x2 * Real.log x2)",
+  "points": 592,
+  "zh": "L-goldbach-mertens-mid-range-bjv16 的拆题前提 4/4"
+ },
+ "232952fabeb802b211232005": {
+  "file": "lean\\Conjectures\\Cuts\\Cute04893c64512073776e22f8e.lean",
+  "theorem": "Conjectures.Cuts.Cute04893c64512073776e22f8e",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℕ), (8000000000 : ℕ) ≤ x1 → x1 ≤ (50000000000 : ℕ) → (1024 : ℕ) ∣ x1 - (8000000000 : ℕ) → |∑ x5 ∈ Finset.range (x1 + (1 : ℕ)), ArithmeticFunction.vonMangoldt x5 - ↑x1| ≤ (2 : ℝ) * √↑x1",
+  "points": 394,
+  "zh": "网格低段 [8·10^9, 5·10^10] 上，ψ 的偏离不超过 2√x。"
+ },
+ "09a984954edb2e9f10e26fef": {
+  "file": "lean\\Conjectures\\Cuts\\Cute04893c64512073776e22f8e.lean",
+  "theorem": "Conjectures.Cuts.Cute04893c64512073776e22f8e",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℕ), (50000000000 : ℕ) ≤ x1 → x1 ≤ (10 : ℕ) ^ (12 : ℕ) → (1024 : ℕ) ∣ x1 - (8000000000 : ℕ) → |∑ x5 ∈ Finset.range (x1 + (1 : ℕ)), ArithmeticFunction.vonMangoldt x5 - ↑x1| ≤ (2 : ℝ) * √↑x1",
+  "points": 394,
+  "zh": "网格高段 [5·10^10, 10^12] 上，同一偏离界成立。"
+ },
+ "601166c75b136066768c6290": {
+  "file": "lean\\Conjectures\\Cuts\\Cute278d6b5fed08aac8920bb17.lean",
+  "theorem": "Conjectures.Cuts.Cute278d6b5fed08aac8920bb17",
+  "binder_index": 1,
+  "statement": "∀ (x1 x2 x3 : ℕ), (3 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x1 ≤ (15 : ℕ) → x2 < x1 → x2.Coprime x1 → (8000000000 : ℕ) ≤ x3 → ∑ x10 ∈ Finset.range (x3 + (1 : ℕ)) with x10 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x10 - ↑x3 / ↑x1.totient ≤ ↑x3 / ((840 : ℝ) * Real.log ↑x3)",
+  "points": 498,
+  "zh": "在模数 3 到 15 上给出该单侧误差上界，可用已发表表格分段核验。"
+ },
+ "06dcbd3963a8741c19660af3": {
+  "file": "lean\\Conjectures\\Cuts\\Cute278d6b5fed08aac8920bb17.lean",
+  "theorem": "Conjectures.Cuts.Cute278d6b5fed08aac8920bb17",
+  "binder_index": 2,
+  "statement": "∀ (x1 x2 x3 : ℕ), (15 : ℕ) ≤ x1 → x1 ≤ (105 : ℕ) → x1 ≤ (30 : ℕ) → x2 < x1 → x2.Coprime x1 → (8000000000 : ℕ) ≤ x3 → ∑ x10 ∈ Finset.range (x3 + (1 : ℕ)) with x10 % x1 = x2 % x1, ArithmeticFunction.vonMangoldt x10 - ↑x3 / ↑x1.totient ≤ ↑x3 / ((840 : ℝ) * Real.log ↑x3)",
+  "points": 498,
+  "zh": "在模数 15 到 30 上给出同一上界，需要多一个零点窗口。"
+ },
+ "1244051226c122061f4b3ec3": {
+  "file": "lean\\Conjectures\\Cuts\\Cute56be1add769c2d62694e409.lean",
+  "theorem": "Conjectures.Cuts.Cute56be1add769c2d62694e409",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (15 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (16 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 329,
+  "zh": "ψ 误差在 [10^15, 10^16] 上不超过 0.94√x。"
+ },
+ "e2fa1784786a076297930b27": {
+  "file": "lean\\Conjectures\\Cuts\\Cute56be1add769c2d62694e409.lean",
+  "theorem": "Conjectures.Cuts.Cute56be1add769c2d62694e409",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (16 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (17 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 329,
+  "zh": "ψ 误差在 [10^16, 10^17] 上不超过 0.94√x。"
+ },
+ "d4a4122de3e5effe957bd15e": {
+  "file": "lean\\Conjectures\\Cuts\\Cute59026f5177f7767f7cb05e2.lean",
+  "theorem": "Conjectures.Cuts.Cute59026f5177f7767f7cb05e2",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (0 : ℝ) < x1 → ∃ (x3 : ℝ) (x4 : ℝ), (0 : ℝ) < x3 ∧ x3 < (1 : ℝ) ∧ (0 : ℝ) < x4 ∧ ∃ (x5 : ℕ), ∀ (x6 x7 : ℕ), x5 ≤ x6 → x7 ≤ x6 → (↑x6 : ℝ) ^ ((7 / 120 : ℝ) + x1) ≤ (↑x7 : ℝ) → (↑x7 : ℝ) < (↑x6 : ℝ) ^ (1 / 2 : ℝ) → (↑{x12 ∈ Finset.Icc (x6 - x7) (x6 - x7 / (2 : ℕ)) | Even x12 ∧ ¬(0 : ℕ) < {x13 ∈ Finset.range (x12 + (1 : ℕ)) | Nat.Prime x13 ∧ Nat.Prime (x12 - x13)}.card}.card : ℝ) ≤ x4 * (↑x7 : ℝ) ^ ((1 : ℝ) - x3)",
+  "points": 293,
+  "zh": "L-goldbach-cut-73f1b6c935ac7655feb030ce 的拆题前提 1/2"
+ },
+ "1f0cba80e695c4aea3d22d85": {
+  "file": "lean\\Conjectures\\Cuts\\Cute59026f5177f7767f7cb05e2.lean",
+  "theorem": "Conjectures.Cuts.Cute59026f5177f7767f7cb05e2",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (0 : ℝ) < x1 → ∃ (x3 : ℝ) (x4 : ℝ), (0 : ℝ) < x3 ∧ x3 < (1 : ℝ) ∧ (0 : ℝ) < x4 ∧ ∃ (x5 : ℕ), ∀ (x6 x7 : ℕ), x5 ≤ x6 → x7 ≤ x6 → (↑x6 : ℝ) ^ ((7 / 120 : ℝ) + x1) ≤ (↑x7 : ℝ) → (↑x7 : ℝ) < (↑x6 : ℝ) ^ (1 / 2 : ℝ) → (↑{x12 ∈ Finset.Icc (x6 - x7 / (2 : ℕ) + (1 : ℕ)) x6 | Even x12 ∧ ¬(0 : ℕ) < {x13 ∈ Finset.range (x12 + (1 : ℕ)) | Nat.Prime x13 ∧ Nat.Prime (x12 - x13)}.card}.card : ℝ) ≤ x4 * (↑x7 : ℝ) ^ ((1 : ℝ) - x3)",
+  "points": 293,
+  "zh": "L-goldbach-cut-73f1b6c935ac7655feb030ce 的拆题前提 2/2"
+ },
+ "a2d150b759fafe53121927d1": {
+  "file": "lean\\Conjectures\\Cuts\\Cute79192f656708120c085593e.lean",
+  "theorem": "Conjectures.Cuts.Cute79192f656708120c085593e",
+  "binder_index": 1,
+  "statement": "have x1 : ℝ := Real.eulerMascheroniConstant + ∑' (x1 : Nat.Primes), (Real.log ((1 : ℝ) - (1 : ℝ) / (↑(↑x1 : ℕ) : ℝ)) + (1 : ℝ) / (↑(↑x1 : ℕ) : ℝ)); ∀ (x2 : ℝ), Real.exp (10 : ℝ) < x2 → x2 ≤ (10 : ℝ) ^ (12 : ℕ) → Real.log (Real.log x2) + x1 - 2964e-9 / Real.log x2 ≤ ∑ x5 ∈ Finset.range ⌈x2⌉₊ with Nat.Prime x5, (1 : ℝ) / (↑x5 : ℝ)",
+  "points": 670,
+  "zh": "独立证明中区间内倒数素数和的显式下界。"
+ },
+ "f59822225344d48a70aa20eb": {
+  "file": "lean\\Conjectures\\Cuts\\Cute79192f656708120c085593e.lean",
+  "theorem": "Conjectures.Cuts.Cute79192f656708120c085593e",
+  "binder_index": 2,
+  "statement": "have x1 : ℝ := Real.eulerMascheroniConstant + ∑' (x1 : Nat.Primes), (Real.log ((1 : ℝ) - (1 : ℝ) / (↑(↑x1 : ℕ) : ℝ)) + (1 : ℝ) / (↑(↑x1 : ℕ) : ℝ)); ∀ (x2 : ℝ), Real.exp (10 : ℝ) < x2 → x2 ≤ (10 : ℝ) ^ (12 : ℕ) → ∑ x5 ∈ Finset.range ⌈x2⌉₊ with Nat.Prime x5, (1 : ℝ) / (↑x5 : ℝ) ≤ Real.log (Real.log x2) + x1 + (2 : ℝ) / (√x2 * Real.log x2)",
+  "points": 670,
+  "zh": "独立证明中区间内倒数素数和的显式上界。"
+ },
+ "eaf99cda31efb641d9a1abb4": {
+  "file": "lean\\Conjectures\\Cuts\\Cute7fc077983472733c6e5fd39.lean",
+  "theorem": "Conjectures.Cuts.Cute7fc077983472733c6e5fd39",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (8 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (10 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1 ∧ (10 : ℝ) ^ (8 : ℕ) ≤ x1",
+  "points": 390,
+  "zh": "冻结的 Chebyshev psi 绝对值上界，附加已由 10^8 ≤ x1 蕴含的冗余条件。"
+ },
+ "b3b941e870d78b9f73bbe9f9": {
+  "file": "lean\\Conjectures\\Cuts\\Cute843f307a8387f9a6f619b83.lean",
+  "theorem": "Conjectures.Cuts.Cute843f307a8387f9a6f619b83",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (19 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1 ∧ (10 : ℝ) ^ (10 : ℕ) ≤ x1",
+  "points": 394,
+  "zh": "冻结的 Chebyshev psi 上界，附加已由 10^10 ≤ x1 蕴含的冗余条件。"
+ },
+ "eb1c6d954754e8bd69d6ef5f": {
+  "file": "lean\\Conjectures\\Cuts\\Cute86cde09e186d0d3b4964c0f.lean",
+  "theorem": "Conjectures.Cuts.Cute86cde09e186d0d3b4964c0f",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (0 : ℝ) < x1 → ∀ (x3 : ℕ), ∃ (x4 : ℝ), (0 : ℝ) < x4 ∧ ∃ (x5 : ℕ), ∀ (x6 x7 : ℕ), x5 ≤ x6 → x7 ≤ x6 → (↑x6 : ℝ) ^ ((7 / 120 : ℝ) + x1) ≤ (↑x7 : ℝ) → (↑x6 : ℝ) ^ (1 / 2 : ℝ) ≤ (↑x7 : ℝ) → (↑{x12 ∈ Finset.Icc (x6 - x7) x6 | Even x12 ∧ (0 : ℕ) < {x13 ∈ Finset.range (x12 + (1 : ℕ)) | Nat.Prime x13 ∧ Nat.Prime (x12 - x13)}.card ∧ ¬(0 : ℕ) < {x13 ∈ Finset.range (x12 + (1 : ℕ)) | Nat.Prime x13 ∧ Nat.Prime (x12 - x13) ∧ Nat.Prime (x12 - x13 + (6 : ℕ))}.card}.card : ℝ) ≤ x4 * (↑x7 : ℝ) / ((1 : ℝ) + Real.log (↑x6 : ℝ)) ^ x3",
+  "points": 334,
+  "zh": "移位条件的新增损失：同一范围内，是两素数之和、但没有任何表示 p + q 使 q + 6 也是素数的偶数，至多 C·H/(1+log X)^A。这一段承载 q 与 q+6 同为素数这一额外约束的全部内容。"
+ },
+ "c143b331ea3362ac788f7af7": {
+  "file": "lean\\Conjectures\\Cuts\\Cuteab78c95ebbdf3098b6cfa2b.lean",
+  "theorem": "Conjectures.Cuts.Cuteab78c95ebbdf3098b6cfa2b",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), Real.exp (40 : ℝ) ≤ x1 → x1 ≤ Real.exp (45 : ℝ) → x1 - Chebyshev.psi x1 < 193378e-13 * x1",
+  "points": 311,
+  "zh": "L-goldbach-cut-45c1ad3db6d7ff112ff7b379 的拆题前提 1/4"
+ },
+ "edd6b03df2c71a7b5dfd5abb": {
+  "file": "lean\\Conjectures\\Cuts\\Cuteab78c95ebbdf3098b6cfa2b.lean",
+  "theorem": "Conjectures.Cuts.Cuteab78c95ebbdf3098b6cfa2b",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), Real.exp (45 : ℝ) ≤ x1 → x1 ≤ Real.exp (50 : ℝ) → x1 - Chebyshev.psi x1 < 109073e-13 * x1",
+  "points": 311,
+  "zh": "L-goldbach-cut-45c1ad3db6d7ff112ff7b379 的拆题前提 2/4"
+ },
+ "13948f5abcc54c2a213cb292": {
+  "file": "lean\\Conjectures\\Cuts\\Cuteab78c95ebbdf3098b6cfa2b.lean",
+  "theorem": "Conjectures.Cuts.Cuteab78c95ebbdf3098b6cfa2b",
+  "binder_index": 3,
+  "statement": "∀ (x1 : ℝ), Real.exp (50 : ℝ) ≤ x1 → x1 ≤ Real.exp (100 : ℝ) → x1 - Chebyshev.psi x1 < 111990e-14 * x1",
+  "points": 311,
+  "zh": "L-goldbach-cut-45c1ad3db6d7ff112ff7b379 的拆题前提 3/4"
+ },
+ "bb5c020a9ae7315fa15ec1c3": {
+  "file": "lean\\Conjectures\\Cuts\\Cuteab78c95ebbdf3098b6cfa2b.lean",
+  "theorem": "Conjectures.Cuts.Cuteab78c95ebbdf3098b6cfa2b",
+  "binder_index": 4,
+  "statement": "∀ (x1 : ℝ), Real.exp (100 : ℝ) ≤ x1 → x1 ≤ Real.exp (2500 : ℝ) → x1 - Chebyshev.psi x1 < 245299e-17 * x1",
+  "points": 311,
+  "zh": "L-goldbach-cut-45c1ad3db6d7ff112ff7b379 的拆题前提 4/4"
+ },
+ "c445b93e5ccf44f59a402485": {
+  "file": "lean\\Conjectures\\Cuts\\Cutec5e5cdb311c8214839d559d.lean",
+  "theorem": "Conjectures.Cuts.Cutec5e5cdb311c8214839d559d",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (13 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (14 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 327,
+  "zh": "ψ 误差在 [10^13, 10^14] 上不超过 0.94√x。"
+ },
+ "998db60e98784b14ff75c9d5": {
+  "file": "lean\\Conjectures\\Cuts\\Cuted70d51536f7dc1e7724a395.lean",
+  "theorem": "Conjectures.Cuts.Cuted70d51536f7dc1e7724a395",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (0 : ℝ) < x1 → ∃ (x3 : ℝ) (x4 : ℝ), (0 : ℝ) < x3 ∧ x3 < (1 : ℝ) ∧ (0 : ℝ) < x4 ∧ ∃ (x5 : ℕ), ∀ (x6 x7 : ℕ), x5 ≤ x6 → x7 ≤ x6 → (↑x6 : ℝ) ^ ((7 / 120 : ℝ) + x1) < (↑x7 : ℝ) → (↑x7 : ℝ) < (↑x6 : ℝ) ^ (1 / 2 : ℝ) → (↑{x12 ∈ Finset.Icc (x6 - x7) ((x6 - x7 + x6) / (2 : ℕ)) | (4 : ℕ) ≤ x12 ∧ Even x12 ∧ ∀ x13 ∈ Finset.range (x12 + (1 : ℕ)), ¬(Nat.Prime x13 ∧ Nat.Prime (x12 - x13))}.card : ℝ) ≤ x4 * (↑x7 : ℝ) ^ ((1 : ℝ) - x3)",
+  "points": 311,
+  "zh": "L-goldbach-cut-e19459ba0d775995868d5178 的拆题前提 1/2"
+ },
+ "685d748b11503a18d2b27f55": {
+  "file": "lean\\Conjectures\\Cuts\\Cuted70d51536f7dc1e7724a395.lean",
+  "theorem": "Conjectures.Cuts.Cuted70d51536f7dc1e7724a395",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (0 : ℝ) < x1 → ∃ (x3 : ℝ) (x4 : ℝ), (0 : ℝ) < x3 ∧ x3 < (1 : ℝ) ∧ (0 : ℝ) < x4 ∧ ∃ (x5 : ℕ), ∀ (x6 x7 : ℕ), x5 ≤ x6 → x7 ≤ x6 → (↑x6 : ℝ) ^ ((7 / 120 : ℝ) + x1) < (↑x7 : ℝ) → (↑x7 : ℝ) < (↑x6 : ℝ) ^ (1 / 2 : ℝ) → (↑{x12 ∈ Finset.Icc ((x6 - x7 + x6) / (2 : ℕ) + (1 : ℕ)) x6 | (4 : ℕ) ≤ x12 ∧ Even x12 ∧ ∀ x13 ∈ Finset.range (x12 + (1 : ℕ)), ¬(Nat.Prime x13 ∧ Nat.Prime (x12 - x13))}.card : ℝ) ≤ x4 * (↑x7 : ℝ) ^ ((1 : ℝ) - x3)",
+  "points": 311,
+  "zh": "L-goldbach-cut-e19459ba0d775995868d5178 的拆题前提 2/2"
+ },
+ "4cd80d5d861f6a465e889b89": {
+  "file": "lean\\Conjectures\\Cuts\\Cutedb005000381681e6b0e6ed8.lean",
+  "theorem": "Conjectures.Cuts.Cutedb005000381681e6b0e6ed8",
+  "binder_index": 1,
+  "statement": "∀ x1 ≤ (1 / 2 : ℝ), (0 : ℝ) < x1 → x1 ≤ (1 : ℝ) → ∃ (x5 : ℕ), ∀ (x6 : ℕ), x5 ≤ x6 → Even x6 → ∃ (x9 : ℕ) (x10 : ℕ), Nat.Prime x9 ∧ Nat.Prime x10 ∧ ∃ (x11 : Fin (6 : ℕ) → ℕ), x6 = x9 + x10 + ∑ x12 : Fin (6 : ℕ), (2 : ℕ) ^ (x11 x12 + (1 : ℕ)) ∧ (↑(∑ x12 : Fin (6 : ℕ), (2 : ℕ) ^ (x11 x12 + (1 : ℕ))) : ℝ) ≤ (↑x6 : ℝ) ^ x1",
+  "points": 244,
+  "zh": "处理指数不超过二分之一的较困难情形。"
+ },
+ "0a91116ada5cb3f110a24b13": {
+  "file": "lean\\Conjectures\\Cuts\\Cutedb005000381681e6b0e6ed8.lean",
+  "theorem": "Conjectures.Cuts.Cutedb005000381681e6b0e6ed8",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (1 / 2 : ℝ) < x1 → (0 : ℝ) < x1 → x1 ≤ (1 : ℝ) → ∃ (x5 : ℕ), ∀ (x6 : ℕ), x5 ≤ x6 → Even x6 → ∃ (x9 : ℕ) (x10 : ℕ), Nat.Prime x9 ∧ Nat.Prime x10 ∧ ∃ (x11 : Fin (6 : ℕ) → ℕ), x6 = x9 + x10 + ∑ x12 : Fin (6 : ℕ), (2 : ℕ) ^ (x11 x12 + (1 : ℕ)) ∧ (↑(∑ x12 : Fin (6 : ℕ), (2 : ℕ) ^ (x11 x12 + (1 : ℕ))) : ℝ) ≤ (↑x6 : ℝ) ^ x1",
+  "points": 244,
+  "zh": "处理指数大于二分之一且不超过一的情形。"
+ },
+ "146df0e8a4a6d892f34d6ed5": {
+  "file": "lean\\Conjectures\\Cuts\\Cutee1ebf25f961a8708c0b5d62.lean",
+  "theorem": "Conjectures.Cuts.Cutee1ebf25f961a8708c0b5d62",
+  "binder_index": 1,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → (3 : ℝ) * ↑{x5 ∈ Finset.range x2 | Nat.Prime x5 ∧ x2 < (3 : ℕ) * x5 ∧ (3 : ℕ) * x5 < (2 : ℕ) * x2 ∧ (1 : ℕ) < x2 - x5 ∧ x2 < (x2 - x5).minFac ^ (5 : ℕ)}.card ≤ (5 : ℝ) * ∑ x5 ∈ Finset.range x2 with Nat.Prime x5 ∧ x2 < (3 : ℕ) * x5 ∧ (3 : ℕ) * x5 < (2 : ℕ) * x2 ∧ (1 : ℕ) < x2 - x5 ∧ x2 < (x2 - x5).minFac ^ (5 : ℕ), ↑(ArithmeticFunction.liouville (x2 - x5)) + (10 : ℝ) * ↑{x5 ∈ {x5 ∈ Finset.range x2 | Nat.Prime x5 ∧ x2 < (3 : ℕ) * x5 ∧ (3 : ℕ) * x5 < (2 : ℕ) * x2 ∧ (1 : ℕ) < x2 - x5 ∧ x2 < (x2 - x5).minFac ^ (5 : ℕ)} | Nat.Prime (x2 - x5)}.card",
+  "points": 328,
+  "zh": "强化 parity 预算：把左侧系数从 2 提高到 3，仍保留同一中央五次粗糙候选集。"
+ },
+ "2a53a58ba9e0bd9efbc34bc7": {
+  "file": "lean\\Conjectures\\Cuts\\Cutee3713a3fc80cc1a0d41a613.lean",
+  "theorem": "Conjectures.Cuts.Cutee3713a3fc80cc1a0d41a613",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log ↑x1 else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp (↑((2 : ℝ) * Real.pi * x2) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), ↑(x4 x6) * x2 (↑x6 * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → Set ℝ := fun (x5 : ℕ) => {x6 : ℝ | ∃ (x7 : ℕ) (x8 : ℕ), (1 : ℕ) ≤ x7 ∧ x7 ≤ x4 x5 ∧ x8 ≤ x7 ∧ x8.Coprime x7 ∧ |x6 - ↑x8 / ↑x7| ≤ ↑(x4 x5) / (↑x7 * ↑x5)}; have x6 : ℕ → ℕ → ℝ := fun (x6 x7 : ℕ) => if x7 ^ (3 : ℕ) ≤ x6 then x1 x7 else (0 : ℝ); have x7 : ℕ → ℕ → ℝ := fun (x7 x8 : ℕ) => x1 x8 - x6 x7 x8; have x8 : ℕ → ℕ := fun (x8 : ℕ) => Max.max (1 : ℕ) (Nat.log (2 : ℕ) x8 / (2 : ℕ)); have x9 : ℕ → ℝ → ℝ := fun (x9 : ℕ) (x10 : ℝ) => (∑ x11 ∈ Finset.range (x8 x9), Real.cos ((2 : ℝ) * Real.pi * (2 : ℝ) ^ (x11 + (1 : ℕ)) * x10)) / ↑(x8 x9); have x10 : ℕ → Set ℝ := fun (x10 : ℕ) => {x11 : ℝ | x11 ∉ x5 x10 ∧ (1 / 2 : ℝ) < x9 x10 x11}; have x11 : ℕ → (ℕ → Prop) → Set ℝ := fun (x11 : ℕ) (x12 : ℕ → Prop) => {x13 : ℝ | ∃ (x14 : ℕ) (x15 : ℕ), (1 : ℕ) ≤ x14 ∧ x14 ≤ x4 x11 ^ (2 : ℕ) ∧ x15 ≤ x14 ∧ x15.Coprime x14 ∧ x12 x14 ∧ |x13 - ↑x15 / ↑x14| ≤ ↑(x4 x11) ^ (2 : ℕ) / (↑x14 * ↑x11)}; have x12 : ℕ → ℝ → ℝ := fun (x12 : ℕ) (x13 : ℝ) => ‖x3 x12 (x7 x12) x13‖ ^ (2 : ℕ); have x13 : ℕ → ℝ := fun (x13 : ℕ) => ↑x13 * ((1 : ℝ) + Real.log ↑x13) ^ (4 : ℕ); have x14 : Set ℝ → (ℝ → ℝ) → ℝ := fun (x14 : Set ℝ) (x15 : ℝ → ℝ) => intervalIntegral (x14.indicator x15) (0 : ℝ) (1 : ℝ) MeasureTheory.MeasureSpace.volume; ∃ (x15 : ℕ), ∀ x16 ≥ x15, (10 : ℕ) ^ (12 : ℕ) < x16 → Even x16 → x14 ((x10 x16 \\ x11 x16 fun (x20 : ℕ) => True) ∩ {x20 : ℝ | x13 x16 < x12 x16 x20}) (x12 x16) ≤ ↑x16 / (7000 : ℝ)",
+  "points": 399,
+  "zh": "L-goldbach-cut-e06ba99d923d4d969d77a699 的拆题前提 2/2"
+ },
+ "4f049dae6e621559779d2677": {
+  "file": "lean\\Conjectures\\Cuts\\Cutef582738519efcf51156f0f1.lean",
+  "theorem": "Conjectures.Cuts.Cutef582738519efcf51156f0f1",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℕ) (x2 : ℝ), (0 : ℝ) < x2 → ∀ (x4 : ℕ), ∃ (x5 : ℝ), (0 : ℝ) < x5 ∧ ∃ (x6 : ℕ), ∀ (x7 x8 : ℕ), x6 ≤ x7 → x8 ≤ x7 → (↑x7 : ℝ) ^ ((7 / 120 : ℝ) + x2) ≤ (↑x8 : ℝ) → ∀ (x12 x13 x14 : ℕ), (1 : ℕ) ≤ x14 → (↑x14 : ℝ) ≤ ((1 : ℝ) + Real.log (↑x7 : ℝ)) ^ x1 → x12 < x14 → x13 < x14 → x12.Coprime x14 → x13.Coprime x14 → (↑x8 : ℝ) < (↑x7 : ℝ) ^ (1 / 2 : ℝ) → (↑{x22 ∈ Finset.Icc (x7 - x8) x7 | Even x22 ∧ x22 % x14 = (x12 + x13) % x14 ∧ (0 : ℕ) < {x23 ∈ Finset.range (x22 + (1 : ℕ)) | Nat.Prime x23 ∧ Nat.Prime (x22 - x23)}.card ∧ ¬(0 : ℕ) < {x23 ∈ Finset.range (x22 + (1 : ℕ)) | Nat.Prime x23 ∧ Nat.Prime (x22 - x23) ∧ x23 % x14 = x12 ∧ (x22 - x23) % x14 = x13}.card}.card : ℝ) ≤ x5 * (↑x8 : ℝ) / ((1 : ℝ) + Real.log (↑x7 : ℝ)) ^ x4",
+  "points": 330,
+  "zh": "指定剩余类的新增损失：同一范围内，对 d ≤ (1+log X)^k 与互素的 a、b，满足 n ≡ a+b (mod d)、是两素数之和、但没有 p ≡ a、n−p ≡ b (mod d) 表示的偶数至多 C·H/(1+log X)^A。这一段承载剩余类约束的全部内容。"
+ },
+ "69d1586d9c71267262615c56": {
+  "file": "lean\\Conjectures\\Cuts\\Cutf0767a6b2d3565b868d8af7b.lean",
+  "theorem": "Conjectures.Cuts.Cutf0767a6b2d3565b868d8af7b",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (11 : ℕ) ≤ x1 → x1 ≤ (5 : ℝ) * (10 : ℝ) ^ (11 : ℕ) → x1 - Chebyshev.psi x1 ≤ 0.94 * √x1",
+  "points": 287,
+  "zh": "L-goldbach-cut-0cef4a41363f1e5eb3243203 的拆题前提 1/2"
+ },
+ "c970eabf441444d74f9a5fff": {
+  "file": "lean\\Conjectures\\Cuts\\Cutf0767a6b2d3565b868d8af7b.lean",
+  "theorem": "Conjectures.Cuts.Cutf0767a6b2d3565b868d8af7b",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (5 : ℝ) * (10 : ℝ) ^ (11 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (12 : ℕ) → x1 - Chebyshev.psi x1 ≤ 0.94 * √x1",
+  "points": 287,
+  "zh": "L-goldbach-cut-0cef4a41363f1e5eb3243203 的拆题前提 2/2"
+ },
+ "cd315a96cb913a3f0fd857f8": {
+  "file": "lean\\Conjectures\\Cuts\\Cutf265042cd56cff8d42dc487a.lean",
+  "theorem": "Conjectures.Cuts.Cutf265042cd56cff8d42dc487a",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (10 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (12 : ℕ) → (0 : ℝ) ≤ x1 → x1 - Chebyshev.psi x1 ≤ 0.94 * √x1",
+  "points": 368,
+  "zh": "在 [10^10, 10^12] 上，若 x1 非负，则 x1 − ψ(x1) ≤ 0.94√x1。"
+ },
+ "d84a87647b55cae6910eeb5c": {
+  "file": "lean\\Conjectures\\Cuts\\Cutf41ac47b0ee079651294e15f.lean",
+  "theorem": "Conjectures.Cuts.Cutf41ac47b0ee079651294e15f",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log (↑x1 : ℝ) else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp ((↑((2 : ℝ) * Real.pi * x2) : ℂ) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), (↑(x4 x6) : ℂ) * x2 ((↑x6 : ℝ) * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → ℝ → ℂ := fun (x5 : ℕ) (x6 : ℝ) => x3 x5 x1 x6 ^ (2 : ℕ) * x2 (-(↑x5 : ℝ) * x6); have x6 : ℕ → ℕ := fun (x6 : ℕ) => ⌊(↑x6 : ℝ) ^ (1 / 3 : ℝ)⌋₊; have x7 : ℕ → ℕ := fun (x7 : ℕ) => (256 : ℕ) * x6 x7 * x4 x7; have x8 : ℕ → Set ℝ := fun (x8 : ℕ) => {x9 : ℝ | ∃ (x10 : ℕ) (x11 : ℕ), (1 : ℕ) ≤ x10 ∧ x10 ≤ x6 x8 ∧ x11 ≤ x10 ∧ x11.Coprime x10 ∧ |x9 - (↑x11 : ℝ) / (↑x10 : ℝ)| ≤ (↑(x7 x8) : ℝ) / ((↑x10 : ℝ) * (↑x8 : ℝ))}; have x9 : ℕ → ℂ := fun (x9 : ℕ) => ∫ (x10 : ℝ) in (0 : ℝ)..(1 : ℝ), (x8 x9)ᶜ.indicator (x5 x9) x10; have x10 : ℕ → ℕ → ℂ := fun (x10 x11 : ℕ) => ∫ (x12 : ℝ) in (0 : ℝ)..(1 : ℝ), (x8 x10)ᶜ.indicator (fun (x13 : ℝ) => x3 x10 x1 x13 ^ (2 : ℕ) * x2 (-(↑x11 : ℝ) * x13)) x12; ∀ (x11 : ℝ), (0 : ℝ) < x11 → ∃ (x13 : ℕ), ∀ (x14 : ℕ), x13 ≤ x14 → Even x14 → (2 : ℝ) / x11 ^ (2 : ℕ) * (↑x14 : ℝ) ^ (3 / 4 : ℝ) ≤ (↑{x17 ∈ Finset.Icc x14 ((3 : ℕ) * x14 / (2 : ℕ)) | (x10 x14 x17).re ≤ (x9 x14).re + x11 / (2 : ℝ) * (↑x14 : ℝ)}.card : ℝ)",
+  "points": 269,
+  "zh": "左半段 [n, 3n/2]：移位积分实部不超过对角项加 εn/2 的 m 至少有 (2/ε²)·n^(3/4) 个。门槛 n^(3/4) 远小于半段长度 n/2。"
+ },
+ "6f432d963e23dbb22037e045": {
+  "file": "lean\\Conjectures\\Cuts\\Cutf41ac47b0ee079651294e15f.lean",
+  "theorem": "Conjectures.Cuts.Cutf41ac47b0ee079651294e15f",
+  "binder_index": 2,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log (↑x1 : ℝ) else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp ((↑((2 : ℝ) * Real.pi * x2) : ℂ) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), (↑(x4 x6) : ℂ) * x2 ((↑x6 : ℝ) * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → ℝ → ℂ := fun (x5 : ℕ) (x6 : ℝ) => x3 x5 x1 x6 ^ (2 : ℕ) * x2 (-(↑x5 : ℝ) * x6); have x6 : ℕ → ℕ := fun (x6 : ℕ) => ⌊(↑x6 : ℝ) ^ (1 / 3 : ℝ)⌋₊; have x7 : ℕ → ℕ := fun (x7 : ℕ) => (256 : ℕ) * x6 x7 * x4 x7; have x8 : ℕ → Set ℝ := fun (x8 : ℕ) => {x9 : ℝ | ∃ (x10 : ℕ) (x11 : ℕ), (1 : ℕ) ≤ x10 ∧ x10 ≤ x6 x8 ∧ x11 ≤ x10 ∧ x11.Coprime x10 ∧ |x9 - (↑x11 : ℝ) / (↑x10 : ℝ)| ≤ (↑(x7 x8) : ℝ) / ((↑x10 : ℝ) * (↑x8 : ℝ))}; have x9 : ℕ → ℂ := fun (x9 : ℕ) => ∫ (x10 : ℝ) in (0 : ℝ)..(1 : ℝ), (x8 x9)ᶜ.indicator (x5 x9) x10; have x10 : ℕ → ℕ → ℂ := fun (x10 x11 : ℕ) => ∫ (x12 : ℝ) in (0 : ℝ)..(1 : ℝ), (x8 x10)ᶜ.indicator (fun (x13 : ℝ) => x3 x10 x1 x13 ^ (2 : ℕ) * x2 (-(↑x11 : ℝ) * x13)) x12; ∀ (x11 : ℝ), (0 : ℝ) < x11 → ∃ (x13 : ℕ), ∀ (x14 : ℕ), x13 ≤ x14 → Even x14 → (2 : ℝ) / x11 ^ (2 : ℕ) * (↑x14 : ℝ) ^ (3 / 4 : ℝ) ≤ (↑{x17 ∈ Finset.Icc ((3 : ℕ) * x14 / (2 : ℕ) + (1 : ℕ)) ((2 : ℕ) * x14) | (x10 x14 x17).re ≤ (x9 x14).re + x11 / (2 : ℝ) * (↑x14 : ℝ)}.card : ℝ)",
+  "points": 269,
+  "zh": "右半段 (3n/2, 2n]：同样的移位至少有 (2/ε²)·n^(3/4) 个。两段相加给出原题的 (4/ε²)·n^(3/4)。"
+ },
+ "28d1c081edd622fe05f9754f": {
+  "file": "lean\\Conjectures\\Cuts\\Cutf474e4f7c88601b4ead47c0d.lean",
+  "theorem": "Conjectures.Cuts.Cutf474e4f7c88601b4ead47c0d",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (0 : ℝ) < x1 → ∀ (x3 : ℕ), ∃ (x4 : ℝ), (0 : ℝ) < x4 ∧ ∃ (x5 : ℕ), ∀ (x6 x7 : ℕ), x5 ≤ x6 → x7 ≤ x6 → (↑x6 : ℝ) ^ ((1 / 18 : ℝ) + x1) ≤ (↑x7 : ℝ) → (↑x7 : ℝ) < (↑x6 : ℝ) ^ ((7 / 120 : ℝ) + x1) → (↑{x12 ∈ Finset.Icc (x6 - x7) x6 | Even x12 ∧ ¬(0 : ℕ) < {x13 ∈ Finset.range (x12 + (1 : ℕ)) | Nat.Prime x13 ∧ Nat.Prime (x12 - x13)}.card}.card : ℝ) ≤ x4 * (↑x7 : ℝ) / ((1 : ℝ) + Real.log (↑x6 : ℝ)) ^ x3",
+  "points": 337,
+  "zh": "真正的新范围：X^(1/18+ε) ≤ H < X^(7/120+ε) 时的同一对数幂节省。把门槛从 7/120 降到 1/18 的全部新内容都在这一段。"
+ },
+ "e3fd73016ffe2702a766b4a3": {
+  "file": "lean\\Conjectures\\Cuts\\Cutf6771f0e1a38cc7085d37caa.lean",
+  "theorem": "Conjectures.Cuts.Cutf6771f0e1a38cc7085d37caa",
+  "binder_index": 1,
+  "statement": "∃ (x1 : ℕ), ∀ (x2 : ℕ), x1 ≤ x2 → Even x2 → (0 : ℕ) < {x5 ∈ (Finset.range (x2 + (1 : ℕ))).product (Fintype.piFinset fun (x5 : Fin (5 : ℕ)) => Finset.range (x2 + (1 : ℕ))) | Nat.Prime x5.1 ∧ Nat.Prime (x2 - (x5.1 + ∑ x6 : Fin (5 : ℕ), (2 : ℕ) ^ (x5.2 x6 + (1 : ℕ))))}.card ∧ x1 ≤ x2",
+  "points": 581,
+  "zh": "冻结的 Linnik 五幂表示计数结论，加上已被前提 x1 ≤ x2 蕴含的冗余条件。"
+ },
+ "500ad90de54cd094869c6a59": {
+  "file": "lean\\Conjectures\\Cuts\\Cutf68a56cc576ca8507607383d.lean",
+  "theorem": "Conjectures.Cuts.Cutf68a56cc576ca8507607383d",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (15 : ℕ) → x1 ≤ √(10 : ℝ) * (10 : ℝ) ^ (14 : ℕ) → x1 ≤ (5 : ℝ) * (10 : ℝ) ^ (14 : ℕ) → Chebyshev.psi x1 - x1 ≤ 0.94 * √x1",
+  "points": 240,
+  "zh": "在 [10^14, 5×10^14] 上，单侧切比雪夫误差由 0.94√x 控制。"
+ },
+ "656a6caa09625d69e11d0884": {
+  "file": "lean\\Conjectures\\Cuts\\Cutf6fca658b46ee48387526852.lean",
+  "theorem": "Conjectures.Cuts.Cutf6fca658b46ee48387526852",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (14 : ℕ) ≤ x1 → x1 ≤ (10 : ℝ) ^ (17 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 373,
+  "zh": "ψ 误差在 [10^14, 10^17] 上不超过 0.94√x。"
+ },
+ "ce6cc01e9bc1a9a10a9939b6": {
+  "file": "lean\\Conjectures\\Cuts\\Cutf9903e1cd953e96a2af6d8e3.lean",
+  "theorem": "Conjectures.Cuts.Cutf9903e1cd953e96a2af6d8e3",
+  "binder_index": 1,
+  "statement": "RiemannHypothesis",
+  "points": 258,
+  "zh": "黎曼 ζ 函数满足黎曼假设。"
+ },
+ "fa5dd8a08e5aaf2b8a7d80f2": {
+  "file": "lean\\Conjectures\\Cuts\\Cutfa47dbd96c8636ffbf3081ad.lean",
+  "theorem": "Conjectures.Cuts.Cutfa47dbd96c8636ffbf3081ad",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (0 : ℝ) < x1 → x1 ≤ (1 : ℝ) → ∃ (x4 : ℕ), ∀ (x5 : ℕ), x4 ≤ x5 → Even x5 → ∃ (x8 : ℕ) (x9 : ℕ), Nat.Prime x8 ∧ Nat.Prime x9 ∧ ∃ (x10 : Fin (6 : ℕ) → ℕ), x5 = x8 + x9 + ∑ x11 : Fin (6 : ℕ), (2 : ℕ) ^ (x10 x11 + (1 : ℕ)) ∧ (↑(∑ x11 : Fin (6 : ℕ), (2 : ℕ) ^ (x10 x11 + (1 : ℕ))) : ℝ) ≤ (↑x5 : ℝ) ^ x1 ∧ x8 ≤ x9",
+  "points": 591,
+  "zh": "冻结的六幂小和表示结论，附加次序 p ≤ q；与冻结命题真值相同。"
+ },
+ "2f402ff23dc64550ab2f25a7": {
+  "file": "lean\\Conjectures\\Cuts\\Cutfa47dbd96c8636ffbf3081ad.lean",
+  "theorem": "Conjectures.Cuts.Cutfa47dbd96c8636ffbf3081ad",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (0 : ℝ) < x1 → x1 ≤ (1 : ℝ) → ∃ (x4 : ℕ), ∀ (x5 : ℕ), x4 ≤ x5 → Even x5 → ∃ (x8 : ℕ) (x9 : ℕ), Nat.Prime x8 ∧ Nat.Prime x9 ∧ ∃ (x10 : Fin (6 : ℕ) → ℕ), x5 = x8 + x9 + ∑ x11 : Fin (6 : ℕ), (2 : ℕ) ^ (x10 x11 + (1 : ℕ)) ∧ (↑(∑ x11 : Fin (6 : ℕ), (2 : ℕ) ^ (x10 x11 + (1 : ℕ))) : ℝ) ≤ (↑x5 : ℝ) ^ x1 ∧ x9 ≤ x8",
+  "points": 591,
+  "zh": "同一表示但取相反次序 q ≤ p；与冻结命题真值相同。"
+ },
+ "046dcd935eb10cc193ca4c5b": {
+  "file": "lean\\Conjectures\\Cuts\\Cutfa76a8080b620dccaa736032.lean",
+  "theorem": "Conjectures.Cuts.Cutfa76a8080b620dccaa736032",
+  "binder_index": 1,
+  "statement": "∀ (x1 : ℝ), (10 : ℝ) ^ (11 : ℕ) ≤ x1 → x1 ≤ (5 : ℝ) * (10 : ℝ) ^ (11 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 321,
+  "zh": "L-goldbach-cut-2afe702aeaa546cee8e10585 的拆题前提 1/2"
+ },
+ "b2be226ad55306fdc652c807": {
+  "file": "lean\\Conjectures\\Cuts\\Cutfa76a8080b620dccaa736032.lean",
+  "theorem": "Conjectures.Cuts.Cutfa76a8080b620dccaa736032",
+  "binder_index": 2,
+  "statement": "∀ (x1 : ℝ), (5 : ℝ) * (10 : ℝ) ^ (11 : ℕ) < x1 → x1 ≤ (10 : ℝ) ^ (12 : ℕ) → |Chebyshev.psi x1 - x1| ≤ 0.94 * √x1",
+  "points": 321,
+  "zh": "L-goldbach-cut-2afe702aeaa546cee8e10585 的拆题前提 2/2"
+ },
+ "28f1f8c367e45baf69704cba": {
+  "file": "lean\\Conjectures\\Cuts\\Cutfc95b44042d3d68528446c43.lean",
+  "theorem": "Conjectures.Cuts.Cutfc95b44042d3d68528446c43",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => (∑ x2 ∈ Finset.range (x1 + (1 : ℕ)) with Nat.Prime x2 ∧ Odd x2 ∧ Nat.Prime (x1 - x2) ∧ Odd (x1 - x2), Real.log ↑x2 * Real.log ↑(x1 - x2)) / ↑x1; ∃ (x2 : ℝ),   (0 : ℝ) < x2 ∧     ∀ (x3 : ℝ),       (2 : ℝ) ≤ x3 →         have x5 : ℝ := Real.log x3 ^ (2 : ℕ);         have x6 : Finset ℕ := Finset.Ioc ⌊x3⌋₊ ⌊x3 + (123 : ℝ) * x5⌋₊;         (2 : ℝ) * x2 * x5 ≤ ∑ x7 ∈ x6, x1 x7",
+  "points": 506,
+  "zh": "更强的一阶矩下界：在每个对数平方短窗内，按目标归一化的奇素数对对数权总质量至少为 2a(log x)²，其中 a>0 与起点无关。"
+ },
+ "5ea8347b6c2f2f2dec16a20c": {
+  "file": "lean\\Conjectures\\Cuts\\Cutfdfa1293b57603c4da6bfd99.lean",
+  "theorem": "Conjectures.Cuts.Cutfdfa1293b57603c4da6bfd99",
+  "binder_index": 1,
+  "statement": "have x1 : ℕ → ℝ := fun (x1 : ℕ) => if Nat.Prime x1 then Real.log (↑x1 : ℝ) else (0 : ℝ); have x2 : ℝ → ℂ := fun (x2 : ℝ) => Complex.exp ((↑((2 : ℝ) * Real.pi * x2) : ℂ) * Complex.I); have x3 : ℕ → (ℕ → ℝ) → ℝ → ℂ := fun (x3 : ℕ) (x4 : ℕ → ℝ) (x5 : ℝ) => ∑ x6 ∈ Finset.range (x3 + (1 : ℕ)), (↑(x4 x6) : ℂ) * x2 ((↑x6 : ℝ) * x5); have x4 : ℕ → ℕ := fun (x4 : ℕ) => Nat.log (2 : ℕ) (x4 + (2 : ℕ)) ^ (2 : ℕ); have x5 : ℕ → Set ℝ := fun (x5 : ℕ) => {x6 : ℝ | ∃ (x7 : ℕ) (x8 : ℕ), (1 : ℕ) ≤ x7 ∧ x7 ≤ x4 x5 ∧ x8 ≤ x7 ∧ x8.Coprime x7 ∧ |x6 - (↑x8 : ℝ) / (↑x7 : ℝ)| ≤ (↑(x4 x5) : ℝ) / ((↑x7 : ℝ) * (↑x5 : ℝ))}; have x6 : ℕ → ℝ → ℂ := fun (x6 : ℕ) (x7 : ℝ) => x3 x6 x1 x7 ^ (2 : ℕ) * x2 (-(↑x6 : ℝ) * x7); have x7 : ℕ → ℕ := fun (x7 : ℕ) => ⌊(↑x7 : ℝ) ^ (1 / 3 : ℝ)⌋₊; have x8 : ℕ → ℕ := fun (x8 : ℕ) => (256 : ℕ) * x7 x8 * x4 x8; have x9 : ℕ → Set ℝ := fun (x9 : ℕ) => {x10 : ℝ | ∃ (x11 : ℕ) (x12 : ℕ), (1 : ℕ) ≤ x11 ∧ x11 ≤ x7 x9 ∧ x12 ≤ x11 ∧ x12.Coprime x11 ∧ |x10 - (↑x12 : ℝ) / (↑x11 : ℝ)| ≤ (↑(x4 x9) : ℝ) / ((↑x11 : ℝ) * (↑x9 : ℝ))}; have x10 : ℕ → Set ℝ := fun (x10 : ℕ) => {x11 : ℝ | ∃ (x12 : ℕ) (x13 : ℕ), (1 : ℕ) ≤ x12 ∧ x12 ≤ x7 x10 ∧ x13 ≤ x12 ∧ x13.Coprime x12 ∧ |x11 - (↑x13 : ℝ) / (↑x12 : ℝ)| ≤ (↑(x8 x10) : ℝ) / ((↑x12 : ℝ) * (↑x10 : ℝ))}; have x11 : ℕ → Set ℝ := fun (x11 : ℕ) => {x12 : ℝ | ∃ (x13 : ℕ) (x14 : ℕ), (1 : ℕ) ≤ x13 ∧ x13 ≤ x4 x11 ∧ x14 ≤ x13 ∧ x14.Coprime x13 ∧ |x12 - (↑x14 : ℝ) / (↑x13 : ℝ)| ≤ (↑(x8 x11) : ℝ) / ((↑x13 : ℝ) * (↑x11 : ℝ))}; have x12 : ℕ → Set ℝ := fun (x12 : ℕ) => (x10 x12 \\ x9 x12) \\ (x11 x12 \\ x5 x12); have x13 : ℕ → Set ℝ := fun (x13 : ℕ) => {x14 : ℝ | ∃ (x15 : ℕ) (x16 : ℕ), (1 : ℕ) ≤ x15 ∧ x15 ≤ x7 x13 ∧ x16 ≤ x15 ∧ x16.Coprime x15 ∧ |x14 - (↑x16 : ℝ) / (↑x15 : ℝ)| ≤ (↑(x4 x13) : ℝ) * (↑x13 : ℝ) ^ (1 / 6 : ℝ) / ((↑x15 : ℝ) * (↑x13 : ℝ))}; ∀ (x14 : ℝ), (0 : ℝ) < x14 → ∃ (x16 : ℕ), ∀ (x17 : ℕ), x16 ≤ x17 → Even x17 → |(∫ (x20 : ℝ) in (0 : ℝ)..(1 : ℝ), (x12 x17 ∩ x13 x17).indicator (x6 x17) x20).re| ≤ x14 * (↑x17 : ℝ)",
+  "points": 510,
+  "zh": "L-goldbach-cut-431ec0143b0a411f3d49e5fe 的拆题前提 1/2"
+ }
+}
