@@ -1,4 +1,4 @@
-# B13 蓝图：冻结目标 → 解析输入清单
+﻿# B13 蓝图：冻结目标 → 解析输入清单
 
 本文件把 `L-goldbach-b13-residual-point-concentration` 的冻结语句拆成
 “已 Lean 验证的归约” + “仍需解析输入”两部分，供后续任何 agent/人类接手。
@@ -75,3 +75,12 @@
   insideLow, reverseExtra, reverseCorrection`）**不在 target 依赖内**；
   说明任务台给出的“Vaughan 双线性项”其实已被 `insideHigh/outsideHigh` 吸收，
   这也是为什么本任务比它的中文 brief 看起来小一号。
+
+## 5. 分量级组装（已 Lean 验证）
+
+`artifacts/B13Compose.lean`（`lake build` exit=0，126 s）：
+- `B13.residual_bound_of_components`：四个分量各自 ≤ e·n/4 ⟹ `‖residual n‖ ≤ e·n`。
+- `B13.target_of_component_sublinear_explicit`：若每个分量满足
+  `∀ e>0, ∃ N, ∀ n≥N, ‖分量 n‖ ≤ e·n/4`，则 `B13.target` 成立。
+
+因此后续解析工作只需逐分量证明带显式常数的 o(n) 界，工程侧已经封装完毕。
