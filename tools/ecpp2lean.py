@@ -1,73 +1,170 @@
-"""Convert a PARI ECPP certificate (from ecpp_pari.py) into a Lean proof
-that the target is prime, using the desk's checked-row machinery
-(Conjectures.Goldbach.Rfc11Top316AnchorBank: Rfc11Top316Batch.Row and
-Rfc11Top316Batch.prime_of_checked_rows).
+"""Convert a PARI `primecertexport` text file into the desk's Lean ECPP row format.
+
+See `ecpp_pari.py` for the field layout.  This script
+
+  1. parses every step (`N, t, s, a, D, m, q, E=[a4,a6], P=[x,y]`),
+  2. checks `y^2 = x^3 + a4*x + a6 (mod N)` and `m = N + 1 - t`,
+  3. replaces the exported point `P` (order `m`) by `Q = (m/q) * P` (order `q`),
+  4. computes `discInv = (4*a4^3 + 27*a6^2)^-1 mod N`,
+  5. validates `q_i = N_(i+1)` and the terminal row,
+  6. emits `<Module>.lean` with `Row` literals and `prime_of_checked_rows`.
+
+The terminal theorem must be supplied with Lucas/Pocklington witnesses; pass
+`--witnesses JSON` with the Mathlib `primality` witness list, e.g.
+
+    --witnesses '[{"root":3,"primeFactors":[2,3,11,13,722027,981011]}, ...]'
+
+When the terminal equals 7900561452378739 (10^316-55301 chain) the known
+8-witness list is used automatically.
 
 Usage:
-    python ecpp2lean.py <cert.json> <out.lean> [--namespace NAME] [--import M]
-
-The generated file is self-contained apart from one import; it states
-`theorem target_prime : Nat.Prime <N>`, proves it from the imported checker,
-and leaves the small terminal prime to the `primality` tactic, which is how
-the desk's own terminals are discharged.
+    python ecpp2lean.py EXPORT.txt --out Ecpp316Check.lean [--namespace Ecpp316]
+        [--statement-n0 10**316-55301] [--witnesses JSON]
 """
+
 import argparse
 import json
-import os
+import re
+from pathlib import Path
 
 
-def row_text(s):
-    return (f"  ⟨{s['n']}, {s['a']}, {s['b']}, {s['x']}, {s['y']}, "
-            f"{s['disc_inv']}⟩")
+def parse_export(text: str):
+    steps = []
+    for block in re.split(r"\[\d+\]\s*", text)[1:]:
+        d = {}
+        for key in ("N", "t", "s", "a", "D", "m", "q"):
+            m = re.search(rf"^\s*{key} = (-?\d+)", block, re.M)
+            if m:
+                d[key] = int(m.group(1))
+        m = re.search(r"^\s*E = \[(\d+), (\d+)\]", block, re.M)
+        if not m:
+            continue
+        d["a4"], d["a6"] = int(m.group(1)), int(m.group(2))
+        m = re.search(r"^\s*P = \[(\d+), (\d+)\]", block, re.M)
+        if not m:
+            continue
+        d["x"], d["y"] = int(m.group(1)), int(m.group(2))
+        steps.append(d)
+    if not steps:
+        raise SystemExit("no steps parsed; is this a primecertexport text file?")
+    return steps
 
 
-def main():
+def _add(P, Q, a, p):
+    if P is None:
+        return Q
+    if Q is None:
+        return P
+    x1, y1 = P
+    x2, y2 = Q
+    if x1 == x2 and (y1 + y2) % p == 0:
+        return None
+    lam = (
+        (3 * x1 * x1 + a) * pow(2 * y1, -1, p)
+        if P == Q
+        else (y2 - y1) * pow((x2 - x1) % p, -1, p)
+    ) % p
+    x3 = (lam * lam - x1 - x2) % p
+    return (x3, (lam * (x1 - x3) - y1) % p)
+
+
+def _mul(k, P, a, p):
+    R = None
+    while k:
+        if k & 1:
+            R = _add(R, P, a, p)
+        P = _add(P, P, a, p)
+        k >>= 1
+    return R
+
+
+TERMINAL_55301_WITNESSES = [
+    {"root": 3, "primeFactors": [2, 3, 11, 13, 722027, 981011]},
+    {"root": 2, "primeFactors": [2, 361013]},
+    {"root": 2, "primeFactors": [2, 5, 98101]},
+    {"root": 3, "primeFactors": [2, 17, 5309]},
+    {"root": 2, "primeFactors": [2, 3, 5, 109]},
+    {"root": 2, "primeFactors": [2, 1327]},
+    {"root": 6, "primeFactors": [2, 3]},
+    {"root": 3, "primeFactors": [2, 3, 13, 17]},
+]
+
+
+def witnesses_lean(witnesses) -> str:
+    items = ",\n".join(
+        "    .lucas { root := %d, primeFactors := [%s] }"
+        % (w["root"], ", ".join(str(q) for q in w["primeFactors"]))
+        for w in witnesses
+    )
+    return "primality (cert := .witnesses [\n%s])" % items
+
+
+def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cert")
-    ap.add_argument("out")
-    ap.add_argument("--namespace", default="EcppCert")
-    ap.add_argument("--import", dest="imp", default="Conjectures.Goldbach.Rfc11Top316AnchorBank")
+    ap.add_argument("export")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--namespace", default="Ecpp316")
+    ap.add_argument("--import", dest="imports", default="Conjectures.Goldbach.Rfc11Top316AnchorBank")
+    ap.add_argument("--witnesses", default=None, help="JSON list of Lucas witnesses for the terminal")
     args = ap.parse_args()
 
-    with open(args.cert, encoding="utf-8") as fh:
-        cert = json.load(fh)
-    steps = cert["steps"]
-    for s in steps:
-        s["disc_inv"] = pow((4 * s["a"] ** 3 + 27 * s["b"] ** 2) % s["n"], -1, s["n"])
-    terminal = cert["terminal"]
-    target = cert["target"]
-    rows = ",\n".join(row_text(s) for s in steps)
+    steps = parse_export(Path(args.export).read_text(encoding="utf-8"))
+    for i, s in enumerate(steps):
+        n, a4, a6, x, y = s["N"], s["a4"], s["a6"], s["x"], s["y"]
+        assert (y * y - (x * x * x + a4 * x + a6)) % n == 0, f"onCurve failed at step {i + 1}"
+        assert s["m"] == n + 1 - s["t"], f"m != N+1-t at step {i + 1}"
+        assert s["m"] % s["q"] == 0, f"q does not divide m at step {i + 1}"
+        if i + 1 < len(steps):
+            assert steps[i + 1]["N"] == s["q"], f"chain break after step {i + 1}"
 
-    lean = f"""import {args.imp}
+    terminal = steps[-1]["q"]
+    rows = []
+    for s in steps:
+        Q = _mul(s["m"] // s["q"], (s["x"], s["y"]), s["a4"], s["N"])
+        assert Q is not None and _mul(s["q"], Q, s["a4"], s["N"]) is None, "order check failed"
+        disc = (4 * s["a4"] ** 3 + 27 * s["a6"] ** 2) % s["N"]
+        disc_inv = pow(disc, -1, s["N"])
+        assert disc * disc_inv % s["N"] == 1
+        rows.append(f"    ⟨{s['N']}, {s['a4']}, {s['a6']}, {Q[0]}, {Q[1]}, {disc_inv}⟩")
+
+    witnesses = json.loads(args.witnesses) if args.witnesses else (
+        TERMINAL_55301_WITNESSES if terminal == 7900561452378739 else None
+    )
+    if witnesses is None:
+        raise SystemExit("terminal is not the known 55301 chain; pass --witnesses JSON")
+
+    n0 = steps[0]["N"]
+    lean = f"""import {args.imports}
+
+/- ECPP certificate generated by PARI/GP 2.19.1 `primecertexport` and converted by
+`tools/ecpp2lean.py`.  Every row stores Q = (m/q)*P, a point of prime order q.
+Chain: row i has order q_i = n_(i+1); terminal {terminal}. -/
 
 namespace {args.namespace}
 
 open Rfc11Top316Batch
 
-/-- ECPP certificate chain for {target} generated by PARI/GP `primecert`
-    and converted by tools/ecpp2lean.py.  Each row is a curve over Z/n with a
-    point of prime order equal to the next row's n; the last order is the
-    terminal, which is certified below by the `primality` tactic. -/
-def rows : List Row := [
-{rows}
-]
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 0 in
+private theorem terminal_prime : Nat.Prime {terminal} := by
+  {witnesses_lean(witnesses)}
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
-theorem terminal_prime : Nat.Prime {terminal} := by
-  primality
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-theorem target_prime : Nat.Prime {target} :=
+theorem ecpp : Nat.Prime {n0} :=
   prime_of_checked_rows (terminal := {terminal}) terminal_prime
-    (rows := rows) (by decide +kernel)
+    (rows := [
+{chr(10).join(rows)}
+    ])
+    (by decide +kernel)
 
 end {args.namespace}
 """
-    with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(lean)
-    print(f"rows={len(steps)} target={target} terminal={terminal} -> {args.out}")
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(lean, encoding="utf-8", newline="\n")
+    print(f"wrote {out} ({len(lean)} chars, {len(rows)} rows)")
+    print(f"statement: Nat.Prime {n0}")
 
 
 if __name__ == "__main__":

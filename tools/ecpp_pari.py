@@ -1,121 +1,72 @@
-"""Generate an ECPP primality certificate with PARI/GP and parse it.
+"""Generate an ECPP (Atkin-Morain) primality certificate with PARI/GP and export it as text.
 
-The desk's Rfc11Top316AnchorBank checker (Conjectures.Goldbach.Rfc11Top316AnchorBank)
-expects a chain of rows (n, a, b, x, y, discInv) where the curve is
-y^2 = x^3 + a*x + b over Z/n, the point (x, y) has prime order q, and
-4n < (q-1)^2.  PARI's primecert produces exactly this chain; this script
-exports it in the documented text form (primecertexport) and parses the
-blocks into JSON.
+The desk's Lean checker (`Conjectures.Goldbach.Rfc11Top316AnchorBank`, namespace
+`Rfc11Top316Batch`) consumes a list of rows
+
+    Row = (n, a, b, x, y, discInv)
+
+where `n` is prime, `a`/`b` are the short-Weierstrass coefficients of
+`y^2 = x^3 + a*x + b` over `Z/n`, `(x, y)` is a point of prime order `q`, and
+`discInv = (4*a^3 + 27*b^2)^-1 mod n`.  Consecutive rows must satisfy
+`q_i = n_(i+1)`; the last row's `q` is the terminal prime.
+
+PARI's `primecert` gives, per step, the tuple `[N, t, s, q, P]` (Atkin-Morain
+parameters `t`, `s`; NOT curve coefficients), while `primecertexport` prints
+
+    N, t, s, a, D, m, q, E = [a4, a6], P = [x, y]
+
+with `m = N + 1 - t` the curve order.  The exported point `P` has order `m`
+in general, so the order-`q` point is `Q = (m/q) * P`; `ecpp2lean.py` performs
+that conversion.
 
 Usage:
-    python ecpp_pari.py <N decimal> <out.json> [--gp PATH] [--stack 2000M]
+    python ecpp_pari.py N [--gp PATH] [--out FILE] [--stack 4000M]
 
-Requires gp.exe (PARI/GP >= 2.15).  Everything here is a thin driver: the
-mathematics and the certificate format are PARI's.
+N may be a decimal literal or a Python expression on integers (e.g. `10**316-55301`).
+Exit code 0 means PARI produced a certificate and `primecertisvalid` returned 1.
 """
+
 import argparse
-import json
-import os
-import re
 import subprocess
-import sys
-import tempfile
+from pathlib import Path
+
+DEFAULT_GP = r"D:\CR400BF-5033\goldbach-env\ecpp\pari\gp.exe"
+DEFAULT_OUT = r"D:\CR400BF-5033\goldbach-env\ecpp\cert_export.txt"
 
 
-GP_SCRIPT = """c = primecert({n});
+def run_gp(expr: str, out_path: Path, gp: str = DEFAULT_GP, stack: str = "4000M") -> None:
+    script = f"""N = {expr};
+c = primecert(N);
 s = primecertexport(c);
-write("{txt}", s);
-quit;
+write("{str(out_path).replace(chr(92), chr(92) * 2)}", s);
+print("steps=", #c, " chars=", #s, " valid=", primecertisvalid(c));
 """
+    script_path = out_path.with_suffix(".gp")
+    script_path.write_text(script, encoding="ascii")
+    proc = subprocess.run(
+        [gp, "-q", "-s", stack, "-f", str(script_path)],
+        capture_output=True,
+        text=True,
+        timeout=3600,
+    )
+    print(proc.stdout.strip())
+    if proc.returncode != 0:
+        raise SystemExit(f"gp failed with {proc.returncode}: {proc.stderr.strip()[:2000]}")
+    if "valid= 1" not in proc.stdout and "valid=1" not in proc.stdout:
+        raise SystemExit("PARI did not certify the input; aborting")
 
 
-def run_gp(gp, n, stack="2000M"):
-    with tempfile.TemporaryDirectory() as td:
-        txt = os.path.join(td, "cert.txt").replace("\\", "/")
-        script = os.path.join(td, "gen.gp")
-        with open(script, "w", encoding="ascii", newline="\n") as fh:
-            fh.write(GP_SCRIPT.format(n=n, txt=txt))
-        proc = subprocess.run(
-            [gp, "-q", "-f", "-s", stack, script],
-            capture_output=True, text=True, timeout=3600,
-        )
-        if proc.returncode != 0:
-            sys.stderr.write(proc.stderr[-4000:])
-            raise SystemExit("gp failed")
-        with open(txt, encoding="ascii") as fh:
-            return fh.read()
-
-
-BLOCK = re.compile(r"\[(\d+)\]\s*\n(.*?)(?=\n\[\d+\]|\Z)", re.S)
-
-
-def parse(text):
-    steps = []
-    for idx, body in BLOCK.findall(text):
-        fields = {}
-        for line in body.splitlines():
-            line = line.strip()
-            m = re.match(r"([A-Za-z]+)\s*=\s*(.*)$", line)
-            if not m:
-                continue
-            key, val = m.group(1), m.group(2).strip()
-            if val.startswith("["):
-                val = [int(tok.strip()) for tok in val.strip("[]").split(",") if tok.strip()]
-            else:
-                val = int(val)
-            fields[key] = val
-        if "N" not in fields:
-            continue
-        e = fields.get("E")
-        p = fields.get("P")
-        if not e or not p or len(e) != 2 or len(p) != 2:
-            raise SystemExit("unexpected certificate block: " + repr(fields))
-        steps.append({
-            "n": fields["N"],
-            "a": e[0],
-            "b": e[1],
-            "q": fields["q"],
-            "x": p[0],
-            "y": p[1],
-        })
-    steps.sort(key=lambda s: -s["n"])
-    return steps
-
-
-def check_chain(steps):
-    """Cheap sanity checks mirroring the desk's validator."""
-    for i, s in enumerate(steps):
-        n, a, b = s["n"], s["a"], s["b"]
-        if n % 6 not in (1, 5):
-            raise SystemExit(f"row {i}: n % 6 != 1,5")
-        # on curve
-        if (s["y"] * s["y"] - (s["x"] ** 3 + a * s["x"] + b)) % n != 0:
-            raise SystemExit(f"row {i}: point not on curve")
-        disc = (4 * a ** 3 + 27 * b ** 2) % n
-        if disc == 0:
-            raise SystemExit(f"row {i}: zero discriminant")
-        q = s["q"]
-        if 4 * n >= (q - 1) ** 2:
-            raise SystemExit(f"row {i}: q too small for Hasse bound")
-        if i + 1 < len(steps) and steps[i + 1]["n"] != q:
-            raise SystemExit(f"row {i}: chain break (next n != q)")
-    return True
-
-
-def main():
+def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("n")
-    ap.add_argument("out")
-    ap.add_argument("--gp", default=os.environ.get("GP", r"D:\CR400BF-5033\goldbach-env\ecpp\pari\gp.exe"))
-    ap.add_argument("--stack", default="2000M")
+    ap.add_argument("n", help="decimal literal or integer expression, e.g. 10**316-55301")
+    ap.add_argument("--gp", default=DEFAULT_GP)
+    ap.add_argument("--out", default=DEFAULT_OUT)
+    ap.add_argument("--stack", default="4000M")
     args = ap.parse_args()
-    text = run_gp(args.gp, args.n, args.stack)
-    steps = parse(text)
-    check_chain(steps)
-    payload = {"target": int(args.n), "terminal": steps[-1]["q"], "steps": steps}
-    with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(payload, fh, indent=1)
-    print(f"steps={len(steps)} terminal={steps[-1]['q']} -> {args.out}")
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    run_gp(args.n, out, args.gp, args.stack)
+    print(f"export written to {out}")
 
 
 if __name__ == "__main__":
