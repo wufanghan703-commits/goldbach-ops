@@ -1,3 +1,42 @@
+﻿# 状态（2026-12-02 03:00 CST 更新）
+## 当前租约
+- 任务：`L-goldbach-b13-residual-point-concentration`（143 分）
+- 仓库：`D:\CR400BF-5033\goldbach-env\gb-mertens`（工作树 10 个未跟踪 B13*.lean）
+- 分支：`goldbach/L-goldbach-b13-residual-point-concentration/e04eb251`
+
+## 已 kernel 验证的 B13 文件（lake build exit=0）
+| 文件 | 关键定理 | 编译 |
+|---|---|---|
+| B13Defs.lean | 78 个定义 + target | ~151 s |
+| B13Lemmas.lean | residual_def、norm_residual_le、mean/energy 分解 | ~81 s |
+| B13Goals.lean | target_of_residual_sublinear、*_of_component_sublinear | ~148 s |
+| B13Count.lean | card_divSet_le、gap_divSet | ~52 s |
+| B13CountApply.lean | C_subset_divSet、C_le、C_sub_main_le_one | ~103 s |
+| B13SizeBounds.lean | norm_insideHigh_le、norm_outsideHigh_le | ~103 s |
+| B13Kernel.lean | norm_E、norm_geo_le | ~145 s |
+| B13Kernel2.lean | abs_ramp_le_half、abs_symmetric_le | ~140 s |
+| B13Scale.lean | card_Ioc_le、card_Icc_le、card_X_le | ~100 s |
+
+## WIP（未验证，已存档）
+- `docs/B13_COUNT_LOWER_WIP.lean`：CRT 下界 `C ≥ n/lcm − O(1)`，`Nat.chineseRemainder'` 子类型 defeq 问题。
+- `docs/B13_BOUNDS_WIP.lean`：`farCount` 单项界，含 `C n g h` 的语句触发 whnf 心跳超时（200k）。
+- `docs/B13_SCALE_WIP.lean`：已被 `artifacts/B13Scale.lean` 取代。
+
+## 已经证明的归约
+`target ⟺ residual_sublinear`，`residual = farCount + insideHigh + (outsideLow + outsideHigh)`；
+`farCount` 单项 = `C − gcd·n/(gh)` 且 `C − main ≤ 1`。
+
+## 下一步（按优先级）
+1. 用局部 `let` 包装 `C` 规避 whnf 超时，把 `‖C − main‖ ≤ C + main` 落到单项。
+2. `‖FPrime P m‖ ≤ m·log m`（需 `abs_moebius_le_one` + `vonMangoldt_le_log` + `card_divisors_le_self`）。
+3. `w n i` 的显式界（依赖 2）。
+4. farCount/insideHigh/outsideHigh 的解析估计（Harman 筛法，真正的数学）。
+
+## 环境
+- Lean 4.36.0 工具链：`D:\CR400BF-5033\goldbach-env\elan-home\toolchains\leanprover--lean4---v4.36.0\bin`
+- 编译命令：`cd gb-mertens\lean; lake build Conjectures.Goldbach.<Module>`（ELAN_HOME 已设、PATH 加 bin）
+- 每个 Mathlib 模块编译 ~50–160 s；不要用 plain `lean`（unknown module prefix）。
+- ops 仓库 HEAD：`d330b7a`（100+ 文件，docs/artifacts/scripts/evidence）
 # 状态快照（自动维护）
 
 最后更新：2026-12-01 12:30 Asia/Shanghai
@@ -64,3 +103,4 @@
 - Issue https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/7137 reports the AP-840 floor:
   `(1e10, 1e12]` is unreachable with the shipped inputs (GRH crosses over at 3.53e11; a certificate would
   need 832 MB > the 2 MiB cap).
+
