@@ -9,10 +9,19 @@ moreover at most 4 of them when `n < exp (exp (19/5))`.
 
 This file isolates the only remaining mathematical input: the sifted set
 `sift n y = {p ≤ n : p prime, 2 ≤ n - p, n - p has no prime factor < y}` is
-nonempty for every even `n` in the two ranges, with `y = 42043` and `y = 7681`
-respectively. Everything else is discharged here:
-if `s = n - p < y^(r+1)` and every prime factor of `s` is `≥ y`, then
-`y^(Ω s) ≤ s < y^(r+1)`, hence `Ω s ≤ r`.
+nonempty for every even `n` in the two ranges, with `y = 42043` and `y = 8209`.
+Everything else is discharged here:
+
+* `omega_le_of_no_prime_factor_lt`: if `s = n - p > 0` has no prime factor below
+  `y` and `s < y^(r+1)` then `Ω s ≤ r` (product bound `y^(Ω s) ≤ s`);
+* `cut14`, `cut4`: the numerical range bounds
+  `exp (exp 5) < 42043^15` and `exp (exp (19/5)) < 8209^5`, both proved from
+  `Real.exp_one_lt_d9` (i.e. `e < 2.719`) by integer exponent arithmetic;
+* `finiteRoughFourFourteen_of_sift`: the frozen statement, from the two
+  nonemptiness hypotheses.
+
+The mathematical content left is exactly `sift` nonemptiness — the weighted
+sieve (desk FR-9017) that this project has not yet published.
 -/
 
 namespace RoughSieve
@@ -75,7 +84,7 @@ theorem omega_le_of_no_prime_factor_lt {s y r : ℕ} (hy : 0 < y) (hs0 : 0 < s)
 
 /-- The task's conclusion for one `n`, from nonemptiness of the sifted set: a
 prime `p` with `2 ≤ n - p` and `Ω (n - p) ≤ r`. -/
-theorem exists_prime_omega_le_of_sift_nonempty {n y r : ℕ} (hy : 0 < y) (hn : 4 ≤ n)
+theorem exists_prime_omega_le_of_sift_nonempty {n y r : ℕ} (hy : 0 < y) (_hn : 4 ≤ n)
     (hne : (sift n y).Nonempty) (hpow : n ≤ y ^ (r + 1)) :
     ∃ p, p.Prime ∧ 2 ≤ n - p ∧ (n - p).primeFactorsList.length ≤ r := by
   obtain ⟨p, hp⟩ := hne
@@ -86,8 +95,63 @@ theorem exists_prime_omega_le_of_sift_nonempty {n y r : ℕ} (hy : 0 < y) (hn : 
   have hpos : 0 < n - p := by omega
   have hlt : n - p < n := by omega
   have hlt' : n - p < y ^ (r + 1) := lt_of_lt_of_le hlt hpow
-  refine ⟨p, hprime, h2, omega_le_of_no_prime_factor_lt hy hpos hlt' ?_⟩
-  intro q hq hqy
-  exact not_dvd_of_mem_sift hp hq hqy
+  exact ⟨p, hprime, h2, omega_le_of_no_prime_factor_lt hy hpos hlt'
+    (fun q hq hqy => not_dvd_of_mem_sift hp hq hqy)⟩
+
+/-- `e < 2.719` and powers: `exp k < (2719/1000)^k` for natural `k`. -/
+theorem exp_nat_bound (k : ℕ) : Real.exp (k : ℝ) ≤ (2719 / 1000 : ℝ) ^ k := by
+  rw [show Real.exp (k : ℝ) = Real.exp 1 ^ k by simp]
+  exact pow_le_pow_left₀ (Real.exp_pos _).le (Real.exp_one_lt_d9.le.trans (by norm_num)) _
+
+/-- `exp 5 < 149`. -/
+theorem exp_five_lt : Real.exp 5 < 149 :=
+  (exp_nat_bound 5).trans_lt (by norm_num)
+
+/-- `exp 45 < 8209 ^ 5`. -/
+theorem exp_45_lt : Real.exp 45 < (8209 : ℝ) ^ 5 :=
+  (exp_nat_bound 45).trans_lt (by norm_num)
+
+/-- `exp (19/5) < 45`, from `exp 19 = (exp (19/5))^5 < 45^5`. -/
+theorem exp_nineteen_fifth_lt : Real.exp (19 / 5) < 45 := by
+  have h5 : (Real.exp (19 / 5 : ℝ)) ^ 5 = Real.exp 19 := by
+    rw [← Real.exp_nat_mul]
+    norm_num
+  have hlt : Real.exp 19 < (45 : ℝ) ^ 5 :=
+    (exp_nat_bound 19).trans_lt (by norm_num)
+  rw [← h5] at hlt
+  exact lt_of_pow_lt_pow_left₀ 5 (by norm_num : (0:ℝ) ≤ 45) hlt
+
+/-- Range bound for the tall branch: `exp (exp 5) < 42043 ^ 15`. -/
+theorem cut14 : Real.exp (Real.exp 5) < (42043 : ℝ) ^ 15 :=
+  (Real.exp_lt_exp.mpr exp_five_lt).trans ((exp_nat_bound 149).trans_lt (by norm_num))
+
+/-- Range bound for the small branch: `exp (exp (19/5)) < 8209 ^ 5`. -/
+theorem cut4 : Real.exp (Real.exp (19 / 5)) < (8209 : ℝ) ^ 5 :=
+  (Real.exp_lt_exp.mpr exp_nineteen_fifth_lt).trans exp_45_lt
+
+/-- Main assembly: the frozen statement follows from nonemptiness of the two
+sifted sets. -/
+theorem finiteRoughFourFourteen_of_sift
+    (h14 : ∀ n : ℕ, 4 ≤ n → Even n → (n : ℝ) < Real.exp (Real.exp 5) →
+      (sift n 42043).Nonempty)
+    (h4 : ∀ n : ℕ, 4 ≤ n → Even n → (n : ℝ) < Real.exp (Real.exp (19 / 5)) →
+      (sift n 8209).Nonempty) :
+    ∀ n : ℕ, 4 ≤ n → Even n → (n : ℝ) < Real.exp (Real.exp 5) →
+      ∃ p : ℕ, Nat.Prime p ∧ 2 ≤ n - p ∧ (n - p).primeFactorsList.length ≤ 14 ∧
+        ((n : ℝ) < Real.exp (Real.exp (19 / 5)) → (n - p).primeFactorsList.length ≤ 4) := by
+  intro n hn he hmax
+  by_cases hsmall : (n : ℝ) < Real.exp (Real.exp (19 / 5))
+  · have hle : (n : ℝ) < (8209 : ℝ) ^ 5 := hsmall.trans cut4
+    have hnat : n ≤ 8209 ^ 5 := by exact_mod_cast hle.le
+    obtain ⟨p, hp, h2, hlen⟩ :=
+      exists_prime_omega_le_of_sift_nonempty (by norm_num : 0 < 8209) hn
+        (h4 n hn he hsmall) hnat
+    exact ⟨p, hp, h2, by omega, fun _ => hlen⟩
+  · have hle : (n : ℝ) < (42043 : ℝ) ^ 15 := hmax.trans cut14
+    have hnat : n ≤ 42043 ^ 15 := by exact_mod_cast hle.le
+    obtain ⟨p, hp, h2, hlen⟩ :=
+      exists_prime_omega_le_of_sift_nonempty (by norm_num : 0 < 42043) hn
+        (h14 n hn he hmax) hnat
+    exact ⟨p, hp, h2, by omega, fun hx => absurd hx hsmall⟩
 
 end RoughSieve
