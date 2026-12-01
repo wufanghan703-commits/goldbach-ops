@@ -25,7 +25,7 @@ theorem : ∀ e : ℝ, 0 < e → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n �
 数学含义：把“偶数 n 的哥德巴赫偏差”写成圆法残项 `residual n`，要求其平方能量
 `(‖residual n‖/n)²` 被 `√n` 窗口均值加任意小量控制 —— 即残项是 `o(n)` 且能量不集中在单点。
 
-## 2. 已完成的形式化（12 个模块 kernel 通过 + 1 个 WIP）
+## 2. 已完成的形式化（13 个模块，全部 kernel 通过）
 
 | 模块 | 内容 | 耗时 | 状态 |
 |---|---|---|---|
@@ -41,7 +41,7 @@ theorem : ∀ e : ℝ, 0 < e → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n �
 | `B13Compose.lean` | 四分量 `/4` 界 ⇒ `‖residual n‖ ≤ e·n` ⇒ `target` | 126.1 s | ✅ |
 | `B13Mean.lean` | `energy_le_sum_range`、`energy_le_mul_mean`（点值 ≤ (H+1)·均值） | 97.3 s | ✅ |
 | `B13Card.lean` | `card_divisorsAntidiagonal_le (m) : #(divisorsAntidiagonal m) ≤ m+1` | 136.9 s | ✅ |
-| `B13FPrime.lean` | **WIP**：`‖FPrime P m‖ ≤ (m+1)·log m`（见 §4） | — | 未通过 |
+| `B13FPrime.lean` | `‖FPrime P m‖ ≤ (m+1)·log m`（`FTerm` + 显式 `Classical.propDecidable` 实例才 defeq） | 138.4 s | ✅ |
 
 仓库位置：`D:\CR400BF-5033\goldbach-env\gb-mertens\lean\Conjectures\Goldbach\`，对应 ops-repo `artifacts/` 下的同名文件；ops-repo 提交 `5feb09b`（Mean）、`700341c`（Compose）、`4c8990a`（Scale）、`1f33430`（Kernel/Kernel2）。
 
@@ -85,7 +85,7 @@ insideHigh n = ∑_{i ∈ X n} ∑_{j ∈ longHigh n}
 
 已证规模界：`‖insideHigh n‖ ≤ Σ_{i∈X', j∈longHigh'} ‖w n i‖·|μ j.1|·‖FPrime (PR n) j.2.2‖·‖symmetric‖`
 （`B13SizeBounds.norm_insideHigh_le`），以及 `‖symmetric‖ ≤ 1`、`‖FPrime‖ ≤ (m+1)log m`（WIP）。
-**困难**：`symmetric` 是 Morse 相位的指数和（差 `p` 的几何级数），其 `‖·‖ ≤ 1` 是平凡的；
+**困难**：`symmetric` 是 Morse 相位的指数和（差 `p` 的几何级数），其 `‖·‖ ≤ 1` 是平凡的（已证 `abs_symmetric_le`）；
 真正的 o(n) 需要 `w`（Fourier 系数）与 `symmetric` 的**相互抵消**，即 Type-II 估计。
 
 ### 3.3 outsideLow（经典双线性）
