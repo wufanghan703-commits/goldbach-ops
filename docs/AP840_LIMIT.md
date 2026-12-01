@@ -63,3 +63,19 @@ Suggested repairs, in increasing order of effort:
 *(Numbers reproducible with `scripts/grh_arith.py` and the table above; the earlier square-packing
 report `DESK_BUG.md` is the same kind of issue: a task constant that the shipped toolchain
 cannot reach.)*
+
+
+## 5. Mechanical coverage check (added 13:58)
+
+Extracting the frozen statement out of every `Task*.lean` under `lean/Conjectures/` that mentions the
+`(n : ℝ)/(840*Real.log n)` shape yields **exactly 7 declarations in 4 distinct modules**:
+
+| module | range of the statement variable | file size |
+| --- | --- | --- |
+| `Task014f4e0f3b36a00d70b79270` | `[8e9, 9e9]` | 2,043,433 B |
+| `Task51ebe2106a7ce7d12ca5fbcf` | `[8e9, 1e10]` | 1,681,267 B |
+| `Task56fd6579fea9dc11e8ad1611` | `[8e9, 9e9]` and `[8e9, 1e10]` | 2,002,910 B |
+| `Taskc984750b9ad88b3a887fe5b2` | `[8e9, 1e10]` (three declarations) | 1,225,757 B |
+
+No other module states the 840 inequality, so the `(1e10, 1e12]` segment is empty **by mechanical
+enumeration of the repository**, not just by memory of the file list.
