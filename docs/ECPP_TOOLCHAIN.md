@@ -97,3 +97,8 @@ Both files prove `Nat.Prime (10^316 - t)` from the desk's `Rfc11Top316AnchorBank
 machinery alone (`by decide +kernel` on the row checks, `primality` for the terminal).
 `36077` is one of the extra anchors found by the offset probe, so the second certificate
 is directly usable as a bank extension input.
+
+Third certificate (same pipeline, no manual step at all): `10^316 - 37691`,
+32 steps, terminal `1186695700669`, compile exit 0 in 49 s
+(`artifacts/Ecpp37691.lean`, 32,188 B). Together with 36077 this certifies both
+extra anchors produced by the offset probe.
