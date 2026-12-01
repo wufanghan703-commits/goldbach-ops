@@ -137,3 +137,39 @@ target     : ∀ e : ℝ, 0 < e → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n
 
 这是二维 Vaughan/Type-II 分解的定量误差控制陈述；S3/S4 为研究级（相当于论文主定理）。本轮把 10,611 字符的不可读冻结语句变成 78 个可单独引用定义 + 可陈述子目标；后续按 S1→S2→S3→S4 增量推进，每步独立可编译。
 
+
+## 9. 目标归约（已用 Lean 验证）
+
+`artifacts/B13Goals.lean`（`lake build Conjectures.Goldbach.B13Goals` exit=0，147.8 s）证明：
+
+- `B13.target_of_residual_sublinear : (∀ e > 0, ∃ N, ∀ n ≥ N, ‖residual n‖ < e·n) → target`
+- `B13.residual_sublinear_of_components`：四个分量各自 `o(n)` ⇒ 残差 `o(n)`
+- `B13.target_of_component_sublinear`：四个分量各自 `o(n)` ⇒ 冻结目标 `target`
+
+推理链条（关键一步是已有 `mean_nonneg`）：`mean n n.sqrt ≥ 0`，所以只要 `energy n → 0`（即 `‖residual n‖ = o(n)`，取代入 e:=√e 的次线性界），就有对足够大的 n：
+
+```lean
+energy n = (‖residual n‖/n)^2 < (√e)^2 = e ≤ mean n n.sqrt + e
+```
+
+**因此冻结目标不再需要“窗口平均化”论证**：它被严格归约为四个分量的逐点次线性估计。
+
+## 10. 活跃核心
+
+`target` 的传递闭包（`residual`/`energy`/`mean` 所需定义）共 **67 / 78** 个；未被引用的 **11** 个是：`S`, `B₃`, `τ₁`, `τ₃`, `Jdeep`, `inverseRamp`, `keepLowSquare`, `near`, `insideLow`, `reverseExtra`, `reverseCorrection`。
+
+各分量的闭包规模：`farCount` 36、`insideHigh` 39、`outsideLow` 32、`outsideHigh` 37。注意 `τ₁`、`τ₃`、`Jdeep`、`insideLow`、`reverseCorrection` 全部落在未引用集合里——冻结语句实际**不含** Vaughan 双线性项与 low 侧内部项。
+
+## 11. 剩余子目标（S3a–d，精确形式）
+
+全部写成一阶形式（`B13Goals.lean` 里的假设形式）：
+
+| 子目标 | Lean 形式 | 数学内容 |
+|--------|-----------|----------|
+| S3a | `∀ e>0, ∃N, ∀n≥N, ‖farCount n‖ < e*n` | 远端互素对数 `C n g h` 与主项 `gcd(g,h)·n/(gh)` 的计数误差（Type-I/除数问题，含 `edge=⌊n^(63/64)⌋`、`diagonal`、`n^(217/512)` 分界） |
+| S3b | `∀ e>0, ∃N, ∀n≥N, ‖insideHigh n‖ < e*n` | 高侧内部区 `∑_{i,j} w·μ·FPrime·integral` 的双线性指数和估计（Type-II） |
+| S3c | `∀ e>0, ∃N, ∀n≥N, ‖outsideLow n‖ < e*n` | 低侧补弧 `lowExteriorWindow` 上的贡献（大筛/分部积分，指数窗口 `stepCap`/`targetCut`/`expandedCap`） |
+| S3d | `∀ e>0, ∃N, ∀n≥N, ‖outsideHigh n‖ < e*n` | 高侧补弧 `integral`+`outside` 条件上的贡献 |
+
+四条都是论文级估计（相当于 Type I/II 误差项的 `o(n)` 控制），是本任务长期工作的主体；S1/S2/S4 已完成，接口已用 Lean 固定。
+

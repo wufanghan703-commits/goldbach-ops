@@ -1,0 +1,5 @@
+active core (67):
+B₁, B₂, C, E, FPrime, H, K, Lcap, M, PL, PR, Q, Q₁, U, X, Y, Z, belowTarget, between, clipSquare, clipTarget, countMain, diagonal, edge, energy, expandedCap, extended, farCount, geo, inside, insideDecision, insideHigh, integral, keepHigh, keepLow, keepSquare, largeSquares, longHigh, longLow, lowExteriorWindow, lowKept, mean, modulusLow, modulusMiddle, modulusWider, moved, narrowProduct, originalInside, outside, outsideHigh, outsideLow, productCap, ramp, residual, split, squareFree, stepCap, symmetric, targetCut, u, vh, vl, w, wideArcs, widerProduct, Λ, μ
+
+unused (11):
+S, B₃, τ₁, τ₃, Jdeep, inverseRamp, keepLowSquare, near, insideLow, reverseExtra, reverseCorrection
