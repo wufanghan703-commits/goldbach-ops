@@ -34,7 +34,11 @@ Fetched from `raw.githubusercontent.com/skayla2007/goldbach-proofs/c45ecc52/...`
    which is not part of a fresh clone's build; it is being built now.
    * first attempt: `checker fault: unknown module prefix 'ResearchSupport'`
      (`No directory 'ResearchSupport' ... in the search path entries`)
-     → `lake build ResearchSupport` (797 modules) is the fix.
+     → `lake build ResearchSupport` (the root + `Defs`; 6 jobs, 11 s) is the fix.
+   * **verdict**: exit 0 in 2.37 min:
+     `ACCEPTED (check): Conjectures.Goldbach.B13FrozenIffThreeEnergyEstimates;`
+     `axioms [propext, Classical.choice, Quot.sound];`
+     `kernel re-checked 4714 constants of [ResearchSupport.Defs, Conjectures.Goldbach.B13FrozenIffThreeEnergyEstimates]`
 
 ## Interim conclusion
 
