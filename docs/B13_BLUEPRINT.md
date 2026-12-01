@@ -84,3 +84,13 @@
   `∀ e>0, ∃ N, ∀ n≥N, ‖分量 n‖ ≤ e·n/4`，则 `B13.target` 成立。
 
 因此后续解析工作只需逐分量证明带显式常数的 o(n) 界，工程侧已经封装完毕。
+
+## 6. 点值与窗口均值（已 Lean 验证）
+
+`artifacts/B13Mean.lean`（exit=0，97 s）：
+- `B13.energy_le_sum_range`：`energy n ≤ ∑_{j<H+1} energy (n+2j)`（`j=0` 项 + 非负性）。
+- `B13.energy_le_mul_mean`：`energy n ≤ (H+1) · mean n H`。
+
+含义：`target` 的 `energy n ≤ mean n sqrt + e` 只有在能量不集中于单点时才有内容；
+单点集中会让左边是均值的 `√n` 倍。这条界也给出反证方向：若 `energy n` 远大于均值，
+则 `target` 必假。
