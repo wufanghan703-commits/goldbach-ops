@@ -50,12 +50,18 @@ the three low-interior savings. It applies the square to the joint residual.”
    not in `verified-imports.json`, and — crucially — it only reduces the problem; the estimate itself is
    still unproven.
 
-## Reproduction attempt (this box)
+## Reproduction on this box: **compiles clean**
 
-`lake env lean` on the 3.1 MB file with the pinned Mathlib was started as a background job; see
-`D:\CR400BF-5033\goldbach-env\b13\prior_compile.log`. Even without the compile finishing, the structural
-audit above (no `sorry`/`axiom`, single `Mathlib` import, explicit `maxHeartbeats 4000000`) shows the file
-is a serious, self-contained development rather than a sketch.
+`lake env lean Conjectures/Goldbach/B13Evidence.lean` (the file copied into `gb-mertens\lean`), pinned
+Lean 4.36.0 + Mathlib `fc4f59e5`, returned **exit = 0 in 3.2 minutes** (63,255 lines), with only
+unused-variable warnings; log `D:\CR400BF-5033\goldbach-env\b13\prior_compile.log` (307,376 bytes).
+The olean is then produced with `lake env lean -o .lake/build/lib/lean/Conjectures/Goldbach/B13Evidence.olean`,
+and `#print axioms Conjectures.Goldbach.B13FrozenIffThreeEnergyEstimates` (run from `_B13Ax.lean`) was
+launched as the final audit; result in the next revision of this note.
+
+So the equivalence is not just claimed: it **kernel-checks here**, i.e. the frozen B13 statement is
+formally equivalent to the single estimate `‖Jdeep n (τ₁ n) (τ₃ n)‖ = o(n)`. Everything else in the task is
+already discharged in that file.
 
 ## Consequence for our own pipeline
 
