@@ -237,3 +237,21 @@ farCount n = ∑ i ∈ X n, ∑ j ∈ longLow n,
 (1) 估计 `symmetric`/`integral` 这类核的量级（Fejér 型，通常 ≤ 1 或 ≤ log 因子）；
 (2) 估计求和指标集 `X n`、`longHigh n`、`longLow n` 的基数；
 (3) 真正的解析相消（Vaughan/Type-II），这才是 o(n) 的来源。
+
+## 15. 核函数量级（已 Lean 验证）
+
+`artifacts/B13Kernel.lean`（`lake build` exit=0，144.8 s）：
+- `B13.norm_E (x : ℝ) : ‖E x‖ = 1`（`E x = exp(2πix·I)`）
+- `B13.norm_geo_le (g a b t) : ‖geo g a b t‖ ≤ #(Ioc a b)`
+
+`artifacts/B13Kernel2.lean`（exit=0，139.7 s）：
+- `B13.abs_ramp_le_half (m r) : |ramp m r| ≤ 1/2`
+- `B13.abs_add_ramp_le : |a| ≤ 1/2 → |b| ≤ 1/2 → |a+b| ≤ 1`
+- `B13.abs_symmetric_le (n u v p) : |symmetric n u v p| ≤ 1`
+
+其中 `ramp m r = (m-1)/(2m) - (r mod m)/m`，`symmetric = ramp h (...) + ramp g (...)`
+（当 `gcd(u,v) ∣ n ∧ v*p < n`，否则 0）。这给出平滑因子的一致有界性：
+`symmetric` 这一项对 `‖residual‖` 的贡献至多 1 倍权重。
+
+`docs/B13_SCALE_WIP.lean` 记录指标集基数界（`#(X n) ≤ (B₁ n+1)(n+1)` 等）尝试，
+因 `Finset.mem_Ioc` 细节暂未编译通过，保留为 WIP。
