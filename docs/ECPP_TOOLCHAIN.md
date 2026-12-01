@@ -81,3 +81,19 @@ their own witness list, obtainable from `factor(q-1)` in PARI).
 - The desk module's checker is a general ECPP verifier, so this toolchain can certify
   any prime for which PARI can compute a certificate (seconds for 300–400 digits,
   minutes for 1000+ digits).
+
+## Fully automatic pipeline (validated on two 316-digit primes)
+
+`tools/ecpp_pari.py` (gp driver) -> `tools/ecpp_to_lean.py` (parse, validate, P->Q, rows)
+-> terminal witnesses from `tools/ecpp_witness.py` (PARI factorisation of q-1 + primitive
+root search, recursive Lucas witnesses) -> `lake env lean`.
+
+| target | steps | terminal | file | compile |
+|---|---|---|---|---|
+| `10^316 - 55301` | 49 | 7900561452378739 | `artifacts/Ecpp316Check.lean` (51,572 B) | exit 0, 68.6 s |
+| `10^316 - 36077` | 47 | 282315765181 | `artifacts/Ecpp36077.lean` (47,678 B) | exit 0, 60 s |
+
+Both files prove `Nat.Prime (10^316 - t)` from the desk's `Rfc11Top316AnchorBank`
+machinery alone (`by decide +kernel` on the row checks, `primality` for the terminal).
+`36077` is one of the extra anchors found by the offset probe, so the second certificate
+is directly usable as a bank extension input.
