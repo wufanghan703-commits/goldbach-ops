@@ -193,3 +193,15 @@ C n g h ≤ (divSet n g h).card ≤ n / lcm g h + 1 = gcd(g,h)·n/(g·h) + 1
 
 下界（`C ≥ n/lcm − O(1)`）需要中国剩余定理构造解，是 S3a 的下一步。
 
+## 13. S3a 点态上界（已 Lean 验证）
+
+`artifacts/B13CountApply.lean`（import B13Defs + B13Count，`lake build` exit=0，102.5 s）：
+
+- `B13.C_subset_divSet : C n g h ⊆ B13Count.divSet n g h`（语句的 `C` 带 `edge n` 截断，是纯同余点集的子集）
+- `B13.C_le : C n g h ≤ n / Nat.lcm g h + 1`（对 `0 < g, h`）
+- `B13.gcd_mul_lcm_cast : (gcd:ℝ)*(lcm:ℝ) = (g:ℝ)*(h:ℝ)`
+- `B13.gcd_mul_div_eq : (gcd:ℝ)*n/((g:ℝ)*(h:ℝ)) = (n:ℝ)/(Nat.lcm g h:ℝ)`
+- `B13.C_sub_main_le_one : (C n g h : ℝ) − (gcd:ℝ)*n/((g:ℝ)*(h:ℝ)) ≤ 1`
+
+即冻结语句 `farCount` 中每一项 `C n g h − gcd·n/(gh)` 的**上界为 1**（不是 o(n)）。
+下界 `C ≥ n/lcm − O(1)`（CRT 构造）尚未完成。
