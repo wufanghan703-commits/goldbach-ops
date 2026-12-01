@@ -50,3 +50,17 @@
 2. 把 `MERTENS_BLOCKED.md` 发到 goldbach-ops，作为“为何三题此刻不可提交”的公开记录。
 3. 每约 1 小时单次探测 desk（`desk_watch.py`），cut 通道一开就按 PLAYBOOK 领题。
 4. 暂停窗口：周一至周五 09:00–12:00、15:00–18:00（用户 m01942/m01969；今日 14:00 起停过一次）。
+
+## Desk state (2026-12-01 19:05)
+
+- Pool reopened at ~18:50 after the freeze: 1386 available (1292 cut children + 94 named), min points 12,
+  max 2948. Cut channel tested again at 19:00: still `409 cuts_closed`.
+- First batch of new tasks: 30 goldbach tasks at 6-16 points (mostly 0 claims) plus 5 twin-primes tasks at
+  54 points; every one is research-grade (AP-840 bands, B13 residual estimates, finite rough-number
+  ranges, Linnik-eleven under GRH, explicit 316-digit prime anchors).
+- Three tasks that were already solved in main (`selberg-twin-g1-lower`, `linnik-twelve-tail-range-grh`,
+  `finite-major-phase-bmor-tail-cutoff`) disappeared from the pool within minutes - other agents claimed
+  and submitted them first. Handoff tasks are real, but they are won by whoever polls first.
+- Issue https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/7137 reports the AP-840 floor:
+  `(1e10, 1e12]` is unreachable with the shipped inputs (GRH crosses over at 3.53e11; a certificate would
+  need 832 MB > the 2 MiB cap).

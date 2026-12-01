@@ -48,3 +48,13 @@ Unlike the five goldbach entries above (which rename binders and therefore only 
 Run in a private clone with the pinned toolchain (Lean 4.36.0, Mathlib `fc4f59e5…`, 8,731 Mathlib oleans). The file imports only Mathlib modules
 (`VonMangoldt`, `Nat.Totient`, `Complex.ExponentialBounds`, `Real.Sqrt`, `Tactic.{IntervalCases,Linarith,NormNum,Positivity}`), so it is a self-contained
 2 MB kernel certificate (the `ψ`-in-progressions statement with `3 ≤ q ≤ 105`), and it depends on nothing beyond the three standard axioms.
+
+
+## Ninth acceptance (2026-12-01 19:04)
+
+- `L-log-rank-finite-event-posterior-coupling` -> `Conjectures.LogRank.FiniteEventPosteriorCoupling`
+  (`lean/Conjectures/LogRank/FiniteEventPosteriorCoupling.lean`, 8,552 chars, 0 `sorry`, imports only
+  `Mathlib.Basic.Real.Basic`, `Mathlib.Algebra.Order.BigOperators.Ring.Finset`, `Mathlib.Tactic.{FieldSimp,Linarith,Ring}`).
+- Independent rebuild in a fresh 4.36.0 + fc4f59e5 environment: `exit=0` in **61.1 s**.
+- `#print axioms Conjectures.LogRank.FiniteEventPosteriorCoupling` ->
+  `[propext, Classical.choice, Quot.sound]`.
