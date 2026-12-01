@@ -205,3 +205,21 @@ C n g h ≤ (divSet n g h).card ≤ n / lcm g h + 1 = gcd(g,h)·n/(g·h) + 1
 
 即冻结语句 `farCount` 中每一项 `C n g h − gcd·n/(gh)` 的**上界为 1**（不是 o(n)）。
 下界 `C ≥ n/lcm − O(1)`（CRT 构造）尚未完成。
+
+### 13.1 farCount 的确切形式（B13Defs.lean:164）
+
+```
+farCount n = ∑ i ∈ X n, ∑ j ∈ longLow n,
+  if lowKept ∧ gcd(g,h) ∣ n ∧ ¬(g*h ≤ narrowProduct) then
+    (if diagonal then 0
+     else if g ≤ n^(217/512) then 0
+          else (C n g h : ℂ) - (gcd(g,h)*n/(g*h) : ℂ))
+  else 0
+```
+
+即 `farCount` 的被加项**恰好**是 `C n g h − gcd·n/(g·h)`，而 §13 的
+`C_sub_main_le_one` 给出 `(C − gcd·n/(gh) : ℝ) ≤ 1`；又 `gcd·n/(gh) ≥ 0`，
+故被加项实部有上界 1、下界 `−gcd·n/(gh)`。上界 1 是 `O(1)` 而非 `o(n)`，
+所以 `farCount` 的 o(n) 估计需要把这些 O(1) 项求和后**按权重相消**——这是
+`farCount` 部分真正的分析内容（不是计数问题）。CRT 下界 `C ≥ n/lcm − O(1)`
+对当前上界估计不是必需，保留为 WIP（`B13_COUNT_LOWER_WIP.lean`，未编译通过）。
