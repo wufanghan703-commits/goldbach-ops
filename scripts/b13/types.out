@@ -1,0 +1,78 @@
+﻿B13.E : ℝ → ℂ
+B13.S : ℕ → (ℕ → ℝ) → ℝ → ℂ
+B13.Q : ℕ → ℕ
+B13.Q₁ : ℕ → ℕ
+B13.H : ℕ → ℕ
+B13.wideArcs : ℕ → Set ℝ
+B13.Λ : ArithmeticFunction ℝ
+B13.μ : ℕ → ℝ
+B13.U : ℕ → ℕ
+B13.B₁ : ℕ → ℕ
+B13.B₂ : ℕ → ℕ
+B13.B₃ : ℕ → ℕ
+B13.τ₁ : ℕ → ℕ → ℝ
+B13.τ₃ : ℕ → ℕ → ℝ
+B13.Jdeep : ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℂ
+B13.M : ArithmeticFunction ℝ
+B13.PL : ℕ → ℕ
+B13.PR : ℕ → ℕ
+B13.K : ℕ → ℕ
+B13.Lcap : ℕ → ℕ
+B13.split : ℕ → ℕ
+B13.stepCap : ℕ → ℕ
+B13.FPrime : ℕ → ℕ → ℝ
+B13.u : ℕ × ℕ → ℕ
+B13.vl : (_ : ℕ) × ℕ → ℕ
+B13.vh : (_ : ℕ) × ℕ × ℕ → ℕ
+B13.X : ℕ → Finset (ℕ × ℕ)
+B13.Y : ℕ → Finset ((_ : ℕ) × ℕ)
+B13.Z : ℕ → Finset ((_ : ℕ) × ℕ × ℕ)
+B13.geo : ℕ → ℕ → ℕ → ℝ → ℂ
+B13.w : ℕ → ℕ × ℕ → ℂ
+B13.ramp : ℕ → ℤ → ℝ
+B13.symmetric : ℕ → ℕ → ℕ → ℕ → ℝ
+B13.countMain : ℕ → ℕ → ℕ → ℕ → ℝ
+B13.integral : ℕ → ℕ → ℕ → ℕ → ℂ
+B13.lowExteriorWindow : ℕ → ℕ → ℕ → ℂ
+B13.inverseRamp : ℕ → ℕ → ℕ → ℝ
+B13.expandedCap : ℕ → ℕ
+B13.productCap : ℕ → ℕ
+B13.originalInside : ℕ → ℕ → ℕ → Prop
+B13.moved : ℕ → ℕ → ℕ → Prop
+B13.extended : ℕ → ℕ
+B13.modulusLow : ℕ → ℕ
+B13.modulusMiddle : ℕ → ℕ
+B13.modulusWider : ℕ → ℕ
+B13.widerProduct : ℕ → ℕ
+B13.belowTarget : ℕ → ℕ → Prop
+B13.between : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ → ℕ → Prop
+B13.largeSquares : ℕ → Finset ℕ
+B13.squareFree : ℕ → ℕ → Prop
+B13.keepLow : ℕ → ℕ → ℕ → Prop
+B13.keepHigh : ℕ → ℕ → ℕ → Prop
+B13.keepSquare : (ℕ → ℕ → ℕ → Prop) → ℕ → ℕ → ℕ → Prop
+B13.inside : (ℕ → ℕ → ℕ → Prop) → ℕ → ℕ → ℕ → Prop
+B13.insideDecision : (keep : ℕ → ℕ → ℕ → Prop) → (n u v : ℕ) → Decidable (B13.originalInside n u v ∧ keep n u v)
+B13.outside : ℕ → ℕ → ℕ → Prop
+B13.longLow : ℕ → Finset ((_ : ℕ) × ℕ)
+B13.keepLowSquare : ℕ → ℕ → ℕ → Prop
+B13.narrowProduct : ℕ → ℕ
+B13.near : ℕ → ℕ × ℕ → ℕ → Prop
+B13.lowKept : ℕ → ℕ → ℕ → Prop
+B13.insideLow : ℕ → ℂ
+B13.longHigh : ℕ → Finset ((_ : ℕ) × ℕ × ℕ)
+B13.insideHigh : ℕ → ℂ
+B13.targetCut : ℕ → ℕ
+@B13.clipTarget : {α : Type} → ℕ → Finset α → (α → ℕ) → Finset α
+@B13.clipSquare : {α : Type} → ℕ → Finset α → (α → ℕ) → Finset α
+B13.outsideLow : ℕ → ℂ
+B13.outsideHigh : ℕ → ℂ
+B13.reverseExtra : ℕ → ℕ → ℕ → ℕ → Prop
+B13.reverseCorrection : ℕ → ℂ
+B13.edge : ℕ → ℕ
+B13.C : ℕ → ℕ → ℕ → ℕ
+B13.diagonal : ℕ → ℕ → ℕ → Prop
+B13.farCount : ℕ → ℂ
+B13.residual : ℕ → ℂ
+B13.energy : ℕ → ℝ
+B13.mean : ℕ → ℕ → ℝ

@@ -1,0 +1,139 @@
+# B13 冻结语句分解：`L-goldbach-b13-residual-point-concentration`
+
+生成: 2026-12-02 01:34；任务 id `L-goldbach-b13-residual-point-concentration`（143 分，role lemma，track signed-factor-windows）；冻结语句 10,611 字符。
+
+## 1. 机器核对的状态
+
+- `b13/B13Defs.lean`（78 个顶层定义 + `target` + 两条平凡引理）在 Lean 4.36.0 + Mathlib 下编译通过：`lake build Conjectures.Goldbach.B13Defs` exit=0（216.8 s，18251 jobs）；类型清单由 `#check @B13.*` 导出（75/78）。
+- 已证：`energy_nonneg : 0 ≤ energy n`、`mean_nonneg : 0 ≤ mean n H`。
+
+## 2. 定义表（按出现顺序，含依赖）
+
+| # | 名称 | 类型 | 依赖 |
+|---|------|------|------|
+| 1 | `E` | `?` | — |
+| 2 | `S` | `ℕ → (ℕ → ℝ) → ℝ → ℂ` | E |
+| 3 | `Q` | `ℕ → ℕ` | — |
+| 4 | `Q₁` | `ℕ → ℕ` | — |
+| 5 | `H` | `ℕ → ℕ` | Q, Q₁ |
+| 6 | `wideArcs` | `ℕ → Set ℝ` | Q₁, H |
+| 7 | `Λ` | `ArithmeticFunction ℝ` | — |
+| 8 | `μ` | `ℕ → ℝ` | — |
+| 9 | `U` | `ℕ → ℕ` | — |
+| 10 | `B₁` | `ℕ → ℕ` | — |
+| 11 | `B₂` | `ℕ → ℕ` | — |
+| 12 | `B₃` | `ℕ → ℕ` | — |
+| 13 | `τ₁` | `ℕ → ℕ → ℝ` | Λ, μ, U, B₁ |
+| 14 | `τ₃` | `ℕ → ℕ → ℝ` | Λ, μ, U, B₂, B₃ |
+| 15 | `Jdeep` | `ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℂ` | E, S, wideArcs |
+| 16 | `M` | `ArithmeticFunction ℝ` | — |
+| 17 | `PL` | `ℕ → ℕ` | — |
+| 18 | `PR` | `ℕ → ℕ` | — |
+| 19 | `K` | `ℕ → ℕ` | — |
+| 20 | `Lcap` | `ℕ → ℕ` | — |
+| 21 | `split` | `ℕ → ℕ` | — |
+| 22 | `stepCap` | `ℕ → ℕ` | U |
+| 23 | `FPrime` | `ℕ → ℕ → ℝ` | Λ, M |
+| 24 | `u` | `ℕ × ℕ → ℕ` | — |
+| 25 | `vl` | `(_ : ℕ) × ℕ → ℕ` | — |
+| 26 | `vh` | `(_ : ℕ) × ℕ × ℕ → ℕ` | — |
+| 27 | `X` | `ℕ → Finset (ℕ × ℕ)` | U, B₁, Lcap, u |
+| 28 | `Y` | `ℕ → Finset ((_ : ℕ) × ℕ)` | U, K |
+| 29 | `Z` | `ℕ → Finset ((_ : ℕ) × ℕ × ℕ)` | U, B₂, K, split, vh |
+| 30 | `geo` | `ℕ → ℕ → ℕ → ℝ → ℂ` | E |
+| 31 | `w` | `ℕ → ℕ × ℕ → ℂ` | μ, U, PL, FPrime |
+| 32 | `ramp` | `ℕ → ℤ → ℝ` | — |
+| 33 | `symmetric` | `ℕ → ℕ → ℕ → ℕ → ℝ` | u, ramp |
+| 34 | `countMain` | `ℕ → ℕ → ℕ → ℕ → ℝ` | u |
+| 35 | `integral` | `ℕ → ℕ → ℕ → ℕ → ℂ` | E, wideArcs, geo, symmetric, countMain |
+| 36 | `lowExteriorWindow` | `ℕ → ℕ → ℕ → ℂ` | E, wideArcs, geo, symmetric |
+| 37 | `inverseRamp` | `ℕ → ℕ → ℕ → ℝ` | u, ramp |
+| 38 | `expandedCap` | `ℕ → ℕ` | — |
+| 39 | `productCap` | `ℕ → ℕ` | — |
+| 40 | `originalInside` | `ℕ → ℕ → ℕ → Prop` | stepCap, u, productCap |
+| 41 | `moved` | `ℕ → ℕ → ℕ → Prop` | u |
+| 42 | `extended` | `ℕ → ℕ` | — |
+| 43 | `modulusLow` | `ℕ → ℕ` | — |
+| 44 | `modulusMiddle` | `ℕ → ℕ` | — |
+| 45 | `modulusWider` | `ℕ → ℕ` | — |
+| 46 | `widerProduct` | `ℕ → ℕ` | — |
+| 47 | `belowTarget` | `ℕ → ℕ → Prop` | — |
+| 48 | `between` | `(ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ → ℕ → Prop` | u, extended, widerProduct |
+| 49 | `largeSquares` | `ℕ → Finset ℕ` | — |
+| 50 | `squareFree` | `ℕ → ℕ → Prop` | largeSquares |
+| 51 | `keepLow` | `ℕ → ℕ → ℕ → Prop` | u, moved, modulusLow, modulusMiddle, modulusWider, belowTarget, between |
+| 52 | `keepHigh` | `ℕ → ℕ → ℕ → Prop` | u, moved, modulusLow, modulusMiddle, modulusWider, belowTarget, between |
+| 53 | `keepSquare` | `(ℕ → ℕ → ℕ → Prop) → ℕ → ℕ → ℕ → Prop` | u, squareFree |
+| 54 | `inside` | `(ℕ → ℕ → ℕ → Prop) → ℕ → ℕ → ℕ → Prop` | u, originalInside |
+| 55 | `insideDecision` | `(keep : ℕ → ℕ → ℕ → Prop) → (n u v : ℕ) → Decidable (B13.originalInside n u v ∧ keep n u v)` | u, originalInside |
+| 56 | `outside` | `ℕ → ℕ → ℕ → Prop` | stepCap, u, expandedCap |
+| 57 | `longLow` | `ℕ → Finset ((_ : ℕ) × ℕ)` | stepCap, vl, Y |
+| 58 | `keepLowSquare` | `ℕ → ℕ → ℕ → Prop` | u, squareFree, keepLow |
+| 59 | `narrowProduct` | `ℕ → ℕ` | — |
+| 60 | `near` | `ℕ → ℕ × ℕ → ℕ → Prop` | u, extended, modulusWider, narrowProduct |
+| 61 | `lowKept` | `ℕ → ℕ → ℕ → Prop` | expandedCap, originalInside, squareFree, keepLow |
+| 62 | `insideLow` | `ℕ → ℂ` | Λ, μ, u, vl, X, w, symmetric, inverseRamp, longLow, near, lowKept |
+| 63 | `longHigh` | `ℕ → Finset ((_ : ℕ) × ℕ × ℕ)` | stepCap, vh, Z |
+| 64 | `insideHigh` | `ℕ → ℂ` | μ, PR, K, FPrime, u, vh, X, w, symmetric, expandedCap, keepHigh, keepSquare, inside, insideDecision, longHigh |
+| 65 | `targetCut` | `ℕ → ℕ` | — |
+| 66 | `clipTarget` | `?` | targetCut |
+| 67 | `clipSquare` | `?` | squareFree |
+| 68 | `outsideLow` | `ℕ → ℂ` | Λ, μ, stepCap, u, vl, X, w, lowExteriorWindow, expandedCap, longLow, targetCut, clipTarget, clipSquare |
+| 69 | `outsideHigh` | `ℕ → ℂ` | μ, PR, K, FPrime, u, vh, X, w, integral, outside, longHigh, clipTarget, clipSquare |
+| 70 | `reverseExtra` | `ℕ → ℕ → ℕ → ℕ → Prop` | extended, modulusWider, narrowProduct |
+| 71 | `reverseCorrection` | `ℕ → ℂ` | Λ, μ, u, vl, X, w, inverseRamp, longLow, lowKept, reverseExtra |
+| 72 | `edge` | `ℕ → ℕ` | — |
+| 73 | `C` | `ℕ → ℕ → ℕ → ℕ` | edge |
+| 74 | `diagonal` | `ℕ → ℕ → ℕ → Prop` | — |
+| 75 | `farCount` | `ℕ → ℂ` | Λ, μ, u, vl, X, w, longLow, narrowProduct, lowKept, C, diagonal |
+| 76 | `residual` | `ℕ → ℂ` | insideHigh, outsideLow, outsideHigh, farCount |
+| 77 | `energy` | `ℕ → ℝ` | residual |
+| 78 | `mean` | `ℕ → ℕ → ℝ` | H, energy |
+
+## 3. 目标
+
+```lean
+residual n = (farCount n + insideHigh n) + (outsideLow n + outsideHigh n)
+energy n   = (‖residual n‖ / n)^2
+mean n H   = (∑ j ∈ range (H+1), energy (n+2*j)) / (H+1)
+target     : ∀ e : ℝ, 0 < e → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n → energy n ≤ mean n n.sqrt + e
+```
+
+## 4. 子目标
+
+| 子目标 | 内容 | 状态 |
+|--------|------|------|
+| S0 | 定义与目标形式化（78 defs + target） | 已完成（编译通过） |
+| S1 | `residual` 加法拆分恒等式 | 可做（rfl/unfold） |
+| S2 | 三角不等式把 ‖residual‖ 拆成四分量之和 | 可做（norm_add_le） |
+| S3a | `farCount`（远端互素对 − gcd·n/(gh) 主项，含 C/diagonal/217-512 分界） | 研究级 |
+| S3b | `insideHigh`（高侧 τ₃ 双线性型） | 研究级 |
+| S3c | `outsideLow`/`outsideHigh`（补弧/深弧积分：Jdeep、integral、lowExteriorWindow、inverseRamp、reverseCorrection） | 研究级 |
+| S4 | 由分量界推出能量 ≤ 窗口均值 | 研究级 |
+
+## 5. 关键子结构
+
+- 主弧 `wideArcs n`：`Q = (log₂(n+2))²`、`Q₁ = ⌊n^(1/3)⌋`、`H = 256·Q₁·Q`，`|t − a/q| ≤ H n/(q·n)`。
+- Vaughan：`τ₁`/`τ₃` 双线性型 + `Jdeep`；`Λ` = von Mangoldt，`μ` = Möbius（实数化）。
+- 点集与参数：`X n : Finset (ℕ×ℕ)`、`Y n`、`Z n`，配 `u`/`vl`/`vh`，`clipTarget`/`clipSquare` 截断，`w` 权重，`geo`、`ramp`/`inverseRamp`，`lowExteriorWindow`，`integral n u v K`。
+- 计数：`symmetric`、`countMain`、`C n g h`（`edge = ⌊n^(63/64)⌋` 以上可除对数）、`diagonal`（|g−h| ≤ n^(2/5)）、`farCount` 的 n^(217/512) 分界。
+- 反演修正：`reverseExtra`/`reverseCorrection`（`g ≤ h`、`g·h ≤ narrowProduct`、`q > n^(1/24)`）。
+
+## 6. 未被 target 引用的定义
+
+依赖图上没有入边（定义出来但 `residual`/`energy`/`mean`/`target` 均未引用）的定义：**`τ₁`, `τ₃`, `Jdeep`, `keepLowSquare`, `insideLow`, `reverseCorrection`, `mean`**。
+
+这很关键：`insideLow` 与 `reverseCorrection`（以及只被它们引用的 `near`/`lowKept`/`inverseRamp`/`longLow` 部分）**不参与最终结论**，`residual` 只需 `farCount + insideHigh + outsideLow + outsideHigh`。也就是说冻结语句比“四个 low/high 分量全算”的完整版略弱一点——长期路线可以先把 `insideLow`/`reverseCorrection` 整块搁置。
+
+## 7. 已验证的分解引理（`artifacts/B13Lemmas.lean`，`lake env lean` exit=0，81 s）
+
+- `B13.residual_def : residual n = (farCount n + insideHigh n) + (outsideLow n + outsideHigh n)`（S1）
+- `B13.norm_residual_le : ‖residual n‖ ≤ ‖farCount n‖ + ‖insideHigh n‖ + ‖outsideLow n‖ + ‖outsideHigh n‖`（S2）
+- `B13.norm_residual_le_of_component_bounds`：四分量各自有界 ⇒ 残差有界（S3 的形式化接口）
+- `B13.energy_le_of_norm_le : ‖residual n‖ ≤ B → energy n ≤ (B/n)^2`
+- `B13.energy_nonneg`、`B13.mean_nonneg`、`B13.mean_zero : mean n 0 = energy n`、`energy_def`、`mean_def`
+
+## 8. 结论
+
+这是二维 Vaughan/Type-II 分解的定量误差控制陈述；S3/S4 为研究级（相当于论文主定理）。本轮把 10,611 字符的不可读冻结语句变成 78 个可单独引用定义 + 可陈述子目标；后续按 S1→S2→S3→S4 增量推进，每步独立可编译。
+
