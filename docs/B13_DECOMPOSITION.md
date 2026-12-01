@@ -223,3 +223,17 @@ farCount n = ∑ i ∈ X n, ∑ j ∈ longLow n,
 所以 `farCount` 的 o(n) 估计需要把这些 O(1) 项求和后**按权重相消**——这是
 `farCount` 部分真正的分析内容（不是计数问题）。CRT 下界 `C ≥ n/lcm − O(1)`
 对当前上界估计不是必需，保留为 WIP（`B13_COUNT_LOWER_WIP.lean`，未编译通过）。
+
+## 14. 分量范数上界（已 Lean 验证）
+
+`artifacts/B13SizeBounds.lean`（import B13Defs，`lake build` exit=0，102.7 s）：
+
+- `B13.norm_ite_zero_le {p} (d : Decidable p) (a : ℂ) : ‖@ite ℂ p d a 0‖ ≤ ‖a‖`
+- `B13.norm_insideHigh_le n : ‖insideHigh n‖ ≤ Σ_{i∈(X n).filter (u i ≤ expandedCap n)} Σ_{j∈(longHigh n).filter (vh j ≤ expandedCap n)}
+  ‖w n i‖ * (|μ j.1| * ‖FPrime (PR n) j.2.2‖) * ‖symmetric n (u i) (vh j) (K n / j.2.2)‖`
+- `B13.norm_outsideHigh_le n`：同样的双和形式，最内层换 `‖integral n (u i) (vh j) (K n / j.2.2)‖`
+
+这些是“三角不等式层”，给出各分量的**规模**上界，但不含任何相消。后续需要：
+(1) 估计 `symmetric`/`integral` 这类核的量级（Fejér 型，通常 ≤ 1 或 ≤ log 因子）；
+(2) 估计求和指标集 `X n`、`longHigh n`、`longLow n` 的基数；
+(3) 真正的解析相消（Vaughan/Type-II），这才是 o(n) 的来源。
