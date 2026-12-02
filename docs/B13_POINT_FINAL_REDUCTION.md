@@ -106,3 +106,17 @@ theorem C_eq_zero_of_two_edge_ge (n g h : ℕ) (hge : n ≤ 2 * edge n) :
 ```
 
 即：只要 `n ≤ 2·edge n`（对一切 `n ≤ 2^64` 成立），冻结语句里的 `C` 恒为 0。已发布 `artifacts/b13/B13EdgeCutoff.lean`。
+
+## 12. 形式化产物：`B13CrtResidue.lean`（2026-12-02 21:40，kernel 已验证）
+
+`lake env lean` exit 0（仅一条 unused-variable 警告）：
+
+```lean
+theorem lcm_dvd_sub {n g h t₁ t₂} (h12 : t₂ ≤ t₁) (hn : t₁ ≤ n) (hn2 : t₂ ≤ n)
+    (hg1 : g ∣ t₁) (hg2 : g ∣ t₂) (hh1 : h ∣ (n - t₁)) (hh2 : h ∣ (n - t₂)) :
+    Nat.lcm g h ∣ (t₁ - t₂)
+
+theorem modEq_lcm ... : t₁ ≡ t₂ [MOD Nat.lcm g h]
+```
+
+即 `C` 的解集是模 `L = lcm(g,h)` 的一个剩余类——这是 n>2^64 区精确计数恒等式的基础。已发布 `artifacts/b13/B13CrtResidue.lean`。
