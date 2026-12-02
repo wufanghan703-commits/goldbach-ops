@@ -39,6 +39,7 @@ lemma count_C_sub_main_le (n g h : ℕ) (hg : 0 < g) (hh : 0 < h)
 | 2e4 | 2.27e5 | 968 |
 | 5e4 | 9.9e5 | 3646 |
 | 1e5 | 3.1e6 | 3554 |
+| 2e5 | 1.0e7 | 12616 |
 
 目标形式：`#{pairs} ≤ n^{1-δ}`（δ>0 任意小即可），或直接对带权和做相消。
 
@@ -55,5 +56,7 @@ lemma farCount_sublinear : ∀ ε > 0, ∃ N, ∀ n ≥ N, Even n → |farCount 
 
 `tools/b13_far_probe.py` 精确计算 `farCount n`（`C` 用 CRT 闭式 + 已验证 300/300 随机对照）。
 目前结果：n=1e4 `651.7 (0.065n)`；n=2e4 `1816.0 (0.091n)`；n=5e4 `9351.1 (0.187n)`；n=1e5 `9440.4 (0.094n)`；
-贡献对子 379 / 968 / 3646 / 3554。比值在 0.06–0.19 之间波动，看不出单调收敛到 0。
+贡献对子 379 / 968 / 3646 / 3554 / 12616；n=2e5 时 `farCount=36546 (0.183n)`。
+比值在 0.06–0.19 之间波动并在 2e5 回到高位，看不出单调收敛到 0。`insideHigh` 的精确探针见 `tools/b13_inside_probe.py`：n=1e5 时 `insideHigh = -19.92`（-2.0e-4 n，65,106 对），
+即**离散部件里 farCount 占绝对主导**，saving 只能来自 `outsideLow + outsideHigh`（外区窗口积分）与它的相消。
 比值缓增，说明 farCount 自身不是 o(n)；真正的 saving 出现在与 `insideHigh/outsideLow/outsideHigh` 合并时。
