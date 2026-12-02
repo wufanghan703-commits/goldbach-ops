@@ -314,3 +314,17 @@ Together with §21 this closes the elementary counting toolkit for the
 displacement: a row present at both `n` and `n+2j` has
 `|C(n+2j,g,h) - C(n,g,h)| ≤ (2j + L)/L + O(1)`, where the class shift costs
 `O(1)` and the window extension `O(j/L)`.
+
+## 25. Matched-row displacement bound (2026-12-02 23:55 CST)
+
+`B13CrtClass.card_displacement_le` (exit 0): for a row present in both windows
+(`r, r' < b`, both offsets in `[a, a+L)`),
+
+```
+|C(n+2j,g,h) - C(n,g,h)| ≤ (2*j)/L + 2
+```
+
+in either direction.  Combined with §23 (`O(j)` rows actually enter/leave, `≤ 2`
+for longLow) and §24, every elementary ingredient of the displacement bound is now
+kernel-checked; what remains is the weighted summation against the analytic
+cancellation (the B13 core).

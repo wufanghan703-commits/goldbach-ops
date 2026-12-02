@@ -44,3 +44,45 @@ theorem card_class_shift_le {L a b r r' : ℕ} (hL : 0 < L)
     omega
 
 end B13CrtClass
+
+/-- Per-row displacement bound for a row present in both windows: if both
+offsets lie in the window `[a,b)`, then the counts at `n` and `n+2j` differ by
+at most `(2*j)/L + 2`. -/
+theorem card_displacement_le {L a b j r r' : ℕ} (hL : 0 < L)
+    (ha : a ≤ r) (hr : r < a + L) (ha' : a ≤ r') (hr' : r' < a + L)
+    (hb : r < b) (hb' : r' < b) :
+    ((Finset.Ico a (b + 2 * j)).filter (fun t => t ≡ r' [MOD L])).card
+        ≤ ((Finset.Ico a b).filter (fun t => t ≡ r [MOD L])).card + (2 * j) / L + 2 ∧
+      ((Finset.Ico a b).filter (fun t => t ≡ r [MOD L])).card
+        ≤ ((Finset.Ico a (b + 2 * j)).filter (fun t => t ≡ r' [MOD L])).card
+            + (2 * j) / L + 2 := by
+  have hsplit : Finset.Ico a b ∪ Finset.Ico b (b + 2 * j) = Finset.Ico a (b + 2 * j) := by
+    ext t
+    simp only [Finset.mem_union, Finset.mem_Ico]
+    omega
+  have hdisj : Disjoint ((Finset.Ico a b).filter (fun t => t ≡ r' [MOD L]))
+      ((Finset.Ico b (b + 2 * j)).filter (fun t => t ≡ r' [MOD L])) := by
+    rw [Finset.disjoint_left]
+    intro x hx hx'
+    simp only [Finset.mem_filter, Finset.mem_Ico] at hx hx'
+    omega
+  have hZ : ((Finset.Ico b (b + 2 * j)).filter (fun t => t ≡ r' [MOD L])).card
+      ≤ (2 * j) / L + 1 := by
+    have := B13CrtCount3.card_filter_modEq_le (L := L) (a := b) (b := b + 2 * j) (r := r') hL
+    simpa [Nat.add_sub_cancel] using this
+  have hX : ((Finset.Ico a b).filter (fun t => t ≡ r' [MOD L])).card
+      ≤ ((Finset.Ico a b).filter (fun t => t ≡ r [MOD L])).card + 1 :=
+    (B13CrtClass.card_class_shift_le hL ha hr ha' hr' hb hb').2
+  have hY : ((Finset.Ico a b).filter (fun t => t ≡ r [MOD L])).card
+      ≤ ((Finset.Ico a (b + 2 * j)).filter (fun t => t ≡ r [MOD L])).card := by
+    apply Finset.card_le_card
+    intro t ht
+    simp only [Finset.mem_filter, Finset.mem_Ico] at ht ⊢
+    exact ⟨⟨ht.1.1, by omega⟩, ht.2⟩
+  have hshift2 : ((Finset.Ico a (b + 2 * j)).filter (fun t => t ≡ r [MOD L])).card
+      ≤ ((Finset.Ico a (b + 2 * j)).filter (fun t => t ≡ r' [MOD L])).card + 1 :=
+    (B13CrtClass.card_class_shift_le hL ha hr ha' hr' (by omega) (by omega)).1
+  constructor
+  · rw [← hsplit, Finset.filter_union, Finset.card_union_of_disjoint hdisj]
+    omega
+  · omega
