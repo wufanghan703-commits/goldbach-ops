@@ -231,3 +231,18 @@ decomposition. The analytic (bilinear Kloosterman) part remains open.
   B13Bridge.statementTarget` — the whole desk target now follows from the single
   remaining estimate
   `∀ e>0, ∃N, ∀n≥N, Even n → ∀ j ≤ √n, ‖frozenResidual n − frozenResidual (n+2j)‖ ≤ e·n`.
+
+## 21. Window-growth brick (2026-12-02 23:15 CST)
+
+`Conjectures/Goldbach/B13CrtWindow.lean` (`lake build` exit 0):
+
+`theorem B13CrtWindow.card_window_add_le {L a b j r : ℕ} (hL : 0 < L) (hab : a ≤ b) :
+  ((Finset.Ico a (b + 2*j)).filter (fun t => t ≡ r [MOD L])).card
+    ≤ ((Finset.Ico a b).filter (fun t => t ≡ r [MOD L])).card + (2*j)/L + 1`
+
+i.e. extending the window `[a,b)` by `2j` on the right adds at most `(2j)/L + 1`
+elements of one residue class. Together with `B13CrtCount3.card_filter_modEq_le`
+this is the elementary half of the displacement bound: for each pair `(g,h)` the
+counts at `n` and `n+2j` differ by `O(j/L + 1)` in the same CRT class. The
+weighted summation over the rows (`(g,h) ∈ X × longLow`) is the remaining
+arithmetic input; the analytic input stays `DisplacementSmall frozenResidual`.
