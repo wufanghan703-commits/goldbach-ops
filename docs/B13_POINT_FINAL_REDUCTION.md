@@ -206,3 +206,16 @@ Consequently `EnergyMeanSmall` (mean <= e) is **not** derivable from `PointConc`
 the two hypotheses of `B13TaskDisplacement.statementTarget_of_displacement`
 (mean smallness and displacement) are independent inputs. A draft bridge
 `pointConc -> energyMeanSmall` was therefore wrong and was deleted.
+
+## 19. Class-count upper bound verified (2026-12-02 23:05 CST)
+
+`artifacts/b13/B13CrtCount3.lean` (Mathlib-only, `lake env lean` exit 0):
+
+    theorem B13CrtCount3.card_filter_modEq_le {L a b r : ℕ} (hL : 0 < L) :
+        ((Finset.Ico a b).filter (fun t => t ≡ r [MOD L])).card ≤ (b - a) / L + 1
+
+Together with `B13CrtTwoSided.card_filter_modEq_eq` this gives, for the single
+residue class mod `L = lcm g h` cut out by `C n g h`,
+`C = (n - 2·edge)/L + O(1)` with explicit control of both the upper and lower
+boundary terms — the arithmetic input for the `n ↦ n + 2j` displacement
+decomposition. The analytic (bilinear Kloosterman) part remains open.
