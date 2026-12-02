@@ -66,3 +66,26 @@
 1. 数值/实验路线到此为止（1e19 以内源项恒零，1e19 以外无法枚举）。
 2. 唯一可行的形式化路线仍是借用 desk 已验收的 `distance` 链把目标等价到 `saving source`（已形式化验证），再证 `saving source`——这需要 n^{−δ} 级的解析相消估计，属于 B13 论文核心。
 3. 可独立推进的形式化子件：`C(n,g,h)` 的等差数列计数引理（CRT 闭式，已在探针中 300/300 校验），可作为提交该题时的辅助引理。
+
+
+## 已验收的 `distance` 链全景（19:40 提取）
+
+`B13ResidualShortWindowConcentration.lean` 里 `B13MeanTransfer.distance` 的 30 步链，
+每步形如 `distance X Y`（即 `saving (X − Y)`），从 `source` 一路推进到 `b13ReducedResidual`：
+
+`source → start`（`distance_source_start`），
+`start → afterOuterProperPower → afterOutsideTargetTrimming → afterShortRight → afterBothShortRight
+→ afterExteriorCommonDivisor → afterRightPrimeProjection → afterPrimeProjection → afterPrimeWiderProducts
+→ afterLowMediumProducts → afterLowMediumAndSmallTargetDivisors → afterMediumOnBothSides
+→ afterSquareStepCut → afterHighWiderAndSquare → afterSharpExteriorCommonCut → afterLowGeometry
+→ afterSymmetricInterior → afterWeilNearRightRamp → afterBothWeilNearRamps → afterBothWeilAndExteriorHalf
+→ afterBothWeilAndExteriorHalfExact → b13ReducedResidual`
+（末步 `after_both_weil_and_exterior_half_exact_distance_reduced`；合成为 `source_residual_distance`）。
+
+`frozenParts` 四个部件正是：
+`innerLowFarLongLeftBulk`（far 部分）、`symmetricHighInterior`（insideHigh）、
+`lowExteriorWithLeftHalfRemoved`（outsideLow）、`highExteriorCentered`（outsideHigh），
+且 `frozen_far/frozen_inside_high/frozen_outside_low/frozen_outside_high : … = frozenParts.k` 均为 `rfl`。
+
+**结论（19:40 全量检索确认）**：没有任何已验收模块对这四个部件本身给出 `saving`；
+链只证明“差的 saving”，因此整个任务等价于 `saving (frozenParts 之和)` = 四件残差的 `o(n)`，即题目本身。
