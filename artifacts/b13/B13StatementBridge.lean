@@ -211,3 +211,35 @@ theorem statementTarget_of_saving_source
 
 end B13Bridge
 
+namespace B13Bridge
+
+/-- Four-part assembly: saving of the four frozen parts gives the task target. -/
+theorem statementTarget_of_frozenParts_savings
+    (h1 : GoldbachB13Reduction.Saving B13WindowDelivery.frozenParts.1)
+    (h2 : GoldbachB13Reduction.Saving B13WindowDelivery.frozenParts.2.1)
+    (h3 : GoldbachB13Reduction.Saving B13WindowDelivery.frozenParts.2.2.1)
+    (h4 : GoldbachB13Reduction.Saving B13WindowDelivery.frozenParts.2.2.2) :
+    statementTarget := by
+  have hadd : ∀ {f g : ℕ → ℂ}, GoldbachB13Reduction.Saving f →
+      GoldbachB13Reduction.Saving g → GoldbachB13Reduction.Saving (f + g) := by
+    intro f g hf hg e he
+    have h2' : 0 < e / 2 := by linarith
+    obtain ⟨Nf, hNf⟩ := hf (e / 2) h2'
+    obtain ⟨Ng, hNg⟩ := hg (e / 2) h2'
+    refine ⟨max Nf Ng, fun n hn hEven => ?_⟩
+    have hnf := hNf n (le_trans (le_max_left _ _) hn) hEven
+    have hng := hNg n (le_trans (le_max_right _ _) hn) hEven
+    calc ‖(f + g) n‖ = ‖f n + g n‖ := rfl
+      _ ≤ ‖f n‖ + ‖g n‖ := norm_add_le _ _
+      _ ≤ e / 2 * (n : ℝ) + e / 2 * (n : ℝ) := add_le_add hnf hng
+      _ = e * (n : ℝ) := by ring
+  have hsum : GoldbachB13Reduction.Saving
+      ((B13WindowDelivery.frozenParts.1 + B13WindowDelivery.frozenParts.2.1) +
+        (B13WindowDelivery.frozenParts.2.2.1 + B13WindowDelivery.frozenParts.2.2.2)) :=
+    hadd (hadd h1 h2) (hadd h3 h4)
+  refine statementTarget_of_saving ?_
+  convert hsum using 2
+  funext n
+  rfl
+
+end B13Bridge

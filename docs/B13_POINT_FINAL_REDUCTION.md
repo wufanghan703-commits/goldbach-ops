@@ -134,3 +134,20 @@ theorem saving_sum4 (ha hb hc hd) : Saving ((a + b) + (c + d))
 用途：把冻结残差四件 `farCount / insideHigh / outsideLow / outsideHigh` 的 `saving`
 （若将来各自证出）两两合并成 `Saving frozenResidual`，再配合 `statementTarget_of_saving`
 直接得到任务目标。已发布 `artifacts/b13/B13SavingAdd.lean`。
+
+## 14. 四件组装定理（2026-12-02 22:05，kernel 已验证）
+
+`B13StatementBridge.lean` 追加，`lake env lean` exit 0（log `b13ridge5.log`）：
+
+```lean
+theorem statementTarget_of_frozenParts_savings
+    (h1 : GoldbachB13Reduction.Saving B13WindowDelivery.frozenParts.1)
+    (h2 : GoldbachB13Reduction.Saving B13WindowDelivery.frozenParts.2.1)
+    (h3 : GoldbachB13Reduction.Saving B13WindowDelivery.frozenParts.2.2.1)
+    (h4 : GoldbachB13Reduction.Saving B13WindowDelivery.frozenParts.2.2.2) :
+    statementTarget
+```
+
+即：只要四个部件（farCount / insideHigh / outsideLow / outsideHigh）各自 `‖·‖ = o(n)`，
+任务即可提交。组装管道至此闭合：四件 saving → `saving_sum4`（或本地 `hadd`）→
+`statementTarget_of_saving` → `statementTarget`。
