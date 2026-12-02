@@ -195,4 +195,19 @@ theorem statementTarget_iff_saving_source :
     statementTarget ↔ B13MeanTransfer.saving B13EarlyTransfer.source :=
   statementTarget_iff_pointConc.trans B13PointTask.task_iff_saving_source
 
+
+
+/-- The whole point-concentration task follows from the single pointwise
+estimate `frozenResidual n = o(n)` (no further mean inputs). -/
+theorem statementTarget_of_saving
+    (h : GoldbachB13Reduction.Saving B13WindowDelivery.frozenResidual) :
+    statementTarget :=
+  statementTarget_iff_pointConc.mpr (GoldbachB13Reduction.pointConc_of_saving h)
+
+/-- Equivalently, from the pointwise estimate for the mixed-integral source. -/
+theorem statementTarget_of_saving_source
+    (h : B13MeanTransfer.saving B13EarlyTransfer.source) : statementTarget :=
+  statementTarget_of_saving (B13PointTask.saving_frozenResidual_of_saving_source h)
+
 end B13Bridge
+
