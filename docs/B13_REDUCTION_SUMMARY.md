@@ -113,3 +113,15 @@ Proof note: obtain on a dependent conjunction reverts the numeric parameter
 (
  turns into an inaccessible pattern variable and later goals report
 "unknown identifier n"); the file uses projections (h.2.2.1.1, …) instead.
+### 6.1 Size of X n
+
+B13XCard.card_Xf_le (Mathlib-only, lake build Conjectures.Goldbach.B13XCard,
+exit 0, 18,253 jobs): for U n ≤ B1 n,
+
+`
+(Xf U B1 Lcap n).card ≤ (B1 n − U n) · (n / (U n + 1))
+`
+
+because  > U n forces  ≤ n/(U n+1). Combined with B13XDrift this reduces
+|X n Δ X (n+2j)| to O((B1 − U) + j·log n) arithmetic (matching the measured
+≈ 6.2 j).
