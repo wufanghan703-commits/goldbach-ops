@@ -1,18 +1,18 @@
+import Conjectures.Goldbach.B13PointReductionAbstract
+import Conjectures.Goldbach.B13ResidualShortWindowConcentration
+
 /-
 Instantiation of the B13 point-concentration reduction on the desk's own
 accepted definitions (main, modules `B13ResidualShortWindowConcentration` and
 `MixedB13ShortEvenMean`): the open point task for `frozenResidual` is
 equivalent to the pointwise saving of the mixed-integral source
 `B13EarlyTransfer.source`.
-
 The two sibling mean statements are used exactly as on the desk:
 `B13MeanTransfer.short_window` (mean at `√n` within `ε` of the mean at `n`)
 and `B13MeanTransfer.dyadic` (the mean at `n` is `o(1)`), both fed with
 `B13WindowDelivery.original_mean : inputBound source` and
 `B13WindowDelivery.frozen_distance : distance source frozenResidual`.
 -/
-import Conjectures.Goldbach.B13PointReductionAbstract
-import Conjectures.Goldbach.B13ResidualShortWindowConcentration
 
 namespace B13PointTask
 

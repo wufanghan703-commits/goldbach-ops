@@ -1,8 +1,9 @@
+import Mathlib
+
 /-
 Closure lemmas for the desk's `saving` predicate (same shape as
 `B13MeanTransfer.saving`), Mathlib-only.
 -/
-import Mathlib
 
 namespace GoldbachB13Saving
 

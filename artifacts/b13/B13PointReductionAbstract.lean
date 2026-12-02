@@ -1,20 +1,17 @@
+import Mathlib
+
 /-
 B13 point-concentration: the elementary half of the reduction.
-
 The frozen B13 point task is, with `g` the frozen residual,
-
   `∀ e > 0, ∃ N, ∀ n ≥ N, Even n → energy g n ≤ mean g n n.sqrt + e`
-
 where `energy g n = (‖g n‖ / n)^2` and `mean` is the average of `energy` over
 the window `[n, n + 2 * n.sqrt]`.  Two facts hold at the level of pure
 algebra, for every residual and every window length:
-
 * `saving g` (i.e. `‖g n‖ = o(n)`) implies the point inequality, because
   the mean is nonnegative;
 * conversely, the point inequality together with the *window mean bound*
   `mean g n n.sqrt = O(1)` (the two accepted sibling tasks) implies
   `saving g`.
-
 So the point task is equivalent to `saving (frozenResidual)`, i.e. to the
 whole open B13 target once the two accepted mean statements are used.  This
 file proves both implications in the abstract; the instantiation on the desk
@@ -22,7 +19,6 @@ definitions is `B13WindowDelivery.frozenResidual` for `g`, with the window
 mean bound supplied by `B13ResidualShortWindowConcentration` and
 `B13ResidualDyadicMeanSquare`.
 -/
-import Mathlib
 
 namespace GoldbachB13Reduction
 

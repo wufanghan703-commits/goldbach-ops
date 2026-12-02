@@ -1,8 +1,9 @@
+import Mathlib
+
 /-
 Counting lemma used by the B13 arithmetic probes: the number of `t` in `[1, n)`
 with `g | t` and `h | (n - t)` is at most `(n - 1) / lcm g h + 1`.
 -/
-import Mathlib
 
 namespace GoldbachB13Crt
 
