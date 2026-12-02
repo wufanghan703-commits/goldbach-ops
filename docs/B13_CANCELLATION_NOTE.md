@@ -123,3 +123,12 @@ theorem saving_congr (hfg : ∀ᶠ n in atTop, f n = g n) (hf : saving f) : savi
 ```
 
 形状与 `B13MeanTransfer.saving` 一致（同名同定义），可直接用于“四部件相加/常数倍/最终相等”的拼装。
+
+
+## 已发布到 desk 讨论区的汇总（2026-12-02 20:25）
+
+https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/7344#discussioncomment-20079293
+
+内容包括：`statementTarget_iff_saving_source` 的验证、30 条 `distance_*` 链的映射、
+`frozenParts := (farCount, insideHigh, outsideLow, outsideHigh)` 的 `rfl` 事实、
+全库无四部件 `saving` 的结论、以及 `farCount/insideHigh` 的精确数值剖面。
