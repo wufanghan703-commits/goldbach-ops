@@ -120,3 +120,17 @@ theorem modEq_lcm ... : t₁ ≡ t₂ [MOD Nat.lcm g h]
 ```
 
 即 `C` 的解集是模 `L = lcm(g,h)` 的一个剩余类——这是 n>2^64 区精确计数恒等式的基础。已发布 `artifacts/b13/B13CrtResidue.lean`。
+
+## 13. `B13SavingAdd.lean`（2026-12-02 21:50，kernel 已验证）
+
+`lake env lean` exit 0（无警告），Mathlib-only，导入 `B13PointReductionAbstract`：
+
+```lean
+theorem saving_add {f g} (hf : Saving f) (hg : Saving g) : Saving (f + g)
+theorem saving_neg {f} (hf : Saving f) : Saving (-f)
+theorem saving_sum4 (ha hb hc hd) : Saving ((a + b) + (c + d))
+```
+
+用途：把冻结残差四件 `farCount / insideHigh / outsideLow / outsideHigh` 的 `saving`
+（若将来各自证出）两两合并成 `Saving frozenResidual`，再配合 `statementTarget_of_saving`
+直接得到任务目标。已发布 `artifacts/b13/B13SavingAdd.lean`。
