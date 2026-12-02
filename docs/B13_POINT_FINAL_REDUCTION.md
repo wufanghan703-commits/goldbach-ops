@@ -42,3 +42,34 @@ desk 自己的 `saving_of_expanded_volume_bound` 也要求形如 `‖f n‖ ≤ 
 - 某个新验收模块给出 `Saving frozenResidual`（或四个部件各自的 `Saving`）；
 - 某个新验收模块给出 `B13MeanTransfer.saving B13EarlyTransfer.source`；
 - 某个新验收模块给出 `‖frozenResidual n‖ ≤ K·n^{767/768}·T^7·log^7`（配合 `saving_of_expanded_volume_bound`）。
+
+## 8. farCount 与已验收模块 volume-gap 引理的结构对比（2026-12-02 21:05 追加）
+
+冻结语句里（`b13/statement.txt`）：
+
+```
+farCount n = Σ i ∈ X n, Σ j ∈ longLow n, w n i * (-(μ j.2)) * Λ j.1
+  * 1{lowKept n (u i) (vl j) ∧ gcd(u i, vl j) ∣ n ∧ ¬(u i*vl j ≤ narrowProduct n)}
+  * (if diagonal n (u i) (vl j) then 0
+     else if u i ≤ ⌊n^(217/512)⌋ then 0
+     else C n (u i) (vl j) - gcd(u i,vl j)*n/(u i * vl j))
+```
+
+已验收模块的 `B13WindowDelivery` 里有同形的“计数−体积”量：`prefixVolumeFamily n I R (fun i => n / leftBilinearStep i) ... gate`，其 saving 由
+`far_inner_filtered_wave_eq_thin_add_volume` + `saving_of_expanded_volume_growth` 给出（`‖·‖ ≤ 917524·n^(767/768)·T⁷·logBudget⁷`）。
+
+但两者的**门控条件不同**：
+
+| | 冻结语句 `farCount` | 模块 `farInnerWeightedVolumeGap` |
+|---|---|---|
+| 频域条件 | `Lcap n < u i`, `u i ≤ n`, `lowKept` | `farInnerFrequencyGate`（`farInnerProductThreshold n < u*v` 且 `gcd ≤ farInnerCommonDivisorBound`）|
+| 乘积条件 | `¬(g*h ≤ narrowProduct n)`，`g ≤ ⌊n^(217/512)⌋` 时置 0 | `thin` 阈值 + `highFarStripProductCap` |
+| 对角排除 | `diagonal n g h := g ≤ h+⌊n^(2/5)⌋ ∧ h ≤ g+⌊n^(2/5)⌋` | 无同名条件 |
+
+结论：不能把 `farCount` 直接套进模块的 `saving` 引理；若要走这条线，必须对这套门控重证一遍 `saving_of_expanded_volume_growth` 的前提（等价于重做模块里数百行的 volume-gap 估计），工作量与从零做相当。
+
+## 9. 数值现状（2026-12-02 21:05）
+
+- `farCount` 精确值：n=10⁵ → 0.094n；2·10⁵ → 0.183n；5·10⁵ → 0.320n；10⁶ → 0.446n（`pairs` 依次 1.4e8、5.5e8、3.4e9、1.4e8? 以日志为准）。
+- `n=10⁷` 探测进行中：`|X|=9,034,741`、`|longLow|=614`、`pairs=5,547,330,974`（纯 Python 逐对，预计约 40 分钟）。
+- 解释：四件之间必须大幅相消；残余是否 o(n) 取决于跨 (g,h) 的加权体积差抵消，这正是 desk 未解决的核心。
