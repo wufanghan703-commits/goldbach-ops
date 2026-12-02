@@ -97,3 +97,19 @@ Consequently:
 * the lease is kept, the reduction above is repeatable and kernel-verified;
 * if (★) is ever proved elsewhere, `statementTarget_of_displacement_only`
   finishes the task in one line.
+
+## 6. Row-set drift (new, verified)
+
+B13XDrift.lean (Mathlib-only, lake build Conjectures.Goldbach.B13XDrift, exit 0,
+18,251 jobs) formalises the drift measured numerically in §4:
+
+* InX_drift_left — every row of X n either stays in X (n+2j) or falls below a
+  new lower bound:  ≤ U (n+2j) or *b ≤ Lcap (n+2j);
+* InX_drift_right — every row of X (n+2j) either was in X n or sits above an
+  old upper bound:  > B1 n or *b > n;
+* mem_Xf_iff — the predicate spelling agrees with the Finset definition.
+
+Proof note: obtain on a dependent conjunction reverts the numeric parameter
+(
+ turns into an inaccessible pattern variable and later goals report
+"unknown identifier n"); the file uses projections (h.2.2.1.1, …) instead.
