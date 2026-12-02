@@ -64,3 +64,8 @@ lake env lean Conjectures\Goldbach\B13WeightDrift3.lean
 
 形式化侧已把整题压缩成一条显式估计；剩余部分是 B13 论文核心的等价问题，
 不是工程量问题。任何 ACCEPT 都需要新的解析输入。
+
+## 7. 语句一致性核对（2026-12-03）
+
+`B13Bridge.statementTarget` 与领取回执里的冻结语句逐字一致（双方去空白后均为 9,579 字符，
+比对脚本 `b13/check_statement.py`）：这是提交前的硬性要求，避免 statement mismatch。
