@@ -165,3 +165,32 @@ theorem statementTarget_of_frozenParts_savings
 因此 `farCount = -(2·edge+1)·T + R`，其中 `R = Σ w·mh·(frac B - frac A)`，只有平凡界
 `|R| ≤ Σ|w·mh|`。T 有界则首项 o(n)，但 R 需要逐对相消——这是真正的算术内容，
 不是计数技术问题。详见 `docs/B13_FARCOUNT_BOUND.md`（已更正，含合成 edge 数值验证）。
+
+## 17. Verified end-to-end assembly (2026-12-02 22:30 CST)
+
+`artifacts/b13/B13TaskDisplacement.lean` (module `Conjectures.Goldbach.B13TaskDisplacement`,
+`lake build` green, 18,275 jobs) proves, for the frozen desk statement `B13Bridge.statementTarget`:
+
+    theorem statementTarget_of_displacement
+        (hmean : GoldbachB13Energy.EnergyMeanSmall B13WindowDelivery.frozenResidual)
+        (hdisp : GoldbachB13Energy.DisplacementSmall B13WindowDelivery.frozenResidual) :
+        B13Bridge.statementTarget
+
+where
+
+    EnergyMeanSmall f := forall e > 0, exists N, forall n >= N, Even n -> meanf f n n.sqrt <= e
+    DisplacementSmall f := forall e > 0, exists N, forall n >= N, Even n ->
+        forall j <= n.sqrt, norm (f n - f (n + 2*j)) <= e * n
+
+The assembly is: `DisplacementSmall` + `EnergyMeanSmall` => `saving frozenResidual`
+(`GoldbachB13Energy.saving_of_energy_mean_of_displacement`, Mathlib-only, verified),
+then `saving frozenResidual` => `saving source` using the accepted
+`B13WindowDelivery.frozen_distance : distance source frozenResidual` plus the verified
+closure lemma `GoldbachB13Saving.saving_add`, finally
+`B13Bridge.statementTarget_of_saving_source`.
+
+So the *entire* residual content of the 10,611-character b13 task is the single
+arithmetic estimate `DisplacementSmall frozenResidual` (with the mean side, which follows
+from the accepted short-window/dyadic means only under the missing `inputBound` for the
+frozen residual). The estimates are not proved; this file only fixes the interface and
+machine-checks the reduction.
