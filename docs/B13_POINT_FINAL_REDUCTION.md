@@ -151,3 +151,10 @@ theorem statementTarget_of_frozenParts_savings
 即：只要四个部件（farCount / insideHigh / outsideLow / outsideHigh）各自 `‖·‖ = o(n)`，
 任务即可提交。组装管道至此闭合：四件 saving → `saving_sum4`（或本地 `hadd`）→
 `statementTarget_of_saving` → `statementTarget`。
+
+## 15. `farCount` in the nondegenerate range（2026-12-02 22:20）
+
+见 `docs/B13_FARCOUNT_BOUND.md`：n > 2^64 时 `C - M = -2·edge/L + O(1/L)`，
+故 `|farCount| ≤ (2·edge+1)·V`，而 `V = Σ|w·mh|/L ≤ log·log³·polylog = O(log^5 n)`，
+即 **`farCount = O(n^(63/64) log^5 n) = o(n)`**。数值用合成 edge（n/8）验证了 (★)。
+其余三件仍带 `n/L` 主项，正是需要 B13 论文级相消的部分。
