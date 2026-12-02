@@ -255,3 +255,11 @@ farCount n = ∑ i ∈ X n, ∑ j ∈ longLow n,
 
 `docs/B13_SCALE_WIP.lean` 记录指标集基数界（`#(X n) ≤ (B₁ n+1)(n+1)` 等）尝试，
 因 `Finset.mem_Ioc` 细节暂未编译通过，保留为 WIP。
+
+## §17 B13Scale2 通过（2026-12-02 12:17）
+
+- rtifacts/B13Scale2.lean：B13.card_Y_le (n) : #(Y n) ≤ (K n + 1) * (U n + 1)、B13.card_Z_le (n) : #(Z n) ≤ (U n + 1) * ((split n + 1) * (n + 1))。
+- 坑：Finset.sum_const + 
+smul_eq_mul 后目标里出现 ↑(#s) * b = #s * b（Nat→Nat 的 Nat.cast 未被消去），补 Nat.cast_id 即通过。两处都是这个修法。
+- 验证：lake build Conjectures.Goldbach.B13Scale2 → exit=0，18255 jobs，"Build completed successfully"（12:17，35 s 重放）。
+- 至此 b13 侧共 **15 个 kernel 通过的模块**；池中 b13 仍是唯一在手的租约（357 分、4 claims）。
