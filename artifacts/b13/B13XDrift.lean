@@ -70,5 +70,25 @@ theorem InX_drift_right {U B1 Lcap : ℕ → ℕ} (hU : Monotone U) (hB1 : Monot
   refine Or.inl ⟨lt_of_le_of_lt (hU (by omega)) hUa, le_of_not_gt h1,
     ⟨hb1, le_of_not_gt (fun hb => h2 (lt_of_lt_of_le hb (Nat.le_mul_of_pos_left i.2 (by omega))))⟩,
     ⟨lt_of_le_of_lt (hL (by omega)) hLc, le_of_not_gt h2⟩⟩
+/-- Raising the lower bound `U` shrinks the row set. -/
+theorem Xf_mono_U {U₁ U₂ B1 Lcap : ℕ → ℕ} (hU : ∀ n, U₁ n ≤ U₂ n) (n : ℕ) :
+    Xf U₂ B1 Lcap n ⊆ Xf U₁ B1 Lcap n := by
+  intro i hi
+  rw [mem_Xf_iff] at hi ⊢
+  exact ⟨lt_of_le_of_lt (hU n) hi.1, hi.2.1, hi.2.2.1, hi.2.2.2⟩
+
+/-- Raising the upper bound `B1` enlarges the row set. -/
+theorem Xf_mono_B1 {U B₁ B₂ Lcap : ℕ → ℕ} (hB : ∀ n, B₁ n ≤ B₂ n) (n : ℕ) :
+    Xf U B₁ Lcap n ⊆ Xf U B₂ Lcap n := by
+  intro i hi
+  rw [mem_Xf_iff] at hi ⊢
+  exact ⟨hi.1, le_trans hi.2.1 (hB n), hi.2.2.1, hi.2.2.2⟩
+
+/-- Lowering the product cutoff `Lcap` enlarges the row set. -/
+theorem Xf_mono_Lcap {U B1 L₁ L₂ : ℕ → ℕ} (hL : ∀ n, L₁ n ≤ L₂ n) (n : ℕ) :
+    Xf U B1 L₂ n ⊆ Xf U B1 L₁ n := by
+  intro i hi
+  rw [mem_Xf_iff] at hi ⊢
+  exact ⟨hi.1, hi.2.1, hi.2.2.1, ⟨lt_of_le_of_lt (hL n) hi.2.2.2.1, hi.2.2.2.2⟩⟩
 
 end B13XDrift
