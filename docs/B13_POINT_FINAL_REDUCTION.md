@@ -219,3 +219,15 @@ residue class mod `L = lcm g h` cut out by `C n g h`,
 `C = (n - 2·edge)/L + O(1)` with explicit control of both the upper and lower
 boundary terms — the arithmetic input for the `n ↦ n + 2j` displacement
 decomposition. The analytic (bilinear Kloosterman) part remains open.
+
+## 20. Single-hypothesis final form (2026-12-02 23:20 CST)
+
+`Conjectures/Goldbach/B13TaskDisplacement.lean` (package build exit 0):
+
+* `energyMeanSmall_frozenResidual : GoldbachB13Energy.EnergyMeanSmall B13WindowDelivery.frozenResidual`
+  — discharged from the two accepted desk mean theorems (`B13MeanTransfer.short_window`
+  and `B13MeanTransfer.dyadic`, both with `e/2`), so this hypothesis is no longer open;
+* `statementTarget_of_displacement_only (hdisp : DisplacementSmall frozenResidual) :
+  B13Bridge.statementTarget` — the whole desk target now follows from the single
+  remaining estimate
+  `∀ e>0, ∃N, ∀n≥N, Even n → ∀ j ≤ √n, ‖frozenResidual n − frozenResidual (n+2j)‖ ≤ e·n`.

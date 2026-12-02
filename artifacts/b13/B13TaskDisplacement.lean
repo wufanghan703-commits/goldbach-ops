@@ -39,3 +39,34 @@ theorem statementTarget_of_displacement
       (GoldbachB13Energy.saving_of_energy_mean_of_displacement hmean hdisp))
 
 end B13TaskDisplacement
+
+lemma energy_mean_eq_desk (n H : ℕ) :
+    GoldbachB13Energy.meanf B13WindowDelivery.frozenResidual n H =
+      B13MeanTransfer.mean B13WindowDelivery.frozenResidual n H := by
+  unfold GoldbachB13Energy.meanf GoldbachB13Energy.energyf B13MeanTransfer.mean B13MeanTransfer.energy
+  push_cast
+  rfl
+
+/-- The window mean of the frozen residual is small, using the two accepted
+mean theorems of the desk (short_window and dyadic). -/
+theorem energyMeanSmall_frozenResidual :
+    GoldbachB13Energy.EnergyMeanSmall B13WindowDelivery.frozenResidual := by
+  intro e he
+  have hh : (0:ℝ) < e / 2 := half_pos he
+  obtain ⟨N1, hN1⟩ :=
+    B13MeanTransfer.short_window B13WindowDelivery.original_mean B13WindowDelivery.frozen_distance (e / 2) hh
+  obtain ⟨N2, hN2⟩ :=
+    B13MeanTransfer.dyadic B13WindowDelivery.original_mean B13WindowDelivery.frozen_distance (e / 2) hh
+  refine ⟨max N1 N2, ?_⟩
+  intro n hn hEven
+  rw [energy_mean_eq_desk]
+  have h1 := hN1 n (le_trans (le_max_left _ _) hn) hEven
+  have h2 := hN2 n (le_trans (le_max_right _ _) hn) hEven
+  linarith [h1, h2]
+
+/-- Final conditional form: a single remaining estimate (the displacement of
+the frozen residual) implies the whole desk target. -/
+theorem statementTarget_of_displacement_only
+    (hdisp : GoldbachB13Energy.DisplacementSmall B13WindowDelivery.frozenResidual) :
+    B13Bridge.statementTarget :=
+  B13TaskDisplacement.statementTarget_of_displacement energyMeanSmall_frozenResidual hdisp
