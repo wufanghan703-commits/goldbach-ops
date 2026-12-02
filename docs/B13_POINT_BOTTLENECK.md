@@ -125,3 +125,5 @@ findings were posted to discussion #7344
 The remaining gate is the pointwise saving of B13EarlyTransfer.source (DFI-type
 Kloosterman fractional sums), not bookkeeping.
 
+
+Axiom check (2026-12-02 16:05): `#print axioms B13PointTask.task_iff_saving_source` -> `[propext, Classical.choice, Quot.sound]`.
