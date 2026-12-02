@@ -273,3 +273,30 @@ matching/cancellation argument over the changing row set.  This is exactly the
 gap the discussion thread #7344 describes as "genuine bilinear oscillation" plus
 "rows entering/leaving"; the elementary counting bricks only control rows that
 are present at both ends.
+
+## 23. Row-set drift is linear in j (2026-12-02 23:30 CST)
+
+`tools/b13_rowdiff_probe.py` measures, for `n` and `n' = n + 2j`, the cardinality
+of the symmetric differences of the two index sets (exact interval bookkeeping per
+`a`, hence no sampling error):
+
+| n | j | |X n| | |X n'| | |X ΔX'| | |longLow n| | |longLow Δ| |
+|---|---|---|---|---|---|---|---|
+| 10^5 | 1 | 193,897 | 193,902 | 5 | 52 | 0 |
+| 10^5 | 316 | 193,897 | 195,124 | 1,227 | 52 | 2 |
+| 10^6 | 1 | 2,527,090 | 2,527,092 | 2 | 189 | 0 |
+| 10^6 | 1000 | 2,527,090 | 2,532,144 | 5,054 | 189 | 0 |
+| 10^7 | 1 | 31,114,311 | 31,114,315 | 4 | 614 | 0 |
+| 10^7 | 3162 | 31,114,311 | 31,133,982 | 19,671 | 614 | 2 |
+
+Two clean facts:
+
+* `|X n Δ X (n+2j)| ≈ 6.2·j` (linear in `j`, independent of `n` up to the small
+  `log(B1/U)` factor), i.e. the unmatched rows are `O(j)`, a `o(|X|)` fraction;
+* `|longLow n Δ longLow (n+2j)| ≤ 2`: only boundary rows at `b = K n` and rows hit
+  by the divisibility change `b ∣ n` vs `b ∣ n+2j` can differ.
+
+So the "rows entering/leaving" obstruction is quantitatively small (`O(j)` of
+them); the hard part is the per-row `C` difference of the *matched* rows, which is
+controlled by §21's `card_window_add_le` (`O(j/L + 1)` per row) but whose weighted
+sum is the same analytic object as `farCount` itself.
