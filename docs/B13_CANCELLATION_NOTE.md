@@ -89,3 +89,18 @@
 
 **结论（19:40 全量检索确认）**：没有任何已验收模块对这四个部件本身给出 `saving`；
 链只证明“差的 saving”，因此整个任务等价于 `saving (frozenParts 之和)` = 四件残差的 `o(n)`，即题目本身。
+
+
+## 形式化进展：CRT 计数上界引理（19:55，已验证）
+
+`artifacts/b13/B13CrtCount.lean`（Mathlib-only，`lake env lean` exit 0）：
+
+```lean
+theorem card_filter_dvd_le (n g h : ℕ) (hg : 0 < g) (hh : 0 < h) :
+    ((Finset.Ico 1 n).filter (fun t => g ∣ t ∧ h ∣ (n - t))).card
+      ≤ (n - 1) / Nat.lcm g h + 1
+```
+
+证明思路：任取解 `m`（最小解），两解之差同时被 `g`、`h` 整除故被 `lcm g h` 整除；
+映射 `t ↦ (t − m) / lcm` 在解集上单射，像是 `range ((n−1)/lcm + 1)` 的子集。
+这给出了 `farCount` 中 `C(n,g,h)` 的上界 `≤ (n−1)/lcm(g,h) + 1`，是计数路线的第一块形式化引理。
