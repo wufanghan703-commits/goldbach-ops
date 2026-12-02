@@ -104,3 +104,22 @@ theorem card_filter_dvd_le (n g h : ℕ) (hg : 0 < g) (hh : 0 < h) :
 证明思路：任取解 `m`（最小解），两解之差同时被 `g`、`h` 整除故被 `lcm g h` 整除；
 映射 `t ↦ (t − m) / lcm` 在解集上单射，像是 `range ((n−1)/lcm + 1)` 的子集。
 这给出了 `farCount` 中 `C(n,g,h)` 的上界 `≤ (n−1)/lcm(g,h) + 1`，是计数路线的第一块形式化引理。
+
+
+## 形式化进展 2：saving 闭包引理（20:00，已验证）
+
+`artifacts/b13/B13SavingClosure.lean`（Mathlib-only，`lake env lean` exit 0）：
+
+```lean
+def saving (f : ℕ → ℂ) : Prop :=
+  ∀ δ : ℝ, 0 < δ → ∃ T : ℕ, ∀ n : ℕ, T ≤ n → Even n → ‖f n‖ ≤ δ * (n : ℝ)
+
+theorem saving_zero : saving (fun _ => 0)
+theorem saving_neg (hf : saving f) : saving (fun n => -f n)
+theorem saving_add (hf : saving f) (hg : saving g) : saving (fun n => f n + g n)
+theorem saving_sub (hf : saving f) (hg : saving g) : saving (fun n => f n - g n)
+theorem saving_smul (c : ℝ) (hf : saving f) : saving (fun n => (c : ℂ) * f n)
+theorem saving_congr (hfg : ∀ᶠ n in atTop, f n = g n) (hf : saving f) : saving g
+```
+
+形状与 `B13MeanTransfer.saving` 一致（同名同定义），可直接用于“四部件相加/常数倍/最终相等”的拼装。
