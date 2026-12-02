@@ -194,3 +194,15 @@ arithmetic estimate `DisplacementSmall frozenResidual` (with the mean side, whic
 from the accepted short-window/dyadic means only under the missing `inputBound` for the
 frozen residual). The estimates are not proved; this file only fixes the interface and
 machine-checks the reduction.
+
+## 18. Interface caveat found (2026-12-02 22:45 CST)
+
+The abstract `GoldbachB13Reduction.PointConc g` is the desk's own form
+
+    forall e > 0, exists N, forall n >= N, Even n -> energyf g n <= meanf g n n.sqrt + e
+
+i.e. *the point value is at most the window mean plus e*, not a norm bound.
+Consequently `EnergyMeanSmall` (mean <= e) is **not** derivable from `PointConc`;
+the two hypotheses of `B13TaskDisplacement.statementTarget_of_displacement`
+(mean smallness and displacement) are independent inputs. A draft bridge
+`pointConc -> energyMeanSmall` was therefore wrong and was deleted.
