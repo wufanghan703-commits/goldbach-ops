@@ -64,10 +64,26 @@ source n = ∫_{t ∈ (0,1), t ∉ wide n (cutoffB n) (cutoffH n)}
 
 ## 结论（当前）
 
-- A 路线是唯一看起来"初等可形式化"的：目标是 `‖source n‖ ≤ C n^{5/6} polylog`，
-  再由 `saving` 定义（δ 任意）得到 o(n)。
-- 需要补三块：(1) 积分 Cauchy–Schwarz；(2) 两个指数和的 ℓ²/支集计数；
-  (3) `lowCoefficients` 与 `bandCoefficient` 的显式逐点/支集界（来自 main 的
-  `DyadicMixedB4LowBand` / `DyadicMixedB4HighAtoms` 等命名空间）。
-- 已确认 main 的 `B13BilateralVaughanReduction` 内有大量 `DyadicMixedB4*` 引理可复用，
-  但都没有汇总成 `‖source n‖` 的点态界。
+- **A 路线（纯 L²）复核后不成立**：`abs_lowBandCoefficient_le` 给 `|low_m| ≤ τ(m)² log n`，
+  而 `low` 的支撑是全体 `m ≤ n`（`a | m, U < a ≤ n^{1/4}` 对几乎所有 m 可取 a=1 不满足，
+  但 a 取小素因子时支撑仍是 n 量级），于是 `√(Σ|low_m|²) ≲ n^{1/2} polylog`；
+  `band` 的 ℓ² 同样 ≤ `n^{1/2} polylog`；CS 只给 **O(n polylog)**，没有 saving。
+  真正需要的 saving 必须来自 minor-arc 上的**相消**（宽弧外指标的集合限制 + 指数和
+  二阶导/双线性 Kloosterman 结构），纯 ℓ² 无法给出。
+- 已确认 main 的 `B13BilateralVaughanReduction` 内有大量 `DyadicMixedB4*` 引理
+  （`abs_lowBandCoefficient_le`、`maximumStep_le_power`、`cutoffs_ordered`、deepStep 分解等）
+  可复用，但没有一条汇成 `‖source n‖` 的点态界。
+
+## 修正后的下一步（按优先级）
+
+1. **先形式化"约化到 frozen 残差"的反向**：`saving source ⟺ saving frozenResidual`
+   的第二个方向（`saving_frozenResidual_of_saving_source` 已有）；现在把重心放到
+   **直接证 `saving frozenResidual` 的算术侧**：四个部件 `farCount/insideHigh/outsideLow/outsideHigh`
+   都是显式整数和，逐项 `O(1)`，可以把点态界化归为**解对计数**（每个部件的计数 ≤ n^{1−δ}）。
+2. 对 `farCount`：每项 = `C − gcd·n/(gh)`，而 `C` 是模 `gh` 单一同余类在长度 ≈ n 区间内的
+   个数，故每项 O(1)；需要证明满足条件的 (i,j) 对数 ≤ n^{1−δ}。
+3. 对 `insideHigh/outsideLow/outsideHigh`：`inside` 条件含 `u·vh > 2n^{4097/4096}`、
+   `gcd` 上界、平方自由 mask；逐项 0/1，同样化归为计数。
+4. 计数问题是 B13 的算术核心（Bézout 区间、mask 交叉格、Det 截断），需要把
+   `research/problems/goldbach/routes/signed-factor-windows/split-3.md` 的 FW-9001..9004
+   转成 Lean 的计数引理——这是目前唯一"有明确组合结构、不依赖未形式化分析"的方向。
