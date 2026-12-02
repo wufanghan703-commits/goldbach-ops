@@ -89,3 +89,20 @@ farCount n = Σ i ∈ X n, Σ j ∈ longLow n, w n i * (-(μ j.2)) * Λ j.1
 2. 证明必须在 n > 2^64 的范围内做算术估计：`C n g h ≈ (n - 2·edge n)/L + O(1)`，主项偏差 `-2·edge n/L` 与
    `Σ w·(-μΛ)/L` 型的加权和一起被 `o(n)` 要求吸收——这是 B13 论文的核心估计，不是数值可验证的；
 3. desk 把 `edge = n^(63/64)` 这样设置，使得任务在可计算范围内看起来"显然成立/显然不成立"都不成立，任务本身是研究级的。
+
+## 11. 形式化产物：`B13EdgeCutoff.lean`（2026-12-02 21:25，kernel 已验证）
+
+`D:\CR400BF-5033\goldbach-env\gb-mertens\lean\B13EdgeCutoff.lean`（`lake env lean` exit 0）：
+
+```lean
+def edge (n : ℕ) : ℕ := ⌊(n : ℝ) ^ (63 / 64 : ℝ)⌋₊
+
+theorem not_edge_lt_and (n t : ℕ) (hge : n ≤ 2 * edge n) (ht : t ≤ n) :
+    ¬ (edge n < t ∧ edge n < n - t)
+
+theorem C_eq_zero_of_two_edge_ge (n g h : ℕ) (hge : n ≤ 2 * edge n) :
+    ((Finset.Icc 1 (n - 1)).filter
+        (fun t => g ∣ t ∧ h ∣ (n - t) ∧ edge n < t ∧ edge n < n - t)).card = 0
+```
+
+即：只要 `n ≤ 2·edge n`（对一切 `n ≤ 2^64` 成立），冻结语句里的 `C` 恒为 0。已发布 `artifacts/b13/B13EdgeCutoff.lean`。
