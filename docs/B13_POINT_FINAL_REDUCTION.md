@@ -246,3 +246,30 @@ this is the elementary half of the displacement bound: for each pair `(g,h)` the
 counts at `n` and `n+2j` differ by `O(j/L + 1)` in the same CRT class. The
 weighted summation over the rows (`(g,h) ∈ X × longLow`) is the remaining
 arithmetic input; the analytic input stays `DisplacementSmall frozenResidual`.
+
+## 22. The displacement sum, precisely (2026-12-02 23:25 CST)
+
+The remaining quantity is not a fixed-index sum.  In the frozen statement every
+index set is a function of `n`:
+
+* `X n = ((Icc (U+1) (B1*B2)).filter (fun a => K < a - 1 ∧ U < a))`, `U = n^(1/16)`,
+  `B1 = floor(n^(1/3))`, `B2 = floor(n^(63/64))`, `K = floor(n^(11/256))`;
+* `longLow n = fun h => h.2 ∈ (Icc (U+1) K) ∧ filter (U < b)` with `h = (b2, d)`,
+  so its elements move when `n` moves;
+* the weight `w n i` and the count `C n g h` both depend on `n`.
+
+Hence
+
+```
+frozenResidual n = Σ_{i ∈ X n} Σ_{j ∈ longLow n} (w n i * (-(μ j.2) * Λ j.1))
+                     * (if diagonal n g h then ... else C n g h - gcd g h * n / (g*h))
+```
+
+and its displacement is a *difference of two sums over different index sets*.
+There is no bijection between `X n × longLow n` and `X (n+2j) × longLow (n+2j)`:
+rows can enter or leave between `n` and `n+2j`, so per-row bounds
+(`|C(n+2j,g,h) - C(n,g,h)| ≤ 2j/L + O(1)`, see §21) do not sum to `o(n)` without a
+matching/cancellation argument over the changing row set.  This is exactly the
+gap the discussion thread #7344 describes as "genuine bilinear oscillation" plus
+"rows entering/leaving"; the elementary counting bricks only control rows that
+are present at both ends.
