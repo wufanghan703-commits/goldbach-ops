@@ -1,0 +1,1360 @@
+
+===== page 1 =====
+Invent. math. 128, 23–43 (1997)
+c© Springer-Verlag 1997
+Bilinear forms with Kloosterman fractions
+W. Duke1,∗, J. Friedlander2,∗∗, H. Iwaniec 1,∗
+1 Rutgers University, New Brunswick, NJ 08903, USA
+2 Department of Mathematics, University of Toronto, Toronto, Canada M 55 1A1
+Oblatum 12-II-1996 & 16-IX-1996
+1. Introduction
+Kloosterman sums have in recent years played an increasingly important role in
+the study of many problems in analytic number theory. The Kloosterman sum
+with character χ (mod c)is
+(1.1) Sχ(a, b; c)=
+∑
+x (mod c)
+χ(x )e
+(ax + bx
+c
+)
+where e(t)=e2πit and xx ≡ 1 (mod c). If χ is the principal character this is the
+classical Kloosterman sum and if χ(x )=
+(x
+c
+)
+is the Jacobi symbol then this is the
+Sali´e sum. In applications we usually need estimates for incomplete sums of the
+form ∑
+x ∈I
+χ(x )e
+(ax
+c
+)
+where I is a segment of an arithmetic progression. A standard method of bounding
+such a sum is to express it in terms of the complete sums Sχ(a, b; c) by a Fourier
+technique and then apply Weil’s bound for the latter; see Lemma 8. When I is too
+small this method gives nothing, and we are fortunate that for many applications
+it sufﬁces to bound these sums on average over the modulus c.
+In this paper we consider general bilinear forms of the type
+(1.2) B (M , N )=
+∑∑
+(m,n)=1
+αm βn e
+(
+a m n )
+where a is a ﬁxed (but possibly large) positive integer and αm , βn are arbitrary
+complex numbers for M < m ≤ 2M , N < n ≤ 2N , respectively and mm ≡ 1
+(mod n). A trivial bound for this is
+∗Supported in part by NSF grant DMS-9500797
+∗∗Supported in part by NSERC grant A5123
+===== page 2 =====
+24 W. Duke et al.
+(1.3) |B (M , N )|≤ 2‖α‖‖β‖(MN )
+1
+2
+where ‖·‖denotes the 𝓁2-norm. Our aim is to obtain non-trivial improvements
+which are needed for a number of applications; some of these are mentioned
+below.
+Our ﬁrst result is
+Theorem 1. For any positive integer a we have
+(1.4) B (M , N ) ≪‖α‖‖β‖
+{
+(M + N )
+1
+2 +
+(
+1+ a MN ) 1 2 min(M , N ) } (MN )ε
+where the implied constant depends only on ε.
+We prove (1.4) in Sect. 2 in the slightly stronger form (2.17) and (2.18). The
+argument is elementary and has some features in common with the work [FV]
+of Forti and Viola (on the large sieve) about which we learned years ago in con-
+versations with Bombieri. A sharp bound expected for B (M , N ) is conjectured
+in (2.20).
+Theorem 1 provides non-trivial bounds except in the case when one of the
+ranges M , N is much larger than the other and in the case when they are nearly
+equal. The former case is of less interest and in general it is not possible to obtain
+non-trivial bounds. By contrast the case when M and N are nearly equal is very
+important for applications. Our second theorem provides, by more sophisticated
+techniques (see the remarks following (3.4)), a non-trivial bound in this case.
+Speciﬁcally, we have
+Theorem 2. For any positive integer a we have
+(1.5) B (M , N ) ≪‖α‖‖β‖(a + MN )
+3
+8 (M + N )
+11
+48 +ε
+the implied constant depending only on ε.
+In case a ≪ MN , a condition usually satisﬁed in applications, the above result
+improves the trivial bound (1.3) provided N > M
+5
+6 +ε and M > N 5 6 +ε. Combining
+Theorem 1 and Theorem 2, we obtain a non-trivial estimate whenever N > M ε
+and M > N ε. More precisely, applying (1.4) if a + MN < (M + N )59/30 and
+(1.5) otherwise, we deduce
+Theorem 3. For any positive integer a and any complex numbers αm , βn ,we
+have
+(1.6) B (M , N ) ≪‖α‖‖β‖(a + MN )
+14
+29 (M + N )
+1
+58 +ε
+where the implied constant depends only on ε.
+===== page 3 =====
+Bilinear forms with Kloosterman fractions 25
+With applications in mind we establish bounds for the more general weighted
+sum
+(1.7) BF (M , N )=
+∑∑
+(m,n)=1
+αm βn e
+(
+a m n ) F (m, n)
+where F (m, n) is a smooth function whose partial derivatives satisfy
+(1.8) F (j ,k )(m, n) ≪ ηj +k m−j n−k ,
+for 0 ≤ j , k ≤ 2 and some η ≥ 1.
+Corollary. The bounds (1.4), (1.5), (1.6) for B (M , N ) hold also for BF (M , N ),
+provided that, in each case the right hand side is multiplied by η2.
+For applications to Sali´e sums it is natural to consider the hermitian sum
+(1.9) H (M , N )=
+∑∑
+(m,n)=1
+αm βn e
+(
+a m n − a n m ) .
+Theorem H. The bounds (1.4), (1.5), (1.6) for B (M , N ) hold as stated also for
+H (M , N ).
+Since for the Sali´e sum we have (see Lemma 5 of [I])
+(1.10) Sχ(a, a; c)=εc c
+1
+2
+(a
+c
+) ∑
+mn=c
+(m,n)=1
+e
+(
+2a m n − 2a n m )
+if (c, 2a) = 1 where εc =1ori according to c ≡ 1 or 3 (mod 4) we deduce
+Theorem 4. For positive integers a, r with 8|r and b with (b, r)=1we have
+(1.11)∑
+c≤x ,(c,a)=1
+c≡b (mod r)
+c− 1 2 Sχ(a, a; c)=24π−2εb δ(a)ψ(ar)aE (x /2a)+O ( r 1 5 (a + x ) 47 118 x 35 59 +ε )
+where the implied constant depends only on ε and we deﬁne δ(a)=1if a is a
+square and zero otherwise,
+ψ(q)=
+∏
+p|q
+(
+1+ 1 p )−1 , E (y)= ∫ y 0 e(−1/t)dt.
+Note that E (y)=y + O(log(y + 1)) so, if a is a square the main term in (1.11)
+is
+12π−2εb ψ(ar) { x + O ( a log ( 1+ x a ))} .
+The estimate (1.11) is non-trivial, i.e. the error term improves upon x /r,if
+x > (a
+47
+48 r3 + r142)aε, the main point here being that the exponent of a is less
+than one.
+===== page 4 =====
+26 W. Duke et al.
+Bilinear forms of type B (M , N ) with special coefﬁcients arise in many prob-
+lems, and our results, especially Theorem 2, have quite a number of applications.
+One such is to the estimation of the Fourier coefﬁcients of forms automorphic
+with respect to a theta multiplier. Thus Theorem 4 gives a new and simpler
+derivation of a sufﬁciently strong bound for these coefﬁcients. See [I], [D], and
+[DFI1-2] for the earlier ones. Our original motivation for this work, however,
+comes from the application of these theorems to the problem of improving the
+convexity bounds for the L-functions attached to the class group characters of
+an imaginary quadratic ﬁeld, and more generally to Artin L-functions of degree
+two. In [DFI4] we apply our results to considerably strengthen the results given
+in [DFI3]. Some further applications, given in [DFI5], deal with the number of
+solutions of determinant equations and new mean value theorems for Dirichlet
+L-functions and Dirichlet polynomials. There are also applications to sums of the
+type occurring in the works [BFI] on the distribution of divisor functions and of
+primes in arithmetic progressions.
+It is a simple matter to reduce the proof of Theorem 2 to estimates for
+incomplete Kloosterman sums; however, these are over intervals too short to be
+estimated by any known method. There are conjectured bounds for such short
+sums (see C. Hooley [H]) which would more than sufﬁce. Of course we prefer
+to avoid any unproven hypothesis in this work. We ﬁnd we are able to adapt the
+ampliﬁcation method developed in the earlier works in this series [FI], [DFI1,2,3]
+although its use in the current paper is considerably different.
+The proof of Theorem 2 applies almost without change to the twisted sum
+(1.12) A(M , N )=
+∑∑
+(m,n)=1
+αm βn
+(m
+n
+)
+e
+(
+a m n ) ,
+where
+(m
+n
+)
+is the Jacobi symbol. We discuss this in Sect. 4.
+Our methods begin by applying Cauchy’s inequality
+(1.13) |B (M , N )|≤‖α‖C (M , N ; β)
+1
+2
+where
+(1.14) C (M , N ; β)=
+∑
+M <m ≤ 2M
+⏐⏐⏐ ∑
+N <n≤2N
+(n,m)=1
+βn e
+(
+a m n )⏐⏐⏐ 2 ,
+and we actually establish non-trivial estimates for C (M , N ; β); see Theorems 5
+and 6.
+In several places, in order to simplify both statements and proofs, we have
+refrained from trying to obtain the sharpest exponents within the reach of the
+methods.
+Acknowledgement. We thank MSRI and IAS for providing us with comfortable conditions for work-
+ing on this project in August and the fall of 1995. We are grateful to Martin Huxley for a useful
+conversation and to the referee for a thorough reading of the paper.
+===== page 5 =====
+Bilinear forms with Kloosterman fractions 27
+2. Proof of Theorem 1
+First we establish the following
+Theorem 5. For any positive integer a and complex numbers βn we have
+(2.1) C (M , N ; β) ≪‖β‖2τ (a)(M + N 2)N ε
+where the implied constant depends only on ε.
+This bound can be obtained, rather more quickly than we do here, by squaring
+out, changing the order of summation, and then applying the well-known estimate
+for incomplete Kloosterman sums derived (see Lemma 8) from the Weil bound
+[W] for complete sums. We take the opportunity, however, to show how these
+results follow, with not too much extra effort, from an elementary argument
+which avoids the appeal to Weil’s bound.
+We begin by assuming that the βn are supported on integers n prime to a.
+At the end of the proof we remove this restriction. We write for every m
+∑
+(n,m)=1
+βn e
+(
+a m n ) = ∑ (n,qm)=1 βn e ( aq qm n ) + ∑ (n,m)=1 β′ n e ( a m n )
+where q is a prime number, to be selected later, from the interval P < q ≤ 2P ,
+and
+(2.2) β′ n =
+{
+βn if q|n
+0 otherwise.
+Hence
+⏐⏐⏐ ∑
+(n,m)=1
+βn e
+(
+a m n )⏐⏐⏐ 2 ≤ 2 ∑ p ⏐⏐⏐ ∑ (n,qpm)=1 βn e ( aq pm n )⏐⏐⏐ 2 +2 ⏐⏐⏐ ∑ (n,m)=1 β′ n e ( a m n )⏐⏐⏐ 2
+where p runs over all primes in the interval P < p ≤ 2P . Summing over m in
+the interval M < m ≤ 2M we obtain
+(2.3) C (M , N ; β) ≤ 2C (P , M , N ; β)+2C (M , N ; β′)
+where
+(2.4) C (P , M , N ; β)=
+∑
+p
+∑
+m
+⏐⏐⏐ ∑
+(n,qpm)=1
+βn e
+(
+aq pm n )⏐⏐⏐ 2 .
+Regarding 𝓁 = pm as a single variable which occurs with multiplicity ≤ log 𝓁
+in the interval L <𝓁≤ 4L for L = PM , we ﬁnd that
+(2.5) C (P , M , N ; β) ≤
+∑
+𝓁
+f (𝓁)
+⏐⏐⏐ ∑
+(n,q𝓁)=1
+βn e
+(
+aq 𝓁 n )⏐⏐⏐ 2
+===== page 6 =====
+28 W. Duke et al.
+where f (𝓁) is a smooth function supported on 1 2 L <𝓁≤ 8L such that f (j )(𝓁) ≪
+L−j log L for all j ≥ 0. Squaring out and changing the order of summation, we
+obtain
+(2.6)
+∑∑
+n1/=n2
+(n1 n2 ,q)=1
+βn1βn2
+∑
+(𝓁,n1 n2 )=1
+f (𝓁)e
+(
+aq(n2 − n1) 𝓁 n1n2
+)
++ O
+(
+‖β‖2L ) .
+We shall choose P sufﬁciently large so that the sum over 𝓁 ≍ L = PM is
+essentially a Ramanujan sum. More precisely, by Poisson summation we have
+(2.7)
+∑
+𝓁
+= 1 n1n2 ∑ h ˆf ( h n1n2 ) S (aq(n2 − n1), h; n1n2)
+where S (b, h; c) is the Kloosterman sum. For h = 0 this is the Ramanujan sum
+which is bounded by
+|S (b, 0; c)| ≤ (b, c).
+For h /= 0 we can afford to use the trivial bound
+|S (b, h; c)|≤c
+because the Fourier transform is very small; namely, by partial integration
+(2.8) ˆf
+( h
+n1n2
+)
+≪
+(
+1+ |h|L N 2
+)−A
+L log L
+for any A > 1. Hence
+∑
+h/=0
+⏐⏐⏐ˆf ( h n1n2 )⏐⏐⏐ ≪ ( 1+ L N 2 )−A N 2 log L.
+Assuming L > N 2+ε, we choose A =3ε−1 and infer that
+∑
+𝓁
+≪ (n2 − n1, n1n2)LN −2.
+Hence
+C (P , M , N ; β) ≪ LN −2 ∑∑
+n1/=n2
+|βn1 βn2 |((n2 − n1), n1n2)+‖β‖2L.
+Since, for given n1,
+∑
+n2/=n1
+(n2 − n1, n1n2)=
+∑
+n2/=n1
+(n2 − n1, n2 1 ) ≤ 2 ∑
+0<n<N
+(n, n2 1 ) ≤ 2N τ (n2 1 ),
+this gives
+C (P , M , N ; β) ≪‖β‖2L.
+Hence we conclude by (2.3) that
+===== page 7 =====
+Bilinear forms with Kloosterman fractions 29
+(2.9) C (M , N ; β) ≤ 2C (M , N ; β′)+O(‖β‖2L),
+where β′ was deﬁned in (2.2).
+Let V (M , N ) denote the norm of the linear operator given by the matrix
+(e(a m n )) with M < m ≤ 2M , N < n ≤ 2N ,(n, am)=1soC (M , N ; β)
+≤ ‖β‖2V (M , N ) for any complex numbers βn . Our inequality (2.9) asserts that
+C (M , N ; β) ≤ 2‖β′‖2V (M , N )+O(‖β‖2L).
+Now we choose q in P < q ≤ 2P such that
+‖β′‖2 ≪‖β‖2P −1 log N
+which we can do for every interval (P , 2P ] since this holds on average for primes
+in such an interval. Therefore we have established that
+C (M , N ; β) ≪‖β‖2(V (M , N )P −1 log N + L)
+for all complex numbers βn with (n, a) = 1. In other words,
+V (M , N ) ≪ V (M , N )P −1 log N + L.
+Choosing P =(1+N 2M −1)N ε, we obtain
+V (M , N ) ≪ L = PM =(M + N 2)N ε
+which gives
+(2.10) C (M , N ) ≪‖β‖2(M + N 2)N ε.
+This is (2.1) without the factor τ (a). Now, at the cost of re-inserting this factor,
+we remove the restriction on n prime to a. To this end we note
+⏐⏐⏐ ∑
+n
+βn e
+(
+a m n )⏐⏐⏐ 2 ≤ τ (a) ∑ cd =a ⏐⏐⏐ ∑ (n,d )=1 βcn e ( d m n )⏐⏐⏐ 2
+and for each d apply (2.10) getting Theorem 5.
+The same method works for slightly perturbed sums of the type
+(2.11) Cg (M , N ; β)=
+∑
+M <m ≤ 2M
+⏐⏐⏐ ∑
+(n,m)=1
+βn e
+(
+a m n + gn (m) )⏐⏐⏐ 2
+where gn is a smooth function with small derivatives, precisely
+(2.12) g(j ) n ≪ θM −j
+for all j ≥ 0 with some θ ≥ 1 and the implied constant depending only on j .
+This perturbation term appears in (2.4) as gn (pm/q) and in (2.5) in the form
+gn (𝓁/q). Then we have in (2.6) the factor e
+(
+gn1 (𝓁/q) − gn2 (𝓁/q)
+)
+. The formula
+(2.7) remains valid but with ˆf (h/n1n2) replaced by
+===== page 8 =====
+30 W. Duke et al.
+(2.13)
+∫
+f (t)e
+( ht
+n1n2
++ gn1
+( t
+q
+)
+− gn2
+( t
+q
+))
+dt.
+This integral satisﬁes the same bound (2.8) provided L = PM >θN 2+ε. Therefore
+the remaining arguments are exactly the same except that we choose P somewhat
+larger, namely P =(1+θN 2M −1)N ε so L = PM =(M + θN 2)N ε. This yields
+Theorem 5′. For any positive integer a, any complex numbers βn and any func-
+tions gn satisfying (2.12) with θ ≥ 1 we have
+(2.14) Cg (M , N ; β) ≪‖β‖2τ (a)(M + θN 2)N ε
+where the implied constant depends only on ε.
+If we apply (2.14) for gn (m)=−a/mn, so (2.12) holds with θ =1+a/MN ,
+and apply the reciprocity formula
+(2.15) m n + n m ≡ 1 mn (mod 1)
+we obtain
+(2.16)
+∑
+M <m≤2M
+⏐⏐⏐ ∑
+(n,m)=1
+βn e
+(
+a n m )⏐⏐⏐ 2 ≪‖β‖2τ (a)(M + N 2 + aNM −1)N ε.
+Now we are ready to prove Theorem 1. Using (1.13), we derive by (2.1) and
+(2.16) two estimates
+B (M , N ) ≪‖α‖‖β‖
+(
+M
+1
+2 + N
+)
+(aN )ε(2.17)
+B (M , N ) ≪‖α‖‖β‖
+(
+N
+1
+2 + M + a
+1
+2 M
+1
+2 N − 1 2
+)
+(aM )ε .(2.18)
+Applying (2.17) if M ≥ N and (2.18) if M < N , we get (1.4). Note that the
+factor τ (a) is not needed because τ (a) ≪ aε and the estimate (1.4) is trivial if
+a > (MN )2.
+Remarks. We expect, but cannot prove, that the norm V (M , N ) of the linear
+operator given by the matrix
+(
+e
+(
+a m n )) with (m, n)=1,M < m ≤ 2M , N <
+n ≤ 2N is bounded by (M + N )(aMN )ε, that is
+(2.19) C (M , N ; β) ≪‖β‖2(M + N )(aMN )ε
+for any complex numbers βn . Hence, by (1.14), one could get
+(2.20) B (M , N ) ≪‖α‖‖β‖(M + N )
+1
+2 (aMN )ε.
+This estimate seems to be out of reach of present methods.
+===== page 9 =====
+Bilinear forms with Kloosterman fractions 31
+3. Proofs of Theorems 2 and H
+By virtue of (1.13), to prove Theorem 2, it sufﬁces to prove
+Theorem 6. For any positive integer a and any complex numbers βn , we have
+(3.1) C (M , N ; β) ≪‖β‖2(a + MN ) 3 4 (M + N ) 11 24 (MN )ε
+where the implied constant depends only on ε.
+For this purpose we consider a slightly more general sum
+(3.2) C ∗(M , N ; β)= ∑
+(m,b)=1
+⏐⏐⏐ ∑
+(n,m)=1
+βn e
+(am
+bn
+)⏐⏐⏐ 2
+for which we prove:
+Theorem 6♭. For any positive co-prime integers a, b and any complex βn sup-
+ported on squarefree numbers, we have
+(3.3) C ∗(M , N ; β) ≪‖β‖2(a + bMN ) 1 2 (M + N ) 19 24 N 1 8 (bMN )ε
+where the implied constant depends only on ε.
+First notice we can assume that βn is supported on numbers co-prime with ab
+by pulling out the highest common factor (ab, n) and using Cauchy’s inequality.
+We introduce to C ∗(M , N ; β) characters to modulus m as follows:
+(3.4)
+D (M , L, N )=
+∑
+(m,b)=1
+1
+ϕ(m)
+∑
+χ (mod m)
+⏐⏐⏐ ∑
+𝓁
+χ(𝓁)λ𝓁
+⏐⏐⏐ 2 ⏐⏐⏐ ∑
+n
+χ(n)βn e
+( am
+bn
+)⏐⏐⏐ 2
+where the range of summation is M < m ≤ 2M , L <𝓁≤ 2L, N < n ≤ 2N , where
+L ≤ 3MN , and λ𝓁 are complex numbers to be chosen suitably to amplify the
+contribution of the principal character χ0 (mod m). This operation is somewhat
+wasteful and it looks artiﬁcial, nevertheless it is vital. The losses will be recov-
+ered completely due to the orthogonality of characters and we shall gain some
+ﬂexibility in the resulting sums.
+We choose
+λ𝓁 =
+{
+1if𝓁 is prime
+0 otherwise
+because it yields a good bound
+(3.5)∑
+𝓁
+χ0(𝓁)λ𝓁 ≥
+1
+log 2L
+∑
+L<𝓁 ≤ 2L
+χ0(𝓁) log 𝓁≥
+1
+log 2L (
+∑
+L<𝓁 ≤ 2L
+log 𝓁 − log M ) ≫ L log L
+(provided L > 2 log M ) while simultaneously the requirement that 𝓁 be prime
+substantially simpliﬁes the technical details. This choice is assumed from now
+on. By (3.5) we get
+===== page 10 =====
+32 W. Duke et al.
+(3.6) C ∗(M , N ; β) ≪ ML−2(log L)2D (M , L, N ).
+By the orthogonality of characters we obtain
+(3.7) D (M , L, N )=
+∑∑∑∑∑
+(m,b𝓁1𝓁2 n1 n2 )=1
+𝓁1n1≡𝓁2 n2 (mod m)
+βn1βn2 e
+( am
+bn1
+− am bn2
+)
+where the range of summation is as before and 𝓁1, 𝓁2 run over primes.
+Let D ′ denote the partial sum of D (M , L, N ) restricted by either of the
+following two conditions: 𝓁1 | b𝓁2n1n2 or 𝓁2 | b𝓁1n1n2. Estimating trivially, we
+get
+(3.8) D ′ ≪‖β‖2(M + N )L log bN .
+The remaining terms yield
+(3.9) D ∗ = ∑∑
+𝓁1/=𝓁2
+∑∑∑
+(bn1 n2 ,m𝓁1 𝓁2 )=1
+𝓁1n1≡𝓁2n2 (mod m)
+βn1βn2 e
+( am
+bn1
+− am bn2
+)
+.
+Note that the summation conditions imply (𝓁1𝓁2, m)=1and𝓁1n1 /= 𝓁2n2, the
+latter saying D ∗ has no diagonal terms. First we estimate the partial sum of D ∗
+restricted by (n1, n2) = 1 which is
+(3.10) D ∗ 1 = ∑∑
+(n1 ,n2 )=1
+βn1βn2
+∑
+(m,b)=1
+∑∑
+𝓁1/=𝓁2
+(𝓁1𝓁2 ,bn1 n2 )=1
+𝓁1 n1 ≡𝓁2 n2 (mod m)
+e
+( am
+bn1
+− am bn2
+)
+.
+Note that the summation conditions in D ∗ 1 imply (m, n1n2)=1.
+Next we split the summation over m into primitive residue classes to modulus
+b, say
+(3.11) m ≡ c (mod b) with (c, b)=1.
+Then we replace m by the complementary divisor d of 𝓁1n1 − 𝓁2n2 where
+(3.12) 𝓁1n1 − 𝓁2n2 = dm.
+Note that the summation conditions in D ∗ 1 imply (d ,𝓁1𝓁2n1n2)=1.Ifm is large
+|d | is small. Precisely, the inequalities M < m ≤ 2M translate into
+(3.13) M < (𝓁1n1 − 𝓁2n2)d −1 ≤ 2M
+whence 0 < |d | < D for D =3LNM −1. Moreover, (3.11) together with (3.12)
+can be interpreted as one congruence
+(3.14) 𝓁1n1 − 𝓁2n2 ≡ cd (mod b|d |)
+and m (mod bn1n2) is determined as the solution to the following system:
+===== page 11 =====
+Bilinear forms with Kloosterman fractions 33
+m ≡ c (mod b)
+m ≡−d 𝓁2n2 (mod n1)(3.15)
+m ≡ d 𝓁1n1 (mod n2).
+Since b, n1, n2 are pairwise co-prime, we deduce from the system of congruences
+(3.15) that
+e
+( am
+bn1
+− am bn2
+)
+= e
+(
+ac
+( n1
+b − n2 b ) − ad ( b𝓁1n1 n2 + b𝓁2n2 n1 )) .
+Having interpreted each occurrence of m in terms of d , we are ready to estimate
+D ∗ 1 as follows:
+|D ∗ 1 | ≤ ∑∗
+c (mod b)
+∑
+0<|d |<D
+∑∑
+(n1 ,n2 )=1
+|βn1 βn2 |
+⏐⏐⏐ ∑∑
+𝓁1/=𝓁2
+⏐⏐⏐
+where
+(3.16)
+∑∑
+𝓁1/=𝓁2
+=
+∑∑
+𝓁1/=𝓁2
+( ... )
+e
+(
+ad
+( b𝓁1n1
+n2
++ b𝓁2n2
+n1
+))
+.
+Here the three dots remind us that the summation is restricted to prime numbers
+𝓁1, 𝓁2 in the interval L <𝓁1,𝓁2 ≤ 2L which satisfy the inequalities (3.13) and
+the congruence (3.14) in addition to (𝓁1𝓁2, bdn1n2) = 1. One could put |d | into
+the inner summation to obtain a stronger result (due to a longer diagonal) but
+we have chosen not to do so for simplicity. By Cauchy’s inequality
+(3.17) |D ∗ 1 |2 ≤ ‖β‖42bD ∑
+0<|d |<D
+E (d )
+where
+E (d )=
+∑∑
+(n1 ,n2)=1
+(n1n2,abd )=1
+∑
+c (mod b)
+⏐⏐⏐ ∑∑
+𝓁1/=𝓁2
+⏐⏐⏐ 2 .
+Note that we have dropped, by positivity, the condition (c, b) = 1. Squaring out
+and changing the order of summation, we arrange that
+(3.18) E (d )=
+∑∑∑∑
+𝓁1/=𝓁2 ,𝓁′ 1/=𝓁′ 2
+(𝓁1 𝓁2 𝓁′ 1 𝓁′ 2 ,bd )=1
+Ed (𝓁1,𝓁2; 𝓁′ 1,𝓁′ 2)
+with
+(3.19) Ed (𝓁1,𝓁2; 𝓁′ 1,𝓁′ 2)= ∑∑
+(n1 ,n2 )=1
+(∗∗∗)
+e
+(
+ad (𝓁′ 1 − 𝓁1) b𝓁′ 1𝓁1n1 n2 + ad (𝓁′ 2 − 𝓁2) b𝓁′ 2𝓁2n2 n1
+)
+where the three stars denote the six conditions:
+===== page 12 =====
+34 W. Duke et al.
+(3.20)
+N < n1, n2 ≤ 2N
+M < (𝓁1n1 − 𝓁2n2)d −1 ≤ 2M
+M < (𝓁′ 1n1 − 𝓁′ 2n2)d −1 ≤ 2M
+and
+(3.21)
+(n1n2, abd 𝓁1𝓁2𝓁′ 1𝓁′ 2)=1
+𝓁1n1 ≡ 𝓁2n2 (mod |d |)
+(𝓁′ 1 − 𝓁1)n1 ≡ (𝓁′ 2 − 𝓁2)n2 (mod b|d |).
+Observe that (3.21) implies
+(3.22) 𝓁′ 2𝓁1 ≡ 𝓁2𝓁′ 1 (mod |d |).
+Put
+(3.23) ∆ = 𝓁′ 1𝓁1(𝓁′ 2 − 𝓁2) − 𝓁′ 2𝓁2(𝓁′ 1 − 𝓁1)
+and note that ∆ = 0 if and only if 𝓁1 = 𝓁′ 1 and 𝓁2 = 𝓁′ 2.
+If ∆ = 0 we use the trivial bound
+(3.24)
+Ed (𝓁1,𝓁2; 𝓁′ 1,𝓁′ 2) ≪ #{(n1, n2):(n1n2,𝓁1𝓁2)=1,𝓁1n1 ≡ 𝓁2n2 (mod |d |)}.
+Summing this over 𝓁1 = 𝓁′ 1 /= 𝓁2 = 𝓁′ 2 we deduce that the terms with ∆ =0
+contribute to E (d ) at most
+(3.25) E0(d ) ≪|d |−1L2N 2 log N .
+If ∆/= 0 we reduce the problem to the estimation of incomplete Kloosterman
+sums. First we write
+b𝓁′ 1𝓁1n1
+n2
+≡− bn2
+𝓁′ 1𝓁1n1 − 𝓁′ 1𝓁1n1n2 b + 1 b𝓁′ 1𝓁1n1n2 (mod 1)
+whence the exponential in (3.19) is equal to
+(3.26) e
+(
+ad ∆ b𝓁′ 2𝓁2n2
+𝓁′ 1𝓁1n1 − ad (𝓁′ 1 − 𝓁1)𝓁′ 1𝓁1n1n2 b + ad (𝓁′ 1 − 𝓁1) b𝓁′ 1𝓁1n1n2
+)
+.
+Here the middle term can be transformed using (3.21) into
+e
+(
+ad (𝓁′ 2 − 𝓁2)𝓁′ 1𝓁1n2 1 b )
+which renders visible its independence of n2. By the above transformations we
+obtain
+(3.27) |Ed (𝓁1,𝓁2; 𝓁′ 1,𝓁′ 2)|≤ ∑
+n1
+⏐⏐⏐⏐ ∑
+(n2 ,n1)=1
+(∗∗∗)
+e
+(
+ad ∆ b𝓁′ 2𝓁2n2
+𝓁′ 1𝓁1n1 − ad (𝓁′ 1 − 𝓁1) b𝓁′ 1𝓁1n1n2
+)⏐⏐⏐⏐.
+===== page 13 =====
+Bilinear forms with Kloosterman fractions 35
+The double sum on the right-hand side of (3.27) is a bilinear form of type (1.2)
+however with special coefﬁcients. One could attempt to apply results [DI] from
+the spectral theory of automorphic forms but this would be very complicated and
+it is not clear how good the estimate would be, given the extremely large level
+of the relevant group Γ0(b𝓁1𝓁2𝓁′ 1𝓁′ 2).
+Therefore we choose the simpler route of bounding the sum over the single
+variable n2. This is an incomplete Kloosterman sum with congruence conditions
+(3.21) and small perturbation,
+(3.28) ad (𝓁′ 1 − 𝓁1) b𝓁′ 1𝓁1n1n2 ≪ aD bLN 2 ≪ a bMN .
+From Lemma 8 we deduce that
+(3.29)
+∑
+n2
+≪
+(
+1+ a bMN ) (ad ∆,𝓁′ 1𝓁1n1) 1 2 LN 1 2 +ε.
+Summing this over n1 we get
+(3.30) Ed (𝓁1,𝓁2; 𝓁′ 1,𝓁′ 2) ≪ ( 1+ a bMN ) (a,𝓁′ 1𝓁1) 1 2 LN 3 2 +ε.
+Next summing this over 𝓁1,𝓁2,𝓁′ 1,𝓁′ 2 subject to (3.22) we deduce that the terms
+with ∆/= 0 contribute to E (d ) at most
+(3.31) E1(d ) ≪|d |−1
+(
+1+ a bMN ) L5N 3 2 +ε
+using the fact that 𝓁′ 2𝓁1 ≡ 𝓁′ 1𝓁2 (mod |d |) but 𝓁′ 2𝓁1 /= 𝓁′ 1𝓁2. Adding (3.31) to (3.25)
+we get
+(3.32) E (d ) ≪|d |−1
+(
+1+ a bMN )( L2N 2 + L5N 3 2 ) N ε.
+Hence, by (3.17)
+(3.33) D ∗ 1 ≪‖β‖2
+(
+b + a MN ) 1 2 (LN M ) 1 2 ( LN + L 5 2 N 3 4 ) N ε.
+The same bound (3.33) holds true for D ∗; to see this pull out the greatest
+common divisor ν =(n1, n2), apply (3.33) with bν, N ν−1 in place of b, N and
+then sum over ν.
+Adding (3.33) for D ∗ to (3.8) for D ′ we obtain
+(3.34)
+D (M , L, N ) ≪‖β‖2
+(
+b + a MN ) 1 2 L { M + N + (LN M ) 1 2 ( N + L 3 2 N 3 4 )} (bN )ε.
+Inserting this in (3.6) we get
+C ∗(M , N ; β) ≪‖β‖2(a+bMN ) 1 2
+{
+(M + N )M
+1
+2 N − 1 2 L−1 + NL− 1 2 + N 3 4 L } (bN )ε.
+===== page 14 =====
+36 W. Duke et al.
+This holds for all L > 0; the former assumption L > 2 log M is not needed here
+because the result is trivial otherwise. We choose L =(M + N )
+1
+2 M
+1
+4 N − 5 8 + N 1 6
+getting
+(M + N )M
+1
+2 N − 1 2 L−1 + NL− 1 2 + N 3 4 L ≤ 2(M + N ) 1 2 M 1 4 N 1 8 +2N 11 12 ≤ 4M 3 4 N 1 8 +4N 11 12
+which is rather stronger than (3.3). This completes the proof of Theorem 6♭.
+It remains to derive Theorem 6 from Theorem 6♭. To this end we write
+n = bn′ where b is squarefull, n′ is squarefree, and (b, n′) = 1. Note that
+⏐⏐⏐ ∑
+n
+βn
+( am
+n
+)⏐⏐⏐ 2 ≤ (∑
+b
+b−1/2
+)(∑
+b
+b1/2
+⏐⏐⏐ ∑
+n′
+β′ n′ e
+( am
+bn′
+)⏐⏐⏐ 2)
+where β′ n′ = βbn′ and ∑
+b
+b−1/2 ≪ log N .
+We apply (3.3) for each b ≤ B and the trivial bound
+⏐⏐⏐ ∑
+n′
+β′ n′ e
+( am
+bn′
+)⏐⏐⏐ 2 ≤ 2N b ∑ n′ |βbn′ |2
+for each b > B (the use instead of Theorem 5 would do a bit better). Hence we
+get
+C (M , N ; β) ≪ (a + MN )
+1
+2 (M + N )
+19
+24 N
+1
+8
+∑
+b<B
+b
+1
+2
+∑
+n′
+|βbn′ |2(bMN )ε
++MN log N
+∑
+b>B
+b− 1 2 ∑
+n′
+|βbn′ |2
+≪ (a + MN )
+1
+2 (M + N )
+19
+24 N
+1
+8 (MN )ε‖β‖2B 1 2 + ‖β‖2B − 1 2 MN 1+ε
+for any B > 0. We choose
+B =(a + MN )
+1
+2 (M + N )− 19 24 N − 1 8
+getting
+C (M , N ; β) ≪‖β‖2(a + MN ) 3 4 (M + N ) 19 48 N 1 16 (MN )ε
+which is slightly better than the bound (3.1) required for Theorem 2.
+As indicated in the Introduction, Theorem 3 follows at once from Theo-
+rems 1 and 2. We conclude this section with the proofs of the Corollary and of
+Theorem H.
+To obtain the Corollary we note ﬁrst that the sum in (1.7) is unaltered if
+the function F (m, n) is replaced by G(m, n)=ψ(m, n)F (m, n) where ψ(m, n)
+is a smooth function supported on [ 1 2 M , 3M ] × [ 1 2 N , 3N ] and equal to one on
+[M , 2M ]×[N , 2N ]. The function ψ may be chosen so that G(j ,k ) ≪ ηj +k M −j N −k
+whence its Fourier transform has an L1 norm which is bounded by O(η2). The
+Corollary now follows from Theorems 1, 2, 3 after a Fourier inversion.
+===== page 15 =====
+Bilinear forms with Kloosterman fractions 37
+To obtain Theorem H we do not apply Theorems 1 and 2 directly but rather,
+in order to avoid losing a factor η2 which would be harmful for Theorem 4, we
+modify their proofs to show that these bounds hold precisely as stated also for
+the hermitian sum (1.9). From these (1.6) follows as before.
+To obtain (1.4) for H (M , N ) we apply (2.14) with gn (m)=−a/2mn so that
+(3.35) a m n + gn (m)= a 2 ( m n − n m )
+by (2.15). This gives the bound (2.18) and also the same bound with M and N
+interchanged. Although the latter is slightly weaker than (2.17) it clearly sufﬁces
+for the proof of (1.4).
+To get (1.5) for H (M , N ) it sufﬁces to have the bound of Theorem 6 but for
+Cg (M , N ; β) given by (2.11) with the choice (3.35). This version of Theorem 6
+follows (and by the same argument) once we have the bound of Theorem 6♭
+with the sum C ∗ of (3.2) modiﬁed by the insertion of an additional factor
+e(−a/2bmn) in the inner sum. To obtain the latter we follow the same argument
+as before and are led in (3.27) to the same perturbed incomplete Kloosterman
+sum but now with the additional perturbation
+ad
+2b
+( 1
+n2
+− 1 n1
+)( 1
+𝓁1n1 − 𝓁2n2
+− 1 𝓁′ 1n1 − 𝓁′ 2n2
+)
+.
+Using (3.20) we see that this perturbation also satisﬁes the bound (3.28) and
+hence we get (3.29). The rest is unchanged.
+4. The twisted bilinear form
+In this section we describe the (minor) modiﬁcations of the arguments in the
+previous section to give
+Theorem 7. The bound (1.5) of Theorem 2 holds when B (M , N ) is replaced by
+A(M , N )=
+∑∑
+(m,n)=1
+αm βn
+(m
+n
+)
+e
+(
+a m n ) .
+We ﬁrst introduce in the deﬁnition of C (M , N ; β) the Jacobi symbol
+(m
+n
+)
+inside the inner summation. It then appears in (3.4) and, in the form
+( m
+n1 n2
+)
+,in
+(3.7), (3.9) and (3.10). Using (3.12) we rewrite this as
+( m
+n1n2
+)
+=
+(−n2
+n1
+)(n1
+n2
+)( d
+n1n2
+)(𝓁2
+n1
+)(𝓁1
+n2
+)
+.
+Consequently in (3.16) we get the additional factor
+(𝓁2
+n1
+)(𝓁1
+n2
+)
+. This appears again
+in (3.19). Finally in (3.27) we get the additional factor
+(𝓁1
+n2
+)
+. For the resulting
+twisted sum over n2 we get the same bound (3.29) by virtue of Lemma 8. The
+remainder of the proof is verbatim.
+===== page 16 =====
+38 W. Duke et al.
+5. Proof of Theorem 4
+By the quadratic reciprocity law
+(a
+c
+)(c
+a
+)
+depends only on the residue class of c
+modulo 8 so for c ≡ b (mod r) we have
+(a
+c
+)(c
+a
+)
+=
+(a
+b
+)(b
+a
+)
+and εc = εb . Therefore by (1.10) we ﬁnd that the sum of Sali´e sums in (1.11) is
+equal to
+S = εb
+(a
+b
+)(b
+a
+) ∑∑
+mn ≤ x ,(m,n)=1
+mn≡b (mod r)
+(mn
+a
+)
+e
+(
+2a m n − 2a n m ) .
+We split the above double sum into S1 + S 1 + S2 + S 2 + S3 − S4 where
+S1 =
+∑∑
+n ≤ y
+, S2 =
+∑∑
+y<n ≤ z
+, S3 =
+∑∑
+m,n>z
+and
+(5.1) S4 =
+∑∑
+m,n ≤ z
+≪ z 2 .
+For S3 we apply (1.5) of Theorem H getting
+(5.2) S3 ≪ (a + x )
+3
+8 (x /z )
+11
+48 x
+1
+2 +ε
+and to S2 we apply (1.4) of Theorem H getting
+(5.3) S2 ≪
+{
+(x /y)
+1
+2 +(1+a/x )
+1
+2 z
+}
+x
+1
+2 +ε.
+To be precise (5.2) and (5.3) do not follow immediately but rather after a few
+technical arrangements. First we split the summation into ≪ (log x )2 dyadic
+boxes. Next, to separate the variables m and n we need to detect the constraints
+mn ≡ b (mod r) and mn ≤ x . The ﬁrst is achieved by splitting each of m, n
+into residue classes µ and ν modulo r with µν ≡ b, or alternatively by using
+Dirichlet characters modulo r. To achieve the latter we apply Lemma 9. Having
+done this we apply the bounds (1.5) and (1.4) of Theorem H to each resulting
+hermitian sum. Note that in our case we have |αm |≤1, |βn |≤1 and, after
+insertion of these trivial bounds, the exponents of M and N in (1.4) (in addition
+to those of (1.5)) are non-negative. Thus the worst bounds occur for large M and
+N . Integrating and summing these bounds over the relevant residue classes and
+dyadic boxes we arrive at (5.2) and (5.3).
+We choose z to balance the bounds (5.2), (5.3), namely
+(5.4) z =(a + x )− 6 59 x 35 59
+getting
+===== page 17 =====
+Bilinear forms with Kloosterman fractions 39
+(5.5) S3 ≪ (a + x )
+47
+118 x
+35
+59 +ε.
+It remains to estimate S1 and choose y. We write
+(5.6) S1 =
+∑
+n≤y
+(n,r)=1
+(n
+a
+)
+S1(n)
+where by (2.15)
+S1(n)=
+∑
+m≤x /n
+mn≡b (mod r)
+(m
+a
+)
+e
+(
+4a m n − 2a mn ) .
+We split the summation into residue classes modulo rn getting
+(5.7) S1(n)=
+∑∗
+β (mod rn)
+e
+(
+4a β n ) ∑ m≤x /n
+m≡β (mod rn)
+(m
+a
+)
+e
+(−2a
+mn
+)
+.
+We write a = a1a2 where (a1, r)=1anda2 | r∞. Therefore
+(5.8)
+(m
+a
+)
+=
+(m
+a1
+)(β
+a2
+)
+.
+Now, (5.8) indicates that the case where a1 is a square is different because there
+is no cancellation in the sum over m. By the Polya-Vinogradov inequality
+(5.9) M(t)=
+∑
+m≤t
+m≡β (mod rn)
+(m
+a1
+)
+= δ(a1) ϕ(a1)t a1rn + O ( a 1 2 1 log 2a1 )
+since rn is co-prime to a1. By partial summation we attach to this the factor
+e(−2a/mn) getting for the sum over m in (5.7)
+∑
+m
+= ∑
+m>T
++ ∑
+m≤T
+=
+∫ x /n
+T e(−2a/tn)d M(t)+O(1 + T /rn)
+= δ(a1) ϕ(a1 ) a1 rn ∫ x /n T e(−2a/tn)dt
++O
+((
+1+
+∫ ∞
+T an−1t−2dt ) a 1 2 log 2a + T /rn )
+=2δ(a1) ϕ(a1 )a2 rn2 E (x /2a)+O ( a 1 2 log 2a + T −1n−1a 3 2 log 2a + T (rn)−1 )
+=2δ(a1) ϕ(a1 )a2 rn2 E (x /2a)+O ( a 1 2 log 2a + r− 1 2 n−1a 3 4 log 2a ) .
+Summing this over β we get by (5.7) and
+(5.10)
+∑∗
+β (mod rn)
+(β
+a2
+)
+e
+(
+4a β n ) = µ(n)ϕ(r)δ(a2)
+that
+===== page 18 =====
+40 W. Duke et al.
+(5.11) S1(n)=2δ(a)ϕ(a1)a2
+ϕ(r)
+r
+µ(n)
+n2 E (x /2a)+O
+(
+rna
+1
+2 log 2a +r
+1
+2 a
+3
+4 log 2a
+)
+.
+Note that the main term exists only if a is a square. Summing this over n we
+get by (5.6) and
+(5.12)
+∑
+n≤y
+(n,r)=1
+µ(n)
+(n
+a
+)
+n−2 = ζ(2)−1 ∏
+p|ar
+(1 − p−2)−1 + O(y−1)
+that
+(5.13)
+S1 =12π−2 δ(a)ϕ(a1)a2 ∏
+p|r
+(
+1 − 1 p
+)∏
+p|ar
+(1 − p−2)−1E (x /2a)
++O
+(
+xy−1 + ry2a 1 2 log 2a + r 1 2 ya 3 4 log 2a ) .
+Now we balance (5.13) with (5.3) with respect to y choosing
+(5.14) y = min
+{
+r− 2 5 a− 1 5 x 2 5 , r− 1 3 a− 1 2 x 2 3
+}
+.
+By (5.13) and (5.14) the error term in (5.13) is bounded by
+(5.15) O
+(
+r
+1
+5 a
+1
+10 x
+4
+5 log 2a + r
+1
+6 a
+1
+4 x
+2
+3 log 2a
+)
+.
+Combining this with (5.1), (5.3), (5.4), (5.5), (5.14) and (5.15) we obtain that the
+error term in S is bounded by
+(5.16) O
+(
+r
+1
+5 (a + x )
+47
+118 x
+35
+59 +ε
+)
+and the main term is equal to 24π−2εb δ(a)ψ(ar)aE (x /2a). This completes the
+proof of Theorem 4.
+6. Appendix 1
+In this section we sketch the proof of a bound for incomplete Kloosterman sums
+in the form we have applied in the proofs of Theorem 2 and Theorem 7.
+Lemma 8. Let I be a segment of an arithmetic progression
+(6.1) I = {x : X ′ < x ≤ X ′ + X , x ≡ 𝓁 (mod k )},
+χ a Dirichlet character to modulus c with (c, k )=1and a, b integers. Then we
+have
+(6.2)
+⏐⏐⏐ ∑
+x ∈I
+χ(x )e
+( ax + bx
+c
+)⏐⏐⏐ ≤ ( X ck + 2 log 3c ) (a, c) 1 2 c 1 2 τ (c).
+===== page 19 =====
+Bilinear forms with Kloosterman fractions 41
+Proof. We begin with the well-known estimate for the complete sum in the form
+(6.3) |Sχ(a, b; c)|≤ (a, c)
+1
+2 c
+1
+2 τ (c)
+which for c prime is due to A. Weil [W] and in the general case can be deduced
+therefrom by elementary techniques, cf. T. Estermann [E]. We combine this with
+the Erd¨os-Tur´an inequality
+(6.4)⏐⏐⏐ ∑
+X ′<x ≤X ′ +X
+f (x )
+⏐⏐⏐ ≤ X +1 c ⏐⏐⏐ ∑ x (mod c) f (x ) ⏐⏐⏐ + ∑ 1≤|h| ≤ c 2 |h|−1 ⏐⏐⏐ ∑ x (mod c) f (x )e (hx c )⏐⏐⏐
+where f (x ) is any periodic function of period c. In this form (6.4) follows for
+instance from two applications of (3.14) of [I]. Taking x = 𝓁 + ky we derive from
+(6.4) the following formula:
+(6.5)
+⏐⏐⏐ ∑
+x ∈I
+f (x )
+⏐⏐⏐ ≤ X + k ck ⏐⏐⏐ ∑ x (mod c) f (x ) ⏐⏐⏐ + ∑ 1≤|h| ≤ c 2 |h|−1 ⏐⏐⏐ ∑ x (mod c) f (x )e (hkx c )⏐⏐⏐.
+We apply this for f (x )=χ(x )e((ax + bx )/c) showing that the sum in (6.2) is
+≤ X +k ck |Sχ(a, b; c)| + ∑
+1≤|h| ≤ c 2
+|h|−1|Sχ(a, b + hk ; c)|
+≤
+(
+X +k
+ck + ∑
+1≤|h|≤ c 2
+|h|−1
+)
+(a, c)
+1
+2 c
+1
+2 τ (c)
+giving (6.2).
+7. Appendix 2
+In this section we give a result which is useful for separating integral variables
+m, n constrained by an inequality of type mn ≤ x . Put
+f (u) = min{u, 1, [x ]+1− u}
+on 0 ≤ u ≤ [x ] + 1 and equal to zero elsewhere. Therefore, for a positive integer
+k we have
+f (k )=
+{
+1ifk ≤ x
+0 otherwise .
+On the other hand f (u) is given by the inverse Mellin transform
+f (u)= 1 2πi ∫ (0) g(s)u−s ds
+with
+g(s)=
+∫ ∞
+0 f (u)us−1du
+= 1 s
+(∫ [x +1]
+[x ] us du − ∫ 1 0 us du )
+= 1 s(s+1) ([x +1]s+1 − [x ]s+1 − 1).
+===== page 20 =====
+42 W. Duke et al.
+These three expressions show that on Re s =0,
+|g(s)|≤ min
+{
+1 + log x , 2 |s|, 2(x +1) |s(s +1)| } .
+Hence
+1
+2π
+∫
+(0)
+|g(s)ds| < log 6x .
+To see this integrate separately over the intervals [0, 1), [1, x ), [x ,∞) getting
+1 + log x + 2 log x +2(x +1)x −1 ≤ 5+3logx <πlog 6x .
+This yields
+Lemma 9. For x ≥ 1 there exists a function h(t) such that
+(7.1)
+∫ ∞
+−∞
+|h(t)|dt < log 6x
+and for every positive integer k
+(7.2)
+∫ ∞
+−∞
+h(t)k it dt =
+{
+1 if k ≤ x
+0 otherwise .
+Similar arguments apply to the separation of positive integral variables m, n
+constrained by an inequality of the type m n ≤ y. Suppose n ≤ N so the distinct
+points m n are spaced by ≥ N −2. Therefore the condition m n ≤ y is equivalent to m
+n ≤ u for any u ∈ [x , x + N −2) with x = sup { m n ≤ y : n ≤ N } . Hence we deduce
+Lemma 9′. For any y > 0 and N ≥ y−1/2 there exists a function h(t) such that
+(7.3)
+∫ ∞
+−∞
+|h(t)|dt < log(6yN 2)
+and for all positive integers m, n with n ≤ N
+(7.4)
+∫ ∞
+−∞
+h(t)
+(m
+n
+)it
+dt =
+{
+1 if m n ≤ y
+0 otherwise .
+In fact Lemma 9′ contains Lemma 9; put N = 1 and y = x . The main point to
+these variants of well-known lemmas such as Perron’s formula is that (7.2) and
+(7.4) contain no error terms.
+===== page 21 =====
+Bilinear forms with Kloosterman fractions 43
+References
+[BFI] Bombieri E., Friedlander J., and Iwaniec H.: Primes in arithmetic progressions to large
+moduli, Acta Math. 156, 203–251 (1986), Math. Ann. 277, 361–393 (1987), J. Amer.
+Math. Soc. 2, 215–224 (1989)
+[DI] Deshouillers J.-M., and Iwaniec H.: Kloosterman sums and Fourier coefﬁcients of cusp
+forms, Invent. Math. 70, 219–288 (1982)
+[D] Duke W.: Hyperbolic distribution problems and half-integral weight Maass forms, Invent.
+Math. 92, 73–90 (1988)
+[DFI1] Duke W., Friedlander J., and Iwaniec H.: Bounds for automorphic L-functions, Invent.
+Math. 112, 1–8 (1993)
+[DFI2] Duke W., Friedlander J., and Iwaniec H.: Bounds for automorphic L-functions II, Invent.
+Math. 115, 219–239 (1994)
+[DFI3] Duke W., Friedlander J., and Iwaniec H.: Class group L-functions, Duke Math. J. 79, 1–56
+(1995)
+[DFI4] Duke W., Friedlander J., and Iwaniec H.: The analytic theory of Artin L-functions of degree
+two, (in preparation)
+[DFI5] Duke W., Friedlander J., and Iwaniec H.: Representations by the determinant and mean-
+values of L-functions, to appear in the Proceedings of the Hooley Conference, Cardiff,
+July 1995
+[E] Estermann T.: On Kloosterman’s sum, Mathematika 8, 83–86 (1961)
+[FV] Forti M., and Viola C.: On large sieve type estimates for Dirichlet series operator, Proc.
+Symp. Pure Math. 24, 31–49 (1973)
+[FI] Friedlander J., and Iwaniec, H.: A mean-value theorem for character sums, Michigan Math.
+J. 39, 153–159 (1992)
+[H] Hooley C.: On the greatest prime factor of a cubic polynomial, J. Reine Angew. Math.
+303/304, 21–50 (1978)
+[I] Iwaniec H.: Fourier coefﬁcients of modular forms of half-integral weight, Invent. Math. 87,
+385–401 (1987)
+[W] Weil, A.: On some exponential sums, Proc. Nat. Acad. Sci. 34, 204–207 (1948)

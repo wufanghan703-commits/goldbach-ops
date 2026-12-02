@@ -69,3 +69,46 @@ Honest status: submission is blocked on the analytic displacement estimate.
 The verified material above is the maximal reduction we can state without it;
 the lease is kept, the task is never claimed-and-released, and no fabrication is
 involved.
+
+## 26. DFI 1997 代入核算（2026-12-03）
+
+文献：W. Duke, J. Friedlander, H. Iwaniec, *Bilinear forms with Kloosterman fractions*,
+Invent. math. 128 (1997) 23–43。归档 `reference/DFI-1997-bilinear-Kloosterman.pdf`
+（文本抽取 `.txt`，脚本 `extract_pdf.py`）。
+
+B13 讨论区引用的 `n^{1.027+ε}` 界正出自此文。我们需要的和是
+
+  S_k(n) = Σ_{g,h} α_g β_h · e(k·n·ḡ/h),   a := k·n,
+
+其中 `g ∈ (n^{0.484}, n^{0.665}]`、`h ∈ (n^{0.496}, 2n^{0.516}]`、`gh > 2n^{1.0004}`、`k ≤ K ≈ n^{0.24}`。
+
+论文主界（`‖α‖,‖β‖` 为 ℓ² 范数）：
+
+- Thm 2：`B(M,N) ≪ ‖α‖‖β‖ (a+MN)^{3/8} (M+N)^{11/48+ε}`；
+- Thm 3：`B(M,N) ≪ ‖α‖‖β‖ (a+MN)^{14/29} (M+N)^{1/58+ε}`；
+- 光滑权推论：带满足 `F^{(j,k)} ≪ η^{j+k} m^{-j} n^{-k}` 的光滑权时，右端乘 `η²`；
+- Thm H：hermitian 型同样成立；
+- (2.20) 猜想（可达强度）：`B ≪ ‖α‖‖β‖ (M+N)^{1/2} (aMN)^ε`，论文自述“out of reach of present methods”。
+
+取最坏情形 `M = n^{0.665}`、`N = n^{0.516}`（`MN = n^{1.181}`，`‖α‖‖β‖ ≈ n^{0.590}`），
+Thm 3 的指数为
+
+  0.590 + (14/29)·(1 + log_n k) + (1/58)·0.665.
+
+- `k = 1`（`a = n`）：指数 ≈ 1.08 < 1.181（略优于平凡）；
+- `k = n^{0.24}`（`a = n^{1.24}`）：指数 ≈ 1.20 > 1.181（**劣于平凡界**）；
+- 临界点：`(14/29)(1+log_n k) + 0.0115 + 0.590 = 1.181` ⇒ `log_n k ≈ 0.181`。
+
+即只有 `k ≲ n^{0.18}` 的块能拿到非平凡界，而 `K ≈ n^{0.24}` 的尾段连平凡都压不住；
+逐 `k` 求和后离 `o(n)` 差的是 `n` 的正幂次。结论：
+
+1. 此文是 `n^{1.027}` 界的确切来源，但适用条件是 `a ≪ MN`，我们的 `a = k·n ≫ MN`；
+2. 即使最好情形也远达不到 `o(n)/K`；
+3. 真正需要的正是 (2.20) 那种强度（`(M+N)^{1/2}`），目前公开方法不可及；
+4. 唯一未被讨论区排除的路线：对 `k` 做二阶矩（Cauchy–Schwarz）
+   `|Σ_k c_k S_k|² ≤ (Σ|c_k|²)(Σ_k |S_k|²)`，再用论文 §2/§3 的二阶矩（Thm 5/6♭）型大筛。
+   障碍：非对角项 `h ≠ h'` 的几何和只有 `min(K, 1/‖n(ḡ/h − ḡ'/h')‖)`，
+   而 `hh' ≤ 4n^{1.032}` 给出频率差下界 `(1/4)n^{−1.032}`，得上界 `≤ 4n^{1.032} ≫ K`，
+   需要更强平均，暂未解决。
+
+**状态**：`a ≫ MN` 的尾段目前没有可用工具；b13 租约继续持有，不释放。
