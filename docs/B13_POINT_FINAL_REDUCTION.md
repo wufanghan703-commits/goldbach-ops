@@ -300,3 +300,17 @@ So the "rows entering/leaving" obstruction is quantitatively small (`O(j)` of
 them); the hard part is the per-row `C` difference of the *matched* rows, which is
 controlled by §21's `card_window_add_le` (`O(j/L + 1)` per row) but whose weighted
 sum is the same analytic object as `farCount` itself.
+
+## 24. Class-shift bound (2026-12-02 23:45 CST)
+
+`Conjectures/Goldbach/B13CrtClass.lean` (exit 0):
+
+* `div_le_div_add_one {L x y} (hL : 0 < L) (h : x ≤ y + (L-1)) : x / L ≤ y / L + 1`
+  (via `Nat.add_div_le_div_add_div_add_one` and `(L-1)/L = 0`);
+* `card_class_shift_le {L a b r r'}`: two offsets in the same length-`L` window
+  give counts differing by at most one in either direction.
+
+Together with §21 this closes the elementary counting toolkit for the
+displacement: a row present at both `n` and `n+2j` has
+`|C(n+2j,g,h) - C(n,g,h)| ≤ (2j + L)/L + O(1)`, where the class shift costs
+`O(1)` and the window extension `O(j/L)`.
