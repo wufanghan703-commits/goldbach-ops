@@ -158,3 +158,10 @@ theorem statementTarget_of_frozenParts_savings
 故 `|farCount| ≤ (2·edge+1)·V`，而 `V = Σ|w·mh|/L ≤ log·log³·polylog = O(log^5 n)`，
 即 **`farCount = O(n^(63/64) log^5 n) = o(n)`**。数值用合成 edge（n/8）验证了 (★)。
 其余三件仍带 `n/L` 主项，正是需要 B13 论文级相消的部分。
+
+## 16. 更正：farCount 的 o(n) 未获证明（2026-12-02 22:35）
+
+§15 的结论撤回：`C = (n-2·edge-1)/L - (frac A - frac B)`，frac 项是每对 O(1)，
+因此 `farCount = -(2·edge+1)·T + R`，其中 `R = Σ w·mh·(frac B - frac A)`，只有平凡界
+`|R| ≤ Σ|w·mh|`。T 有界则首项 o(n)，但 R 需要逐对相消——这是真正的算术内容，
+不是计数技术问题。详见 `docs/B13_FARCOUNT_BOUND.md`（已更正，含合成 edge 数值验证）。
