@@ -115,3 +115,13 @@ the window mean bound, compiled with `lake env lean`, exit 0) and
 `B13EarlyTransfer.source`). The abstract `energy`/`mean` are definitionally
 the desk's `B13MeanTransfer.energy` / `B13MeanTransfer.mean`
 (`rfl` in `B13PointTaskReal.lean`).
+
+## Status (2026-12-02 15:35 +08)
+
+The desk claim on L-goldbach-b13-residual-point-concentration was released with
+reason missing_lemma after the equivalence above was machine-checked; the
+findings were posted to discussion #7344
+(https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/7344#discussioncomment-20073838).
+The remaining gate is the pointwise saving of B13EarlyTransfer.source (DFI-type
+Kloosterman fractional sums), not bookkeeping.
+
