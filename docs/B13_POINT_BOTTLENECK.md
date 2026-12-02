@@ -127,3 +127,18 @@ Kloosterman fractional sums), not bookkeeping.
 
 
 Axiom check (2026-12-02 16:05): `#print axioms B13PointTask.task_iff_saving_source` -> `[propext, Classical.choice, Quot.sound]`.
+
+## 2026-12-02 17:30 — statement bridge (verified)
+
+`B13StatementBridge.lean` (in `gb-mertens/lean/Conjectures/Goldbach/`, copy in
+`artifacts/b13/`) reproduces the desk's frozen 10,611-char statement verbatim as
+`B13Bridge.statementTarget` and proves, by definitional unfolding of the shared
+85-`let` vocabulary plus `frozenParts`:
+
+* `statementTarget_iff_pointConc : statementTarget ↔ GoldbachB13Reduction.PointConc B13WindowDelivery.frozenResidual`
+* `statementTarget_iff_saving_source : statementTarget ↔ B13MeanTransfer.saving B13EarlyTransfer.source`
+
+Both compile green with `lake env lean` (Lean 4.36.0, Mathlib fc4f59e5).
+Consequence: the desk task is *definitionally* the open B13 point-concentration
+statement and is equivalent to the pointwise mixed-integral bound
+`saving B13EarlyTransfer.source`; no accepted module on main supplies that bound.
