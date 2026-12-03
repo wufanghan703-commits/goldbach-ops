@@ -63,3 +63,26 @@ theorem abs_sum_sub_sum_le {a : Type*} [DecidableEq a]
     _ = ∑ i ∈ s ∩ t, ‖f i - g i‖ + ∑ i ∈ s \ t, ‖f i‖ + ∑ i ∈ t \ s, ‖g i‖ := by ring
 
 end B13Direct
+namespace B13Direct
+
+theorem abs_sum_mul_sub_le_of_count_diff {a : Type*} [DecidableEq a]
+    (s : Finset a) (w c1 c2 : a -> Complex) (h : ∀ i ∈ s, ‖c2 i - c1 i‖ ≤ 1) :
+    ‖∑ i ∈ s, w i * c2 i - ∑ i ∈ s, w i * c1 i‖ ≤ ∑ i ∈ s, ‖w i‖ := by
+  have hs : ∑ i ∈ s, w i * c2 i - ∑ i ∈ s, w i * c1 i
+      = ∑ i ∈ s, w i * (c2 i - c1 i) := by
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  rw [hs]
+  calc ‖∑ i ∈ s, w i * (c2 i - c1 i)‖
+      ≤ ∑ i ∈ s, ‖w i * (c2 i - c1 i)‖ := norm_sum_le _ _
+    _ ≤ ∑ i ∈ s, ‖w i‖ := by
+        apply Finset.sum_le_sum
+        intro i hi
+        rw [norm_mul]
+        calc ‖w i‖ * ‖c2 i - c1 i‖ ≤ ‖w i‖ * 1 :=
+              mul_le_mul_of_nonneg_left (h i hi) (norm_nonneg _)
+          _ = ‖w i‖ := mul_one _
+
+end B13Direct
