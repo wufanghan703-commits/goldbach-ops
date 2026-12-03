@@ -137,3 +137,21 @@ environment (Lean 4.36.0, Mathlib `fc4f59e5`).
 - **Zenodo 22260541 "Paper I AM-TRD NonLocal Theorem"** 引 Wright 的"near-diagonal shell"控制；若其 Theorem 1.1 的非局部估计恰是我们需要的形状，可作为第二条线。
 - 已核对**不适用**的：arXiv:2601.00292（Dong–Robles–Zeindler，平衡情形 `a∼M`，我们 `a=k·n`；v2 曾因漏 `L²` 因子撤稿）；DFI 1997 (1.4)/(1.6) 的 `n^{1.02}`–`n^{1.20}`；DFI Thm 2 的 `N>M^{5/6}` 条件。
 
+## 附：全站模块审计（2026-12-03 夜，负结果）
+
+- 对本地全部 `Conjectures/Goldbach/B13*.lean` 做正则检索：字符串 `saving source` / `saving B13EarlyTransfer.source` 只出现在**我们自己的**三个文件（`B13PointTaskReal.lean`、`B13StatementBridge.lean`、`B13TaskDisplacement.lean`），没有任何已验收模块证明之；`mixedIntegral` 仅在 `B13BilateralVaughanReduction.lean`（定义 + 11 处使用）与 `B13ResidualShortWindowConcentration.lean`（1 处 `change`）出现。
+- 拉取 `https://www.goldbach.tech/verified-imports.json`（6,637 模块）按 `kloosterman|bilinear|large.?sieve|exponential.?sum|weyl|vinogradov|fourier|reciprocal` 检索，命中 28 个：
+  · `MinorBilinearSplit`、`ReciprocalChordSum`、`FrontierType2B1B1BilinearExpansion` 都是**任务 statement 存根**（6–9 KB，只有一个 `theorem` 命题，无证明），不可作为限界工具；
+  · `AnalyticLargeSieve`/`FiniteLargeSieve`/`SelbergSharpLargeSieve`/`SharpMultiplicativeLargeSieve` 是通用大筛（可作辅助，但对窄带 `Σ_{g,h} α_g β_h e(knḡ/h)` 给不出 `n^{1−δ}`）；
+  · `VinogradovPolylogMinorSaving`、`Type2FixedTargetReciprocalError` 是别的任务的大证明件，形状不匹配（前者 minor-arc 的 Vinogradov 型节省，后者固定 target 的倒数误差）。
+- 结论：全站已验收模块中**不存在**可直接导入的 `saving source` 或等价的窄带双线型界；缺口仍是开放解析问题。
+
+## 附：任务元数据与冻结语句的结构注记（2026-12-03 夜）
+
+- `research/gaps.json` 中本条：`role = "lemma"`、`depends_on = []`、`imports = []`、`track = "signed-factor-windows"`、`route_source = "signed-factor-windows"`、`file = lean/Conjectures/Goldbach/B13ResidualPointConcentration.lean`、`module = Conjectures.Goldbach.B13ResidualPointConcentration`。即：**没有前置任务可借力**，必须一次性给完整证明。
+- 冻结语句尾部（与 `B13Bridge.statementTarget` 已核对一致）的关键结构：
+  · `farCount` 内部有截断 `if g ≤ ⌊n^{217/512}⌋ then 0 else C n g h − gcd(g,h)·n/(gh)`，并有 `diagonal n g h`（`|g−h| ≤ n^{2/5}`）时置 0 —— 即冻结残差**只统计 g > n^{217/512}、非近对角、gcd(g,h)∣n、且 gh > narrowProduct 的长左行**；
+  · `outsideLow` 用 `lowExteriorWindow`、`outsideHigh` 用 `integral n (u i) (vh j) (K n / j.2.2)`，二者都带 `clipTarget`（`gcd(step,n) ≤ n^{1/2048}`）与 `clipSquare`（`squareFree`）过滤；
+  · `residual = (farCount + insideHigh) + (outsideLow + outsideHigh)`，`energy = (‖residual‖/n)²`，`mean` 是 √n 窗平均；目标 `energy n ≤ mean n n.sqrt + e`。
+- 这解释了为什么"直接放缩"不可行：截断、对角排除、clip 过滤都是把某个 Weil/深层弧求和**已经算完**的残差，剩下的正是这些残差的和为 o(n)。
+
