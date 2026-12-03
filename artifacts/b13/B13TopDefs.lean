@@ -260,4 +260,7 @@ noncomputable def energy := fun n : ℕ => (‖residual n‖/(n : ℝ))^2
 noncomputable def mean := fun (n H : ℕ) =>
   (∑ j ∈ Finset.range (H+1), energy (n+2*j))/((H+1 : ℕ) : ℝ)
 
+noncomputable def target : Prop :=
+  ∀ e : ℝ, 0 < e → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n → energy n ≤ mean n n.sqrt + e
+
 end B13D
