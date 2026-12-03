@@ -51,4 +51,21 @@ theorem Xf_sdiff_card_le {U B1 Lcap : ℕ → ℕ} (n m : ℕ) :
         + (B1 m - U m) * (Lcap n / (U m + 1)) + (B1 m - U m) * (m - n) := by
         linarith
 
+/-- The same drift bound with `n` and `m` interchanged (rows that disappear). -/
+theorem Xf_sdiff_card_le_swap {U B1 Lcap : ℕ → ℕ} (n m : ℕ) :
+    (Xf U B1 Lcap n \ Xf U B1 Lcap m).card
+      ≤ (B1 n - B1 m) * (n / (U n + 1)) + (U m - U n) * (n / (U n + 1))
+        + (B1 n - U n) * (Lcap m / (U n + 1)) + (B1 n - U n) * (n - m) :=
+  Xf_sdiff_card_le (U := U) (B1 := B1) (Lcap := Lcap) m n
+
+/-- Symmetric-difference version: both the appearing and the disappearing rows
+are controlled by the same formula. -/
+theorem Xf_symm_card_le {U B1 Lcap : ℕ → ℕ} (n m : ℕ) :
+    (Xf U B1 Lcap n \ Xf U B1 Lcap m).card + (Xf U B1 Lcap m \ Xf U B1 Lcap n).card
+      ≤ ((B1 n - B1 m) * (n / (U n + 1)) + (U m - U n) * (n / (U n + 1))
+          + (B1 n - U n) * (Lcap m / (U n + 1)) + (B1 n - U n) * (n - m))
+        + ((B1 m - B1 n) * (m / (U m + 1)) + (U n - U m) * (m / (U m + 1))
+          + (B1 m - U m) * (Lcap n / (U m + 1)) + (B1 m - U m) * (m - n)) :=
+  add_le_add (Xf_sdiff_card_le_swap n m) (Xf_sdiff_card_le n m)
+
 end B13XDrift
