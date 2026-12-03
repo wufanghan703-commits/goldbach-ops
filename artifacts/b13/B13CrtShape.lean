@@ -1,5 +1,6 @@
 import Mathlib
 import Conjectures.Goldbach.B13CrtGeneral
+import Conjectures.Goldbach.B13CrtDeviation
 import Conjectures.Goldbach.B13FarCountHit
 
 /-!
@@ -59,5 +60,15 @@ theorem C_le_main_window {n g h edge : ℕ} (hg : 0 < g) (hh : 0 < h)
       (n - 2 * edge) / Nat.lcm g h + 1 := by
   rw [filter_window_dvd_eq_ico h1 he]
   exact B13CrtGeneral.C_le_edge hg hh h2edge
+
+/-- `C n g h` differs from `(n - 2*edge)/lcm g h` by at most one (statement shape). -/
+theorem C_close_main_window {n g h edge : ℕ} (hg : 0 < g) (hh : 0 < h)
+    (hd : Nat.gcd g h ∣ n) (h1 : 1 ≤ n) (he : edge < n) (h2edge : 2 * edge ≤ n)
+    (hLe : Nat.lcm g h + 2 * edge < n) :
+    |((((Finset.Icc 1 (n - 1)).filter
+          (fun t => g ∣ t ∧ h ∣ (n - t) ∧ edge < t ∧ edge < n - t)).card : ℕ) : ℤ) -
+        (((n - 2 * edge) / Nat.lcm g h : ℕ) : ℤ)| ≤ 1 := by
+  rw [filter_window_dvd_eq_ico h1 he]
+  exact B13CrtDeviation.card_close_main hg hh hd h2edge hLe
 
 end B13CrtShape
