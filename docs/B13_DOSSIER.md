@@ -69,3 +69,9 @@ lake env lean Conjectures\Goldbach\B13WeightDrift3.lean
 
 `B13Bridge.statementTarget` 与领取回执里的冻结语句逐字一致（双方去空白后均为 9,579 字符，
 比对脚本 `b13/check_statement.py`）：这是提交前的硬性要求，避免 statement mismatch。
+
+## 语句形状覆盖（2026-12-03）
+
+- C：B13CrtShape.filter_window_dvd_eq_ico 证明冻结语句的 (Icc 1 (n-1)).filter (...) 窗口与 Ico (edge+1) (n-edge) 窗口相等；C_le_one_window / C_le_main_window / C_close_main_window 均以语句原样形状陈述。
+- X：B13XDrift.Xf 与语句 let X 逐字一致（U n < i.1 ∧ i.1 ≤ B1 n ∧ 1 ≤ i.2 ∧ i.2 ≤ n ∧ Lcap n < i.1*i.2 ∧ i.1*i.2 ≤ n），Xf 的漂移界直接适用于语句。
+- arCount 行和：bs_double_sum_dev_le（偏差项）+ bs_edge_main_le（主项）已就位；行漂移用 B13XDriftCount.drift_card_le。

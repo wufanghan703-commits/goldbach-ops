@@ -65,4 +65,45 @@ theorem abs_double_sum_dev_le {ι κ : Type*} (s : Finset ι) (t : Finset κ)
   intro j hj
   rfl
 
+/-- Main-term bound: the `2*edge/L` part of the row sum is at most `2*edge` times
+the total absolute weight (since `1/L ≤ 1`). -/
+theorem abs_edge_main_le {ι κ : Type*} (s : Finset ι) (t : Finset κ)
+    (w : ι → ℝ) (mh : κ → ℝ) (L : ι → κ → ℕ) (edge : ℕ)
+    (hL : ∀ i ∈ s, ∀ j ∈ t, 1 ≤ L i j) :
+    |∑ i ∈ s, ∑ j ∈ t, w i * mh j * ((2 * (edge : ℝ)) / (L i j : ℝ))| ≤
+      (2 * (edge : ℝ)) * ∑ i ∈ s, ∑ j ∈ t, |w i * mh j| := by
+  have h1 : ∀ i ∈ s, ∀ j ∈ t,
+      |w i * mh j * ((2 * (edge : ℝ)) / (L i j : ℝ))| ≤
+        (2 * (edge : ℝ)) * |w i * mh j| := by
+    intro i hi j hj
+    rw [abs_mul, abs_mul]
+    have hLpos : (0 : ℝ) ≤ (L i j : ℝ) := by positivity
+    have hL1 : (1 : ℝ) ≤ (L i j : ℝ) := by exact_mod_cast hL i hi j hj
+    have hdiv : |((2 * (edge : ℝ)) / (L i j : ℝ))| ≤ 2 * (edge : ℝ) := by
+      rw [abs_div, abs_of_nonneg (by positivity : (0:ℝ) ≤ 2 * (edge : ℝ)), abs_of_nonneg hLpos]
+      exact div_le_self (by positivity) hL1
+    calc |w i| * |mh j| * |((2 * (edge : ℝ)) / (L i j : ℝ))|
+        ≤ |w i| * |mh j| * (2 * (edge : ℝ)) := by
+          exact mul_le_mul_of_nonneg_left hdiv (by positivity)
+      _ = (2 * (edge : ℝ)) * (|w i| * |mh j|) := by ring
+  calc |∑ i ∈ s, ∑ j ∈ t, w i * mh j * ((2 * (edge : ℝ)) / (L i j : ℝ))|
+      = |∑ i ∈ s, ∑ j ∈ t, (w i * mh j) * ((2 * (edge : ℝ)) / (L i j : ℝ))| := by
+        simp only [mul_assoc]
+    _ ≤ ∑ i ∈ s, ∑ j ∈ t, |w i * mh j * ((2 * (edge : ℝ)) / (L i j : ℝ))| := by
+        refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
+        apply Finset.sum_le_sum
+        intro i hi
+        exact Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ i ∈ s, ∑ j ∈ t, (2 * (edge : ℝ)) * |w i * mh j| := by
+        apply Finset.sum_le_sum
+        intro i hi
+        apply Finset.sum_le_sum
+        intro j hj
+        exact h1 i hi j hj
+    _ = (2 * (edge : ℝ)) * ∑ i ∈ s, ∑ j ∈ t, |w i * mh j| := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [Finset.mul_sum]
+
 end B13CrtDeviation
