@@ -28,3 +28,13 @@
 - 会话中「已编译 count_witness_unique / shared_factor_support」与我们的 `B13FarCountHit`、
   权重漂移引理同层级，不构成新的可提交素材。
 - 因此该链接对"提交"没有直接帮助；可用作核对与补强的参考。
+## 核对（2026-12-04 04:15）：`¬ p ∣ n` 冗余性的语句级验证
+
+- 语句 `statement.txt:103` 的 `longLow` 过滤器确实含 `j.1.Prime ∧ ¬j.1 ∣ n`；`farCount`（`statement.txt:156-164`）
+  的分支谓词是 `lowKept n g h ∧ g.gcd h ∣ n ∧ ¬(g*h ≤ narrowProduct n)`。
+- `lowKept`（`statement.txt:109-111`）含 `originalInside n g h`，后者（`:71-74`）含
+  `v.gcd n ≤ ⌊n^{1/128}⌋`，此处 `v = vl j = g`? 注意：farCount 里 `h := vl j`，`g := u i`。
+- 于是若 `p = j.1 ∣ n` 且 `p ∣ h`（`h = p·a`），则 `p ∣ gcd(h,n) ≤ ⌊n^{1/128}⌋`，
+  只需 `p > n^{1/128}` 即矛盾。据 `Y` 的构造 `p ∈ (n^{1/16}, n^{33/64}]`，故成立。
+- 结论：在 `farCount` 内可把 `¬ j.1 ∣ n` 从 `longLow` 去掉而不改变每个 n 的值；
+  形式化为 `farCount_congr_of_drop_p_not_dvd`。**前置**：先把 `Y`、`u`、`vl` 的定义暴露为顶层 def（与 88 个 let 的重定义同一工程）。
