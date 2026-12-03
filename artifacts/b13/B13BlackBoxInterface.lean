@@ -165,4 +165,97 @@ theorem displacementSmall_const_mul (c : ℂ) {f : ℕ → ℂ}
       _ = e * (n : ℝ) := by
           field_simp [hcpos.ne']
 
+
+/-- Power-saving form with a logarithmic loss (the shape in which published
+Kloosterman bounds are usually stated): a bound `C n^{1-δ} (log n)^k` with
+`δ > 0`, `k ≥ 1` suffices. -/
+theorem statementTarget_of_power_saving_log {δ C : ℝ} (hδ : 0 < δ) (hC : 0 < C)
+    {k : ℕ} (hk : 0 < k)
+    (h : ∃ N : ℕ, ∀ n ≥ N, Even n → ∀ j : ℕ, j ≤ n.sqrt →
+      ‖B13EarlyTransfer.source (n + 2 * j) - B13EarlyTransfer.source n‖
+        ≤ C * (n : ℝ) ^ (1 - δ) * (Real.log (n : ℝ)) ^ k) :
+    B13Bridge.statementTarget := by
+  apply statementTarget_of_kloostermanInput
+  intro e he
+  have hδ2 : (0 : ℝ) < δ / 2 := by positivity
+  have hlog : Asymptotics.IsLittleO Filter.atTop (fun x : ℝ => Real.log x)
+      (fun x : ℝ => x ^ (δ / (2 * (k : ℝ)))) :=
+    isLittleO_log_rpow_atTop (by positivity)
+  have hpow : Asymptotics.IsLittleO Filter.atTop (fun x : ℝ => (Real.log x) ^ k)
+      (fun x : ℝ => (x ^ (δ / (2 * (k : ℝ)))) ^ k) := hlog.pow hk
+  have hEq : ∀ x : ℝ, 0 ≤ x → ((x) ^ (δ / (2 * (k : ℝ)))) ^ k = x ^ (δ / 2) := by
+    intro x hx
+    rw [← Real.rpow_natCast (x ^ (δ / (2 * (k : ℝ)))) k]
+    rw [← Real.rpow_mul hx]
+    congr 1
+    field_simp
+  have hcomp : Asymptotics.IsLittleO Filter.atTop (fun n : ℕ => (Real.log (n : ℝ)) ^ k)
+      (fun n : ℕ => (n : ℝ) ^ (δ / 2)) :=
+    (hpow.comp_tendsto tendsto_natCast_atTop_atTop).congr (fun _ => rfl)
+      (fun n => hEq (n : ℝ) (Nat.cast_nonneg n))
+  have hPev : ∀ᶠ n : ℕ in Filter.atTop, (Real.log (n : ℝ)) ^ k ≤ (n : ℝ) ^ (δ / 2) := by
+    filter_upwards [hcomp.bound (by norm_num : (0 : ℝ) < 1),
+      Filter.eventually_ge_atTop (1 : ℕ)] with n hn hn1
+    have hnpos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn1
+    have hlog1 : 0 ≤ Real.log (n : ℝ) := Real.log_nonneg (by exact_mod_cast hn1)
+    have hpk : 0 ≤ (Real.log (n : ℝ)) ^ k := pow_nonneg hlog1 k
+    have hrp : 0 ≤ (n : ℝ) ^ (δ / 2) := Real.rpow_nonneg (Nat.cast_nonneg n) _
+    simpa [Real.norm_eq_abs, abs_of_nonneg hlog1, abs_of_nonneg hpk, abs_of_nonneg hrp] using hn
+  have hQev : ∀ᶠ n : ℕ in Filter.atTop, (n : ℝ) ^ (-(δ / 2)) ≤ e / C := by
+    have htend : Filter.Tendsto (fun n : ℕ => (n : ℝ) ^ (-(δ / 2))) Filter.atTop (nhds 0) := by
+      have hr : Filter.Tendsto (fun x : ℝ => x ^ (-(δ / 2))) Filter.atTop (nhds 0) :=
+        tendsto_rpow_neg_atTop hδ2
+      exact hr.comp tendsto_natCast_atTop_atTop
+    have hlt := (tendsto_order.1 htend).2 (e / C) (div_pos he hC)
+    exact hlt.mono (fun n hn => le_of_lt hn)
+  obtain ⟨NP, hNP⟩ := Filter.eventually_atTop.1 hPev
+  obtain ⟨NQ, hNQ⟩ := Filter.eventually_atTop.1 hQev
+  obtain ⟨N, hN⟩ := h
+  refine ⟨max N (max NP (max NQ 1)), ?_⟩
+  intro n hn hev2 j hj
+  have hN' : N ≤ n := le_trans (le_max_left _ _) hn
+  have hNP' : NP ≤ n :=
+    le_trans (le_max_left NP (max NQ 1)) (le_trans (le_max_right N _) hn)
+  have hNQ' : NQ ≤ n :=
+    le_trans (le_max_left NQ 1) (le_trans (le_max_right NP _) (le_trans (le_max_right N _) hn))
+  have hn1 : 1 ≤ n :=
+    le_trans (le_max_right NQ 1) (le_trans (le_max_right NP _) (le_trans (le_max_right N _) hn))
+  have hnpos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn1
+  have hlog1 : 0 ≤ Real.log (n : ℝ) := Real.log_nonneg (by exact_mod_cast hn1)
+  have hpk : 0 ≤ (Real.log (n : ℝ)) ^ k := pow_nonneg hlog1 k
+  have hP := hNP n hNP'
+  have hQ := hNQ n hNQ'
+  have hprod : (Real.log (n : ℝ)) ^ k * (n : ℝ) ^ (-δ) ≤ e / C := by
+    have hfac : (n : ℝ) ^ (-δ) = (n : ℝ) ^ (-(δ / 2)) * (n : ℝ) ^ (-(δ / 2)) := by
+      rw [← Real.rpow_add hnpos]
+      congr 1
+      ring
+    have h3 : (Real.log (n : ℝ)) ^ k * (n : ℝ) ^ (-(δ / 2)) ≤ 1 := by
+      have hmul : (n : ℝ) ^ (δ / 2) * (n : ℝ) ^ (-(δ / 2)) = 1 := by
+        rw [← Real.rpow_add hnpos]
+        simp
+      calc (Real.log (n : ℝ)) ^ k * (n : ℝ) ^ (-(δ / 2))
+          ≤ (n : ℝ) ^ (δ / 2) * (n : ℝ) ^ (-(δ / 2)) :=
+            mul_le_mul_of_nonneg_right hP (Real.rpow_nonneg (Nat.cast_nonneg n) _)
+        _ = 1 := hmul
+    calc (Real.log (n : ℝ)) ^ k * (n : ℝ) ^ (-δ)
+        = ((Real.log (n : ℝ)) ^ k * (n : ℝ) ^ (-(δ / 2))) * (n : ℝ) ^ (-(δ / 2)) := by
+          rw [hfac]; ring
+      _ ≤ 1 * (n : ℝ) ^ (-(δ / 2)) :=
+          mul_le_mul_of_nonneg_right h3 (Real.rpow_nonneg (Nat.cast_nonneg n) _)
+      _ ≤ e / C := by
+          simpa using hQ
+  have hb := hN n hN' hev2 j hj
+  have hfac1 : (n : ℝ) ^ (1 - δ) = (n : ℝ) * (n : ℝ) ^ (-δ) := by
+    rw [show (1 : ℝ) - δ = 1 + (-δ) by ring, Real.rpow_add hnpos, Real.rpow_one]
+  calc ‖B13EarlyTransfer.source (n + 2 * j) - B13EarlyTransfer.source n‖
+      ≤ C * (n : ℝ) ^ (1 - δ) * (Real.log (n : ℝ)) ^ k := hb
+    _ = C * ((n : ℝ) * ((Real.log (n : ℝ)) ^ k * (n : ℝ) ^ (-δ))) := by
+        rw [hfac1]; ring
+    _ ≤ C * ((n : ℝ) * (e / C)) := by
+        apply mul_le_mul_of_nonneg_left _ (le_of_lt hC)
+        exact mul_le_mul_of_nonneg_left hprod (Nat.cast_nonneg n)
+    _ = e * (n : ℝ) := by
+        field_simp [hC.ne']
+
 end B13BlackBox

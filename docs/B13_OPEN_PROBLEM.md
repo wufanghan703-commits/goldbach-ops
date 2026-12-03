@@ -95,3 +95,15 @@ a missing `L^2` factor, so it must be treated with care.
 
 Reproduction: `lake build Conjectures.Goldbach.B13BlackBoxInterface` in the pinned
 environment (Lean 4.36.0, Mathlib `fc4f59e5`).
+
+## 附：支持对数损耗的自动化接口（2026-12-03 追加）
+
+`B13BlackBoxInterface.statementTarget_of_power_saving_log`（已 kernel 验证）表明：只要有人证明对某个 `δ > 0`、`k ≥ 1` 成立
+
+```
+∀ ε > 0, ∃ N, ∀ n ≥ N, Even n → ∀ j ≤ n.sqrt,
+  ‖source (n+2j) − source n‖ ≤ ε · n · (log n)^k
+```
+
+的**对数损耗版**（`C·n^{1−δ}·(log n)^k` 直接可推目标），即可 `exact statementTarget_of_kloosterman_input` 收尾——这覆盖了文献中常见的 `n^{1−δ}(log n)^k` 型估计，不再要求干净的 `o(n)` 形式。
+
