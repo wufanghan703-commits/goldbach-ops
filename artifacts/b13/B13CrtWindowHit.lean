@@ -15,7 +15,7 @@ open B13CrtExist
 theorem exists_in_window {n g h edge : ℕ} (hg : 0 < g) (hh : 0 < h)
     (hd : Nat.gcd g h ∣ n) (h2edge : 2 * edge ≤ n)
     (hLe : Nat.lcm g h + 2 * edge < n) :
-    ∃ t, edge < t ∧ t < n - edge ∧ g ∣ t ∧ h ∣ (n - t) := by
+    ∃ t, edge < t ∧ t < n - edge ∧ t ≤ edge + Nat.lcm g h ∧ g ∣ t ∧ h ∣ (n - t) := by
   obtain ⟨t₀, ht₀L, hgt, hht⟩ := exists_solution hg hh hd
   set L := Nat.lcm g h with hLdef
   have hLpos : 0 < L := Nat.lcm_pos hg hh
@@ -24,7 +24,7 @@ theorem exists_in_window {n g h edge : ℕ} (hg : 0 < g) (hh : 0 < h)
   have hhL : h ∣ L := Nat.dvd_lcm_right g h
   by_cases hcase : edge < t₀
   · have htlt : t₀ < n - edge := by omega
-    exact ⟨t₀, hcase, htlt, by simpa [hLdef] using hgt, by simpa [hLdef] using hht⟩
+    exact ⟨t₀, hcase, htlt, by omega, by simpa [hLdef] using hgt, by simpa [hLdef] using hht⟩
   · push Not at hcase
     set k := (edge - t₀) / L + 1 with hkdef
     set t := t₀ + k * L with htdef
@@ -54,6 +54,6 @@ theorem exists_in_window {n g h edge : ℕ} (hg : 0 < g) (hh : 0 < h)
         omega
       rw [hsub]
       exact Nat.dvd_sub hht hLk
-    exact ⟨t, ht_gt, ht_lt, hgt', hht'⟩
+    exact ⟨t, ht_gt, ht_lt, ht_le, hgt', hht'⟩
 
 end B13CrtWindowHit
