@@ -78,17 +78,28 @@ theorem Xf_mono_U {U₁ U₂ B1 Lcap : ℕ → ℕ} (hU : ∀ n, U₁ n ≤ U₂
   exact ⟨lt_of_le_of_lt (hU n) hi.1, hi.2.1, hi.2.2.1, hi.2.2.2⟩
 
 /-- Raising the upper bound `B1` enlarges the row set. -/
-theorem Xf_mono_B1 {U B₁ B₂ Lcap : ℕ → ℕ} (hB : ∀ n, B₁ n ≤ B₂ n) (n : ℕ) :
-    Xf U B₁ Lcap n ⊆ Xf U B₂ Lcap n := by
+theorem Xf_mono_B1 {U B1₁ B1₂ Lcap : ℕ → ℕ} (hB : ∀ n, B1₁ n ≤ B1₂ n) (n : ℕ) :
+    Xf U B1₁ Lcap n ⊆ Xf U B1₂ Lcap n := by
   intro i hi
   rw [mem_Xf_iff] at hi ⊢
   exact ⟨hi.1, le_trans hi.2.1 (hB n), hi.2.2.1, hi.2.2.2⟩
 
-/-- Lowering the product cutoff `Lcap` enlarges the row set. -/
-theorem Xf_mono_Lcap {U B1 L₁ L₂ : ℕ → ℕ} (hL : ∀ n, L₁ n ≤ L₂ n) (n : ℕ) :
-    Xf U B1 L₂ n ⊆ Xf U B1 L₁ n := by
+/-- Lowering the product threshold `Lcap` enlarges the row set. -/
+theorem Xf_mono_Lcap {U B1 Lcap₁ Lcap₂ : ℕ → ℕ} (hL : ∀ n, Lcap₂ n ≤ Lcap₁ n) (n : ℕ) :
+    Xf U B1 Lcap₁ n ⊆ Xf U B1 Lcap₂ n := by
   intro i hi
   rw [mem_Xf_iff] at hi ⊢
-  exact ⟨hi.1, hi.2.1, hi.2.2.1, ⟨lt_of_le_of_lt (hL n) hi.2.2.2.1, hi.2.2.2.2⟩⟩
+  exact ⟨hi.1, hi.2.1, hi.2.2.1, lt_of_le_of_lt (hL n) hi.2.2.2.1, hi.2.2.2.2⟩
+
+/-- The combined parameter monotonicity: a smaller `U`, a larger `B1` and a smaller
+`Lcap` all make `X n` grow.  This is the reusable form for drift estimates. -/
+theorem Xf_mono_params {U U' B1 B1' Lcap Lcap' : ℕ → ℕ}
+    (hU : ∀ n, U' n ≤ U n) (hB : ∀ n, B1 n ≤ B1' n) (hL : ∀ n, Lcap' n ≤ Lcap n) (n : ℕ) :
+    Xf U B1 Lcap n ⊆ Xf U' B1' Lcap' n := by
+  intro i hi
+  rw [mem_Xf_iff] at hi ⊢
+  exact ⟨lt_of_le_of_lt (hU n) hi.1, le_trans hi.2.1 (hB n), hi.2.2.1,
+    lt_of_le_of_lt (hL n) hi.2.2.2.1, hi.2.2.2.2⟩
+
 
 end B13XDrift
