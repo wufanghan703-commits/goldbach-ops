@@ -160,3 +160,20 @@ environment (Lean 4.36.0, Mathlib `fc4f59e5`).
 - **数值探针在真实区间无效**：`n ≤ 2^64` 时 `C ≡ 0`，`farCount = −n·T(n)`（`T = Σ w·mh/L`）；`D:\CR400BF-5033\goldbach-env13\disp_probe.py` 实测 n=200000、j∈{1,10,100}：`|farCount(n+2j) − farCount(n)|/n = 5.98e-2, 6.54e-3, 1.41e-1` —— 这些"位移"全部来自退化区里 `T(n)` 随行集合的变化，**不能外推到 n > 2^64 的真区间**。所以位移估计必须纯解析/组合证明，不能靠数值筛选哪一件最硬。
 - 四件拆分（`displacementSmall_frozen_of_parts` 已形式化）：`farCount` 有积木 `InX_drift_left/right`、`drift_card_le`、`C_le_one_window`、`abs_FPrime_sub_le`、`muWeight_drift`、`rowWeight_drift`，但行集合漂移粗界 O(n)（`B1(m)−B1(n)` 每步 ≤1 乘 n 不省），要压到 o(n) 需更细的 `u > Lcap ∧ u ≤ n` 联动分析；三个积分项（`insideHigh`/`outsideLow`/`outsideHigh`）的位移是振荡积分对参数 n 的导数问题，对应 desk 的 distance 链，难度集中在"√n 窗口内变化率"。
 
+
+## 行集漂移工具链（2026-12-03 晚，全部 kernel 验证）
+
+新增的无条件结果（rtifacts/b13/B13XDrift*.lean）：
+
+- Xf 参数单调性：U' ≤ U, B1 ≤ B1', Lcap' ≤ Lcap ⇒ Xf U B1 Lcap n ⊆ Xf U' B1' Lcap' n（Xf_mono_params）。
+- 差集嵌入：Xf m \ Xf n ⊆ (Xf m).filter (i.1 ≤ U n ∨ i.1*i.2 ≤ Lcap n ∨ B1 n < i.1 ∨ n < i.1*i.2)（Xf_sdiff_subset_filter）。
+- 四类行数界（B13XDriftCard）：
+  |{B1 n < i.1}| ≤ (B1 m − B1 n)·m/(U m+1)，
+  |{i.1 ≤ U n}| ≤ (U n − U m)·m/(U m+1)，
+  |{i.1·i.2 ≤ Lcap n}| ≤ (B1 m − U m)·(Lcap n/(U m+1))，
+  |{n < i.1·i.2}| ≤ (B1 m − U m)·(m − n)。
+- 总漂移界（B13XDriftTotal）：上四式相加；另有 Xf_sdiff_card_le_swap、Xf_symm_card_le（ops 提交 96510ba、d5445d5）。
+
+**用途与限制**：这些只控制索引集 Xf 的行数变化。要把它们变成 arCount 的位移估计，还需要行权重 w n i 的 
+^{o(1)} 型界（|muWeight| ≤ τ(i.1)、|FPrime| ≤ τ(i.2)·log i.2，而 Mathlib 里只有平凡的 τ(m) ≤ m）；因此离散部分的 
+^{3/4+o(1)} 位移界目前是**纸面推导**，未形式化。解析核心（三件积分项的位移）完全不受这些工具影响，仍是 DisplacementSmall frozenResidual 的实质内容。
