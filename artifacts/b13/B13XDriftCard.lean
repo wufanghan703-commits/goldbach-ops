@@ -6,7 +6,7 @@ import Conjectures.Goldbach.B13XDrift
 
 `B13XDrift.Xf_sdiff_subset_filter` shows that a row new in `Xf m` (relative to
 `Xf n`) crosses one of `U n`, `Lcap n`, `B1 n`, `n`.  This file bounds the two
-"single-coordinate" classes:
+single-coordinate classes:
 
 * rows with `B1 n < a` — at most `(B1 m - B1 n) * (m / (U m + 1))`;
 * rows with `a ≤ U n` — at most `(U n - U m) * (m / (U m + 1))`.
