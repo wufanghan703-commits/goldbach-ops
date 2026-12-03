@@ -101,5 +101,29 @@ theorem Xf_mono_params {U U' B1 B1' Lcap Lcap' : ℕ → ℕ}
   exact ⟨lt_of_le_of_lt (hU n) hi.1, le_trans hi.2.1 (hB n), hi.2.2.1,
     lt_of_le_of_lt (hL n) hi.2.2.2.1, hi.2.2.2.2⟩
 
+/-- Every row of `Xf m` that is not a row of `Xf n` must cross one of the four bounds
+`U n`, `Lcap n`, `B1 n`, `n`.  This is the exact membership form of the drift. -/
+theorem Xf_sdiff_subset_filter {U B1 Lcap : ℕ → ℕ} (n m : ℕ) :
+    Xf U B1 Lcap m \ Xf U B1 Lcap n ⊆
+      (Xf U B1 Lcap m).filter
+        (fun i => i.1 ≤ U n ∨ i.1 * i.2 ≤ Lcap n ∨ B1 n < i.1 ∨ n < i.1 * i.2) := by
+  intro i hi
+  rw [Finset.mem_sdiff] at hi
+  obtain ⟨hm, hn⟩ := hi
+  rw [Finset.mem_filter]
+  refine ⟨hm, ?_⟩
+  rw [mem_Xf_iff] at hm
+  by_contra h
+  push_neg at h
+  obtain ⟨hU, hL, hB, hN⟩ := h
+  have ha1 : 1 ≤ i.1 := by omega
+  have hb2 : i.2 ≤ n := by
+    have hle : i.2 ≤ i.1 * i.2 := Nat.le_mul_of_pos_left i.2 ha1
+    omega
+  have hmem : i ∈ Xf U B1 Lcap n := by
+    rw [mem_Xf_iff]
+    exact ⟨hU, hB, ⟨hm.2.2.1.1, hb2⟩, ⟨hL, hN⟩⟩
+  exact hn hmem
+
 
 end B13XDrift
