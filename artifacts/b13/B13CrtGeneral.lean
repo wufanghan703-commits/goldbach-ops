@@ -60,4 +60,17 @@ theorem card_dvd_le {n g h a b : ℕ} (hg : 0 < g) (hh : 0 < h) (hb : b ≤ n) :
     · exact (modEq_lcm hle hn2 hn1 hg2 hg1 hh2 hh1).symm
   exact GoldbachB13Crt.card_le_of_pairwise_modEq hL S hsub hmod
 
+
+/-- Edge form: inside the nontrivial window (edge, n - edge) the count of
+solutions of g | t, h | (n - t) is at most (n - 2 * edge) / lcm g h + 1. -/
+theorem C_le_edge {n g h edge : ℕ} (hg : 0 < g) (hh : 0 < h) (h2 : 2 * edge ≤ n) :
+    ((Finset.Ico (edge + 1) (n - edge)).filter (fun t => g ∣ t ∧ h ∣ (n - t))).card
+      ≤ (n - 2 * edge) / Nat.lcm g h + 1 := by
+  have hb : n - edge ≤ n := Nat.sub_le n edge
+  have hcard := card_dvd_le (n := n) (g := g) (h := h) (a := edge + 1) (b := n - edge) hg hh hb
+  have hsub : n - edge - (edge + 1) ≤ n - 2 * edge := by omega
+  have hle : (n - edge - (edge + 1)) / Nat.lcm g h ≤ (n - 2 * edge) / Nat.lcm g h :=
+    Nat.div_le_div_right hsub
+  exact le_trans hcard (by omega)
+
 end B13CrtGeneral
