@@ -60,3 +60,14 @@ Wright, *Trilinear Kloosterman fractions II: subdyadic intervals and nearly bala
 仍 **> n^{1}**：需要的是 `o(n)`，即指数 `< 1−δ`。所以即使 2026-08 最新结果也只到 `n^{1.24}`，距目标差 `n^{0.24}` 量级。
 
 结论不变：无已发表结果能闭合；下一步只能等新数学或联系作者询问该参数段是否有未发表改进。
+
+
+## 6. 2026-12-04 跟踪命中：Pascadi, arXiv:2611.34917
+
+Alexandru Pascadi, *Sums of Kloosterman fractions and applications*（2026-11-25，51 页）。摘要：用自守形式谱理论改进双线/三线 Kloosterman 分数和，在 `M=N` 且 `A` 小时比平凡界省 `N^{1/12} A^{1/3}`；应用包括 ζ 二阶矩扭结 Dirichlet 多项式长度 `T^{0.532}`（超 Bettin–Chandee–Radziwill `T^{0.515}`、Dong–Robles–Zeindler `T^{0.518}`）与非平衡卷积分布水平（超 Fouvry–Radziwiłł / Wright / DRZ）。
+
+对我们的参数点：平凡界 `n^{1.300}`，按 `N^{1/12}A^{1/3}` 的最乐观节省 `n^{-0.043-0.080}` 得 **`n^{1.18}`** 左右，仍 `> n`；且其定理前提 `M=N`、`A` 小，我们 `M/N = n^{0.15}`、`A = n^{0.24}` 不满足。结论：仍闭合不了；但它给出的谱方法（Deshouillers–Iwaniec + 带 level 平均的大筛）是唯一可能突破 `n^{1.18}` 的现成技术路线。
+
+## 7. 已发布征询
+
+已在 desk 讨论区发帖征询：https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/7344#discussioncomment-20113528 （参数区间、已发表最强界、所需指数）。
