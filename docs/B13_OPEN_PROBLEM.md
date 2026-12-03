@@ -107,3 +107,33 @@ environment (Lean 4.36.0, Mathlib `fc4f59e5`).
 
 的**对数损耗版**（`C·n^{1−δ}·(log n)^k` 直接可推目标），即可 `exact statementTarget_of_kloosterman_input` 收尾——这覆盖了文献中常见的 `n^{1−δ}(log n)^k` 型估计，不再要求干净的 `o(n)` 形式。
 
+## 附：source 的显式结构（2026-12-03 夜核对定义后补）
+
+从 `B13BilateralVaughanReduction.lean` 逐字取出（行号见该文件）：
+
+- `phase x = exp(2πix·I)`；`plainPolynomial n a t = Σ_{m≤n} a_m e(mt)`；
+- `wide n B H = ⋃_{q≤B, (a,q)=1} {t : |t − a/q| ≤ H/(q n)}`，`H = cutoffH n = 256·⌊n^{1/3}⌋·log₂(n+2)²`，`B = cutoffB n = ⌊n^{1/3}⌋`，故 `|wide| ≲ n^{−1/3} log³ n`；
+- `lowBandCoefficient U B m = Σ_{a|m, U<a≤B, U<m/a} lowMoebiusWeight(U,a)·Λ(m/a)`，`U = cutoffU n = ⌊n^{1/16}⌋`，`B = lowCut n = ⌊n^{1/4}⌋`；
+- `lowCoefficients n m = lowBandCoefficient (cutoffU n) (lowCut n) m`，**支撑 m ≤ n（因为 a ≤ n^{1/4}、b = m/a 可取到 n/a）**；
+- `bandCoefficient n lo hi w m = Σ_{a|m, lo<a≤hi, U<m/a} (Σ_{d|a, U<d} μ(d))·w(m/a)`，`lo = n^{1/3}`，`hi = upperCut n = ⌊n^{2/3}⌋`，故 m ∈ (n^{1/3}, n]；
+- `source n = ∫_{[0,1] ∩ wideᶜ} P_low(t)·P_band(t)·e(−nt) dt`。
+
+推论（解释为什么没有"小支撑"捷径）：把指示函数换成 1，则
+
+`∫₀¹ P_low P_band e(−nt) = Σ_{m₁+m₂=n} low(m₁)·band(m₂)`，
+
+其中 m₁ 可到 n 量级、m₂ ∈ (n^{1/3}, n]，项数 ~n、每项 ≲ τ(m₁)τ(m₂)log²n——**没有小支撑**；
+`wide` 部分又被 `|wide| ≈ n^{−1/3}log³` 与 `‖P_low‖_∞ ≈ n log n`、`‖P_band‖_∞ ≈ n log n` 卡住，
+粗界只能到 `n^{5/3}` 甚至更差。真正要做的是 `Σ_{ab+cd=n}` 的带 μ/Λ 权四变量计数
+（`a ≤ n^{1/4}`, `c ∈ (n^{1/3}, n^{2/3}]`），即 DFI/Kloosterman 双线性形式的对象——与 §2 的结论一致。
+
+## 附：2026-12-03 夜文献侦察（候选线索，未验证适用性）
+
+- **Thomas Wright, "Trilinear Kloosterman fractions I: partially fixed moduli and unbalanced convolutions", [arXiv:2604.25177](https://arxiv.org/abs/2604.25177) (v2, 2026-08-07)**：
+  改进 Fouvry–Radziwiłł 的"不平衡卷积"界：对 `m∼M, n∼N` 的序列 `(α_m),(β_n)`（`β` 对小模数等分布），
+  `Σ_{q∼Q} |Σ_{mn≡a (q)} α_m β_n − (1/φ(q))Σ_{(mn,q)=1} α_m β_n| ≪ X/log^A X`，
+  条件 `exp((log x)^ε) ≤ N ≤ Q^{−11/12} X^{17/36−ε}`、`Q ≤ X^{1/2+1/66−δ}`，另在 `Q ≤ X^{45/89−ε}` 时有更宽的 `N` 范围；
+  技术核心是"分母带固定因子"时的 Bettin–Chandee 三线 Kloosterman 分数改进。**待核对**：我们的是加性卷积 `Σ_{ab+cd=n}` 经 Poisson 化后的分数形式 `e(k·n·ḡ/h)`（分子含固定 n），需确认其"固定分母因子"改进是否覆盖 `h ∈ (n^{1/16}, n^{33/64}]`、`k ≤ n^{0.24}`、`M≈n^{0.665}`、`N≈n^{0.516}` 的参数区。
+- **Zenodo 22260541 "Paper I AM-TRD NonLocal Theorem"** 引 Wright 的"near-diagonal shell"控制；若其 Theorem 1.1 的非局部估计恰是我们需要的形状，可作为第二条线。
+- 已核对**不适用**的：arXiv:2601.00292（Dong–Robles–Zeindler，平衡情形 `a∼M`，我们 `a=k·n`；v2 曾因漏 `L²` 因子撤稿）；DFI 1997 (1.4)/(1.6) 的 `n^{1.02}`–`n^{1.20}`；DFI Thm 2 的 `N>M^{5/6}` 条件。
+
