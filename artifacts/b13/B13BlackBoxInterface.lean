@@ -128,4 +128,41 @@ theorem statementTarget_of_power_saving {δ C : ℝ} (hδ : 0 < δ)
     _ ≤ e * (n : ℝ) :=
         mul_le_mul_of_nonneg_right hevent (le_of_lt hnpos)
 
+/-- The zero sequence has small displacement. -/
+theorem displacementSmall_zero : DisplacementSmall (fun _ => (0 : ℂ)) := by
+  intro e he
+  exact ⟨0, fun n hn hev j hj => by
+    simpa using mul_nonneg (le_of_lt he) (Nat.cast_nonneg n)⟩
+
+/-- Negation preserves small displacement. -/
+theorem displacementSmall_neg {f : ℕ → ℂ} (hf : DisplacementSmall f) :
+    DisplacementSmall (fun n => -f n) := by
+  intro e he
+  obtain ⟨N, hN⟩ := hf e he
+  refine ⟨N, fun n hn hev j hj => ?_⟩
+  have h := hN n hn hev j hj
+  have hdecomp : -f (n + 2 * j) - -f n = -(f (n + 2 * j) - f n) := by ring
+  rw [hdecomp, norm_neg]
+  exact h
+
+/-- Scalar multiples preserve small displacement. -/
+theorem displacementSmall_const_mul (c : ℂ) {f : ℕ → ℂ}
+    (hf : DisplacementSmall f) : DisplacementSmall (fun n => c * f n) := by
+  intro e he
+  rcases eq_or_ne c 0 with hc | hc
+  · subst hc
+    exact ⟨0, fun n hn hev j hj => by
+      simpa using mul_nonneg (le_of_lt he) (Nat.cast_nonneg n)⟩
+  · have hcpos : (0 : ℝ) < ‖c‖ := norm_pos_iff.mpr hc
+    have h2 : (0 : ℝ) < e / ‖c‖ := div_pos he hcpos
+    obtain ⟨N, hN⟩ := hf (e / ‖c‖) h2
+    refine ⟨N, fun n hn hev j hj => ?_⟩
+    have h := hN n hn hev j hj
+    have hdecomp : c * f (n + 2 * j) - c * f n = c * (f (n + 2 * j) - f n) := by ring
+    rw [hdecomp, norm_mul]
+    calc ‖c‖ * ‖f (n + 2 * j) - f n‖ ≤ ‖c‖ * ((e / ‖c‖) * (n : ℝ)) := by
+          exact mul_le_mul_of_nonneg_left h (le_of_lt hcpos)
+      _ = e * (n : ℝ) := by
+          field_simp [hcpos.ne']
+
 end B13BlackBox
