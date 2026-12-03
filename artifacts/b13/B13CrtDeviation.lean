@@ -51,4 +51,18 @@ theorem abs_sum_dev_le {ι : Type*} (s : Finset ι) (w c m : ι → ℝ)
         mul_le_mul_of_nonneg_left (h i hi) (abs_nonneg (w i))
     _ = |w i| := by rw [mul_one]
 
+/-- Double sums of weighted unit deviations: the row-sum form used by `farCount`. -/
+theorem abs_double_sum_dev_le {ι κ : Type*} (s : Finset ι) (t : Finset κ)
+    (w : ι → ℝ) (mh : κ → ℝ) (c m : ι → κ → ℝ)
+    (h : ∀ i ∈ s, ∀ j ∈ t, |c i j - m i j| ≤ 1) :
+    |∑ i ∈ s, ∑ j ∈ t, w i * mh j * (c i j - m i j)| ≤
+      ∑ i ∈ s, ∑ j ∈ t, |w i * mh j| := by
+  refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
+  apply Finset.sum_le_sum
+  intro i hi
+  refine le_trans (abs_sum_dev_le t (fun j => w i * mh j) (c i) (m i) (h i hi)) ?_
+  apply Finset.sum_le_sum
+  intro j hj
+  rfl
+
 end B13CrtDeviation
