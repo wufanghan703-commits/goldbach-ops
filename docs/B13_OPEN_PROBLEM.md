@@ -211,3 +211,13 @@ theorem B13Anchored.statementTarget_of_anchoredD
 `Df(frozenResidual, n, √n) = o(1)` ⇒ `statementTarget`，其中均值前提由已验收 `windowMeanSmall_frozenResidual` 给出。
 
 `Df` 的定义（`B13AnchoredMean.lean`）：`Df f n H = (Σ_{j≤H} (‖f n − f(n+2j)‖/n)²)/(H+1)`。
+## 2026-12-05 03:00：Df 的展开与"窗口平均"形式（纸面）
+
+记 `u = f n`、`a = ‖u‖/n`、`f_j = f(n+2j)`、`g = ‖avg_j f_j‖/n`、`d = Df(f,n,H)/n²`、`e = meanf/n²`。展开
+
+`d = e − 2·Re⟨u, avg⟩/n² + a²`，故 `a² ≤ d + 2·a·g`，从而 `a ≤ g + sqrt(d + g²)`。
+
+- 若 `d → 0` 且 `g → 0`，则 `a → 0`（目标）；
+- 反之目标成立时由 `d ≤ 2(e + a²)` 得 `d → 0`。
+
+即**"窗口平均位移 `g → 0` + 均方能量小"也是目标的充分条件**，且可能比逐点 `DisplacementSmall` 更弱；`g → 0` 是 `Σ_{j≤√n} f(n+2j) = o(n√n)` 型的平均抵消估计——与 `Df` 是同一数学缺口的不同投影（纸面推导，尚未形式化）。
