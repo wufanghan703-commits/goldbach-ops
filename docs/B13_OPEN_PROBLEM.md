@@ -177,3 +177,18 @@ environment (Lean 4.36.0, Mathlib `fc4f59e5`).
 **用途与限制**：这些只控制索引集 Xf 的行数变化。要把它们变成 arCount 的位移估计，还需要行权重 w n i 的 
 ^{o(1)} 型界（|muWeight| ≤ τ(i.1)、|FPrime| ≤ τ(i.2)·log i.2，而 Mathlib 里只有平凡的 τ(m) ≤ m）；因此离散部分的 
 ^{3/4+o(1)} 位移界目前是**纸面推导**，未形式化。解析核心（三件积分项的位移）完全不受这些工具影响，仍是 DisplacementSmall frozenResidual 的实质内容。
+## 2026-12-04 夜间：最终接口（锚定均方位移）
+
+`Conjectures/Goldbach/B13AnchoredFinal.lean`（ops `5c0237f`，`lake build` exit 0）给出：
+
+```lean
+theorem B13Anchored.statementTarget_of_anchoredD
+    (hD : ∀ δ > 0, ∃ N, ∀ n ≥ N, Even n → B13Anchored.Df frozenResidual n n.sqrt ≤ δ) :
+    B13Bridge.statementTarget
+```
+
+- `Df f n H = (Σ_{j≤H} (‖f n − f(n+2j)‖/n)²)/(H+1)` 是"固定起点窗口均方"；
+- 均值前提已由 `B13PointTask.windowMeanSmall_frozenResidual`（已验收短窗/长窗均值）经 `meanf_bridge` 消掉，不再是假设；
+- `energy_le : (‖f n‖/n)² ≤ 2·Df + 18·meanf` 是核心估计。
+
+**结论**：整题只剩一个外部输入 `Df(frozenResidual, n, √n) = o(1)`；它弱于 `DisplacementSmall`（逐点），仍属窄带三线 Kloosterman 等分布缺口。
