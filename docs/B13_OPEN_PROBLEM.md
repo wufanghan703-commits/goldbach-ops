@@ -192,3 +192,11 @@ theorem B13Anchored.statementTarget_of_anchoredD
 - `energy_le : (‖f n‖/n)² ≤ 2·Df + 18·meanf` 是核心估计。
 
 **结论**：整题只剩一个外部输入 `Df(frozenResidual, n, √n) = o(1)`；它弱于 `DisplacementSmall`（逐点），仍属窄带三线 Kloosterman 等分布缺口。
+### 更正（2026-12-05 00:30）：Df 与目标同强度
+
+新增已验证 `B13AnchoredEquiv.Df_le : Df f n H ≤ 18·meanf f n H + 2·(‖f n‖/n)²`（`lake build` exit 0）。
+与 `energy_le : (‖f n‖/n)² ≤ 2·Df + 18·meanf` 合起来，在 `meanf → 0`（已验收短窗/长窗定理保证）下：
+
+`Df → 0` ⟺ `(‖f n‖/n)² → 0`。
+
+所以 `Df` 并非"严格更弱"的充分条件，而是与目标等价的窗口均方形式（弱于逐点一致的 `DisplacementSmall`，但同强度于 `frozenResidual = o(n)`）。此前的"严格更弱"表述作废。
