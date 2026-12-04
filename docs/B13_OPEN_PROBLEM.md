@@ -200,3 +200,14 @@ theorem B13Anchored.statementTarget_of_anchoredD
 `Df → 0` ⟺ `(‖f n‖/n)² → 0`。
 
 所以 `Df` 并非"严格更弱"的充分条件，而是与目标等价的窗口均方形式（弱于逐点一致的 `DisplacementSmall`，但同强度于 `frozenResidual = o(n)`）。此前的"严格更弱"表述作废。
+## 2026-12-05 凌晨：锚定接口收尾清单
+
+新增两条已验证不等式（`artifacts/b13/B13AnchoredEquiv.lean`，`lake build` exit 0）：
+
+- `B13Anchored.energy_le : (‖f n‖/n)² ≤ 2·Df f n H + 18·meanf f n H`
+- `B13Anchored.Df_le : Df f n H ≤ 18·meanf f n H + 2·(‖f n‖/n)²`
+
+以及最终接口 `B13Anchored.statementTarget_of_anchoredD`（`B13AnchoredFinal.lean`）：
+`Df(frozenResidual, n, √n) = o(1)` ⇒ `statementTarget`，其中均值前提由已验收 `windowMeanSmall_frozenResidual` 给出。
+
+`Df` 的定义（`B13AnchoredMean.lean`）：`Df f n H = (Σ_{j≤H} (‖f n − f(n+2j)‖/n)²)/(H+1)`。
