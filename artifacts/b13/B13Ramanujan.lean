@@ -24,4 +24,11 @@ theorem sum_divisors_totient (A : ℕ) :
   Nat.sum_totient A
 
 
+/-- The literal `x = 0` Ramanujan sum is the totient. -/
+theorem ramanujan_zero (f : ℕ) :
+    (∑ r ∈ (Finset.range f).filter (fun r => Nat.Coprime r f), (1 : ℂ))
+      = (Nat.totient f : ℂ) := by
+  rw [Finset.sum_const, nsmul_eq_mul, mul_one]
+  simp [Nat.totient, Nat.coprime_comm]
+
 end B13Ram
