@@ -232,3 +232,9 @@ theorem B13Anchored.statementTarget_of_anchoredD
 - `S_full` 是"完整除子和"，`x = 0` 情形已在 Lean 核验（`B13Ramanujan.lean`：`Σ_{f|A} φ(f) = A`、字面 `Σ_{(r,f)=1} 1 = φ(f)`，ops `7785dce`）。
 - `S_tail` 的 `1−W` 在 `fh>n^{1−δ}` 上非负，是带 Ramanujan 和符号的加权和；它正是窄带三线 Kloosterman 型估计（已发表最强 `n^{1.18}`–`n^{1.27}`，需 `< 1`），即 `DisplacementSmall` 的同一缺口。
 - 结论：本路线无法用初等变换消去 `S_tail`；可形式化的只剩 `S_full` 的一般 `x` 情形（`c_f(x) = Σ_{d|(f,x)} d·μ(f/d)`）。
+
+## 乘法大筛归约（第六份会话，2026-12-05）
+
+合并 `c,v` 后 `β_m(t)=Σ_{cv=m} α_c c^{it} W_{Y,Z}(v)`，`|β_m|≪n^ε`；对 `f≍F` 用两次乘法大筛，块界 `≪ n^ε/(kF)·√((F²+Q)Q(F²+M)M)`，在 `F≫n^{13/32}`、`Q,M≪F²` 时化为 `≪ n^ε F/k·√(n/D)`。
+- 结论：所有 `F ≤ n^{1/2−η}` 的块合计 `O(n^{1−η+ε})`；`F² ≤ D n^{1−2η}` 有幂节省。
+- 剩余：`F² > D n^{1−2η}` 的块（`D=1, F≍√n` 时大筛只给 `n^{1+o(1)}`）——仍是 `S_tail`/`DisplacementSmall` 缺口，未闭合、未 Lean 核验。
