@@ -28,4 +28,14 @@ theorem norm_le_avg_add_n_sqrt (f : ℕ → ℂ) {n H : ℕ} (hn : 0 < n) :
     rw [Real.sqrt_mul (sq_nonneg (n : ℝ)), Real.sqrt_sq (Nat.cast_nonneg n), mul_comm]
   linarith [h, hrsqrt]
 
+theorem norm_le_avg_add_of_Df_le (f : ℕ → ℂ) {n H : ℕ} {δ : ℝ} (hn : 0 < n)
+    (hD : B13Anchored.Df f n H ≤ δ) :
+    ‖f n‖ ≤ ‖avgf f n H‖ + (n : ℝ) * Real.sqrt δ := by
+  have h : ‖f n‖ ≤ ‖avgf f n H‖ + (n : ℝ) * Real.sqrt (B13Anchored.Df f n H) :=
+    norm_le_avg_add_n_sqrt f hn
+  have hs : Real.sqrt (B13Anchored.Df f n H) ≤ Real.sqrt δ := Real.sqrt_le_sqrt hD
+  have hmul : (n : ℝ) * Real.sqrt (B13Anchored.Df f n H) ≤ (n : ℝ) * Real.sqrt δ :=
+    mul_le_mul_of_nonneg_left hs (by positivity)
+  linarith [h, hmul]
+
 end B13AnchoredWindow
