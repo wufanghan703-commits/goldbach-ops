@@ -221,3 +221,14 @@ theorem B13Anchored.statementTarget_of_anchoredD
 - 反之目标成立时由 `d ≤ 2(e + a²)` 得 `d → 0`。
 
 即**"窗口平均位移 `g → 0` + 均方能量小"也是目标的充分条件**，且可能比逐点 `DisplacementSmall` 更弱；`g → 0` 是 `Σ_{j≤√n} f(n+2j) = o(n√n)` 型的平均抵消估计——与 `Df` 是同一数学缺口的不同投影（纸面推导，尚未形式化）。
+## Ramanujan 反演后的精确剩余（2026-12-05）
+
+设 `A = lcm(g,h)`，`c_f(x) = Σ_{(r,f)=1} e(rx/f)`。fifth 会话的平滑截断权 `W_{Y,Z}`（`Y=n^{δ/4}`, `Z=n^{δ/2}`）给出
+
+`farCount(n) = S_full(n) − S_tail(n) + O(n^{1−δ/4+ε} + n^{1−δ/2+ε} + n^{63/64+ε})`
+
+其中 `S_full = Σ_{b,q} w·Σ_{f|A} c_f(x)`、`S_tail = Σ_{b,q} w·Σ_{f|A, fh>n^{1−δ}} c_f(x)·(1−W)`。
+
+- `S_full` 是"完整除子和"，`x = 0` 情形已在 Lean 核验（`B13Ramanujan.lean`：`Σ_{f|A} φ(f) = A`、字面 `Σ_{(r,f)=1} 1 = φ(f)`，ops `7785dce`）。
+- `S_tail` 的 `1−W` 在 `fh>n^{1−δ}` 上非负，是带 Ramanujan 和符号的加权和；它正是窄带三线 Kloosterman 型估计（已发表最强 `n^{1.18}`–`n^{1.27}`，需 `< 1`），即 `DisplacementSmall` 的同一缺口。
+- 结论：本路线无法用初等变换消去 `S_tail`；可形式化的只剩 `S_full` 的一般 `x` 情形（`c_f(x) = Σ_{d|(f,x)} d·μ(f/d)`）。
