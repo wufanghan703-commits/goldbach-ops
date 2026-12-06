@@ -15,3 +15,13 @@
 1. 要生成 desk Row，需从 PRIMO 的 (S, W, A, B, T) 重建曲线与点（或自带 class polynomial / j 计算），PARI 这条 API 不够。
 2. 已有 `c316*.txt`、`exp60.txt` 是早期专用脚本导出的完整格式（含 E=[a4,a6] 与 P=[x,y]），`verify_cert.py`/`gen_rows.py` 仍可用。
 3. 端到端"任意 n → rows"的下一个实验：用 PRIMO 的 (A,B) 在 Z/S 上找点（Tonelli–Shanks），验证 `m·P = O` 与 `(m/q)·P ≠ O`，再把点写回 Row。
+## 更正与突破（同日 20:10）
+
+`primecert(N)`（flag=0，ECPP）返回的每个元素是 **(N, t, s, a, (x, y))**：
+
+- `m = N + 1 - t` 是曲线阶；`s | m`；`(N, a4=a, a6=y² - x³ - a·x, P=(x,y))` 满足
+  `m·P = O` 且 `(m/s)·P ≠ O`（对 N=10^60+7 的 7 步全部验证通过）。
+- 链：`N_{i+1} = m_i / s_i`（不是 `s_i`）。
+- 导出命令：
+  `v=primecert(N); lines=vector(#v,i,Str(v[i][1],";",v[i][2],";",v[i][3],";",v[i][4],";",v[i][5][1],";",v[i][5][2])); write("steps.txt",strjoin(lines,"\n"));`
+- `gen_rows2.py steps.txt`：生成 desk `Row(n,a4,a6,x,y,discInv)` 并逐行验 `on-curve`、`discInv`、`m·P=O`、`(m/s)P≠O`；`10^60+7` 得 7 行全过。
