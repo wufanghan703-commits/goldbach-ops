@@ -25,3 +25,9 @@
 - 导出命令：
   `v=primecert(N); lines=vector(#v,i,Str(v[i][1],";",v[i][2],";",v[i][3],";",v[i][4],";",v[i][5][1],";",v[i][5][2])); write("steps.txt",strjoin(lines,"\n"));`
 - `gen_rows2.py steps.txt`：生成 desk `Row(n,a4,a6,x,y,discInv)` 并逐行验 `on-curve`、`discInv`、`m·P=O`、`(m/s)P≠O`；`10^60+7` 得 7 行全过。
+
+## 计时（本机，2026-12-06 20:11）
+
+- `N = 10^316 - 55301`（1050 bit）：PARI `primecert` **1.7 s** 得 49 步；`gen_rows2.py` 生成 49 行 + 逐行验 `m·P=O`、`(m/s)P≠O` **5.9 s**；合计约 **7.6 s** 产出 desk 格式 Row 清单（`steps316_rows.json`）。
+- `N = 10^60 + 7`：7 步，全部 7/7 通过。
+- 注意：链关系是 `N_{i+1} = m_i / s_i`（`m_i = N_i + 1 - t_i`），不是 `s_i`；Row 字段只需 `(n, a4=a, a6=y²-x³-a·x, x, y, discInv)`。
