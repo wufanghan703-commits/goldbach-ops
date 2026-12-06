@@ -1,0 +1,1 @@
+# ecpp2lean.py\n\nOne command: `python ecpp2lean.py "10^316-55301" out.lean` -> gp primecert (`-s 2000M`) -> rows + nested Lucas -> Lean file using the anchor bank.\n\nTested: 10^72+39 (4167 jobs/15 s) and 10^316-55301 (4167 jobs/74 s), both `lake build` green.\n
