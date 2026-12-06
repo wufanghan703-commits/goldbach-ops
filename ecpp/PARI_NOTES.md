@@ -1,0 +1,17 @@
+# PARI primecert 导出格式笔记（2026-12-06）
+
+结论先行：PARI 2.19.1 **不导出** desk `Row(n,a4,a6,x,y,discInv)` 需要的曲线系数与点坐标；`primecert` 返回的 5 元组只含 (N, t, s, m, [u,v])。
+
+实测 N = 10^60 + 7（N > 2^64，无需短路）：
+
+- `v = primecert(N)` → `t_VEC` 长度 7（7 步）。第 1 步：
+  `[N, t=-911929653629789132578318642943, s=1021, m'=235538696342886236069371209536989236216731119403467626326637, [794...102, 290...800]]`
+  其中 `m = N + 1 - t` 为 200 bit，`s = 1021` 整除 `m`（`m % 1021 = 0`），`m / m' = 4` ⇒ 第 5 项不是曲线数据。
+- `primecertexport(v, 0)` → 文本 "N is prime. Indeed, ispseudoprime(N) = 1 and N < 2^64."（仅伪素数证据）。
+- `primecertexport(v, 1)` → PRIMO Format 4：每步 `S=0x..., W=0x..., A=0x..., B=0x..., T=0x...`（A 多为 0），**无 X/Y 点坐标**。
+- `primecert(N, 1)` → 另一条 BPSW 链（`[2, 7, 107, ...]`），与 ECPP 无关。
+
+由此：
+1. 要生成 desk Row，需从 PRIMO 的 (S, W, A, B, T) 重建曲线与点（或自带 class polynomial / j 计算），PARI 这条 API 不够。
+2. 已有 `c316*.txt`、`exp60.txt` 是早期专用脚本导出的完整格式（含 E=[a4,a6] 与 P=[x,y]），`verify_cert.py`/`gen_rows.py` 仍可用。
+3. 端到端"任意 n → rows"的下一个实验：用 PRIMO 的 (A,B) 在 Z/S 上找点（Tonelli–Shanks），验证 `m·P = O` 与 `(m/q)·P ≠ O`，再把点写回 Row。
