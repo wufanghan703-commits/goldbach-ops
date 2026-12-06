@@ -1,0 +1,16 @@
+{
+ "modules": 7319,
+ "hits": [
+  "Conjectures.Goldbach.DiagonalRiemannConstant",
+  "Conjectures.Goldbach.RhZetaZeroSum",
+  "Conjectures.Goldbach.StripGeometryZetaFloor",
+  "Conjectures.Goldbach.ZetaTruncatedExplicitPsi",
+  "Conjectures.Goldbach.ZetaZeroCountExplicit",
+  "Conjectures.NegMoments.CriticalEndpointZetaMoment",
+  "Conjectures.NegMoments.EulerMaclaurinZetaDisk",
+  "Conjectures.NegMoments.ZetaGuinandWeilInequality",
+  "Conjectures.NegMoments.ZetaHadamardVerticalDeriv",
+  "Conjectures.NegMoments.ZetaSingleLineMoment",
+  "Conjectures.NegMoments.ZetaUnweightedGoodHeight"
+ ]
+}
