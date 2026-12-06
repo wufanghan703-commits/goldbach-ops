@@ -1,0 +1,1 @@
+316-bit ECPP certificate, generated end-to-end: PARI primecert (gp -s 2000M) -> parse316.py -> gen316.py -> Lean rows + nested Lucas witnesses -> lake build 4167 jobs / 74 s. Kernel-checked: Nat.Prime (10^316 - 55301).
