@@ -43,7 +43,7 @@ theorem : ∀ e : ℝ, 0 < e → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n �
 | `B13Card.lean` | `card_divisorsAntidiagonal_le (m) : #(divisorsAntidiagonal m) ≤ m+1` | 136.9 s | ✅ |
 | `B13FPrime.lean` | `‖FPrime P m‖ ≤ (m+1)·log m`（`FTerm` + 显式 `Classical.propDecidable` 实例才 defeq） | 138.4 s | ✅ |
 
-仓库位置：`D:\CR400BF-5033\goldbach-env\gb-mertens\lean\Conjectures\Goldbach\`，对应 ops-repo `artifacts/` 下的同名文件；ops-repo 提交 `5feb09b`（Mean）、`700341c`（Compose）、`4c8990a`（Scale）、`1f33430`（Kernel/Kernel2）。
+仓库位置：`D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\gb-mertens\lean\Conjectures\Goldbach\`，对应 ops-repo `artifacts/` 下的同名文件；ops-repo 提交 `5feb09b`（Mean）、`700341c`（Compose）、`4c8990a`（Scale）、`1f33430`（Kernel/Kernel2）。
 
 ## 3. 归约链（已验证）
 

@@ -6,7 +6,7 @@
 `B13CollapseStatus.sum_divisors_ramanujan`）把对 `f` 的和换成尾和，
 期望 `Σ_{f|A, f>√A} |c_f(x)| ≤ A^{1/2+o(1)}`，从而免掉 `1/F`。
 
-数值否证（`D:\CR400BF-5033\goldbach-env\b13\cftail.py`、`cftail2.py`）：
+数值否证（`D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\b13\cftail.py`、`cftail2.py`）：
 
 - `|c_f(x)| ≤ gcd(f,x)` 在 `f ≤ 300, x < 500` 全枚举 **0 违例**（可作候选引理）。
 - `Σ_{f|A, f>√A}|c_f(x)|` **不是** `A^{1/2+o(1)}`：

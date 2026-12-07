@@ -36,7 +36,7 @@ splits). This is a paper-length analytic result, not a formalization gap.
 Recommendation: **D** until the user decides; if the user wants B, the command is
 
 ```
-cd D:\CR400BF-5033\goldbach-env\gb-mertens
+cd D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\gb-mertens
 python tools/goldbach.py release missing_lemma
 ```
 

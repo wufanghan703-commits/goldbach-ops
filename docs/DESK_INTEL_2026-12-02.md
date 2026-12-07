@@ -24,6 +24,6 @@ estimate: `‖Jdeep n (τ₁ n) (τ₃ n)‖ = o(n)` (see `docs/B13_PRIOR_REDUCT
 
 ## Reproduce
 
-- Pool snapshot: `D:\CR400BF-5033\goldbach-env\watch\tasks_20261202_*.out`
-- Task statements: `D:\CR400BF-5033\goldbach-env\b13\new_tasks_inspect.txt`
+- Pool snapshot: `D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\watch\tasks_20261202_*.out`
+- Task statements: `D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\b13\new_tasks_inspect.txt`
 - Desk registry: `goldbach-proofs\research\gaps.json` (1222 gaps, list form, keyed by `id`)

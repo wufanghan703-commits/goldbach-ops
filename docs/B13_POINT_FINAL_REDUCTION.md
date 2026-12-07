@@ -92,7 +92,7 @@ farCount n = Σ i ∈ X n, Σ j ∈ longLow n, w n i * (-(μ j.2)) * Λ j.1
 
 ## 11. 形式化产物：`B13EdgeCutoff.lean`（2026-12-02 21:25，kernel 已验证）
 
-`D:\CR400BF-5033\goldbach-env\gb-mertens\lean\B13EdgeCutoff.lean`（`lake env lean` exit 0）：
+`D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\gb-mertens\lean\B13EdgeCutoff.lean`（`lake env lean` exit 0）：
 
 ```lean
 def edge (n : ℕ) : ℕ := ⌊(n : ℝ) ^ (63 / 64 : ℝ)⌋₊

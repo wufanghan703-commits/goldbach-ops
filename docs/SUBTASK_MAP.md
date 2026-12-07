@@ -42,8 +42,8 @@
 
 ```powershell
 # 领取（新账号）
-$env:GH_TOKEN = (Get-Content D:\CR400BF-5033\goldbach-env\.token_wufanghan703 -Raw).Trim()
-cd D:\CR400BF-5033\goldbach-env\gb-mertens
+$env:GH_TOKEN = (Get-Content D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\.token_wufanghan703 -Raw).Trim()
+cd D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\gb-mertens
 python -X utf8 tools\goldbach.py claim <TASK_ID> --problem goldbach
 # 释放
 python -X utf8 tools\goldbach.py release missing_lemma

@@ -2,7 +2,7 @@
 
 来源：https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/7344
 （本地存档 `D:\CR400BF-5033\Documents\...Discussion #7344.html`，正文抽取见
-`D:\CR400BF-5033\goldbach-env\b13\discussion_7344_text.txt`）。
+`D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\b13\discussion_7344_text.txt`）。
 
 ## 1. 目标对象（nimitzlin / Mtrya）
 

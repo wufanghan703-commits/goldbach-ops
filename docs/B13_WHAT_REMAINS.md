@@ -55,7 +55,7 @@ needs new bilinear-fraction input, not more formalization.
 ## 4. Reproduction
 
 ```
-cd D:\CR400BF-5033\goldbach-env\gb-mertens\lean
+cd D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\gb-mertens\lean
 lake build Conjectures.Goldbach.B13TaskDisplacement   # the full chain
 lake build Conjectures.Goldbach.B13XDriftCount        # drift bound
 lake build Conjectures.Goldbach.B13FarCountHit        # C <= 1

@@ -228,7 +228,7 @@ import Sq17Lean.Square17Optimality
 #print axioms Sq17.square17_optimality
 ```
 
-Result (`D:\CR400BF-5033\goldbach-env\axioms_sq17_local.txt`, 1,128,727 characters):
+Result (`D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\axioms_sq17_local.txt`, 1,128,727 characters):
 
 * standard axioms: **3** — `propext`, `Classical.choice`, `Quot.sound`;
 * `native_decide` axioms: **13,343**;

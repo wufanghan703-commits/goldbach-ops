@@ -1,7 +1,7 @@
 ﻿# 状态（2026-12-02 03:00 CST 更新）
 ## 当前租约
 - 任务：`L-goldbach-b13-residual-point-concentration`（143 分）
-- 仓库：`D:\CR400BF-5033\goldbach-env\gb-mertens`（工作树 10 个未跟踪 B13*.lean）
+- 仓库：`D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\gb-mertens`（工作树 10 个未跟踪 B13*.lean）
 - 分支：`goldbach/L-goldbach-b13-residual-point-concentration/e04eb251`
 
 ## 已 kernel 验证的 B13 文件（lake build exit=0）
@@ -33,7 +33,7 @@
 4. farCount/insideHigh/outsideHigh 的解析估计（Harman 筛法，真正的数学）。
 
 ## 环境
-- Lean 4.36.0 工具链：`D:\CR400BF-5033\goldbach-env\elan-home\toolchains\leanprover--lean4---v4.36.0\bin`
+- Lean 4.36.0 工具链：`D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\elan-home\toolchains\leanprover--lean4---v4.36.0\bin`
 - 编译命令：`cd gb-mertens\lean; lake build Conjectures.Goldbach.<Module>`（ELAN_HOME 已设、PATH 加 bin）
 - 每个 Mathlib 模块编译 ~50–160 s；不要用 plain `lean`（unknown module prefix）。
 - ops 仓库 HEAD：`d330b7a`（100+ 文件，docs/artifacts/scripts/evidence）
@@ -53,14 +53,14 @@
 
 ## 账号与协作
 
-- 本会话（lead）使用 **wufanghan703-commits**（token 在 `D:\CR400BF-5033\goldbach-env\.token_wufanghan703`，
+- 本会话（lead）使用 **wufanghan703-commits**（token 在 `D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\.token_wufanghan703`，
   命令前缀 `$env:GH_TOKEN = (Get-Content ... -Raw).Trim()`）。
 - 机器级 `gh` 默认账号 = **wufangsihan-bit**，留给协作会话 `9c0e17c3` 使用。
-- 领题用独立克隆 `D:\CR400BF-5033\goldbach-env\gb-mertens`；共享检出 `goldbach-proofs` 留给协作会话。
+- 领题用独立克隆 `D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\gb-mertens`；共享检出 `goldbach-proofs` 留给协作会话。
 
 ## 环境
 
-- Lean 工具链：`D:\CR400BF-5033\goldbach-env\elan-home\toolchains\leanprover--lean4---v4.36.0`
+- Lean 工具链：`D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\elan-home\toolchains\leanprover--lean4---v4.36.0`
   （4.36.0，commit 611c117…），默认工具链已设为它。
 - Mathlib 缓存：`gb-mertens\lean\.lake\packages\mathlib\.lake\build\lib\lean`（`lake exe cache get`）。
 - 代理：git/curl 需要 `HTTPS_PROXY=http://127.0.0.1:7897`。

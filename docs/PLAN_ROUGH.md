@@ -4,7 +4,7 @@
 `∀ n : ℕ, 4 ≤ n → Even n → (n:ℝ) < exp(exp 5) → ∃ p, p.Prime ∧ 2 ≤ n - p ∧ (n-p).primeFactorsList.length ≤ 14 ∧ ((n:ℝ) < exp(exp(19/5)) → (n-p).primeFactorsList.length ≤ 4)`。
 租约在 `gb-mertens\.git\goldbach-lease.json`（分支 `goldbach/L-goldbach-finite-rough-four-fourteen/2566be18`），**保留，不释放**。
 
-## 一、已完成的归约（D:\CR400BF-5033\goldbach-env\gb-mertens\lean\Conjectures\Goldbach\RoughOmega.lean，exit 0）
+## 一、已完成的归约（D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\gb-mertens\lean\Conjectures\Goldbach\RoughOmega.lean，exit 0）
 `Task.finiteRoughFourFourteen_of_pointwise`：只要证明
 `hpoint : ∀ n even, n < exp(exp 5) → ∃ 素数 p ≤ n-2，使 n-p 与所有 q ≤ 42043 的素数互素`
 就能得到整个任务（因为 42043^15 > e^{e^5} ⇒ 至多 14 个素因子）。小范围再用 7681^5 > e^{e^{19/5}} 得 ≤4。
@@ -48,9 +48,9 @@
 - M4：代入得 (★)，再拼 `RoughOmega` 得任务语句，编译 ≤2MiB 单文件，claim 后 submit。
 
 ## 六、环境与命令
-- 工作检出：`D:\CR400BF-5033\goldbach-env\gb-mertens`（branch `goldbach/L-goldbach-finite-rough-four-fourteen/2566be18`）。
-- 编译：`$env:ELAN_HOME='D:\CR400BF-5033\goldbach-env\elan-home'; $env:PATH="$env:ELAN_HOME\bin;$env:PATH"; Set-Location <repo>\lean; lake env lean Conjectures\Goldbach\<File>.lean`（cwd 必须是 lean 根）。
+- 工作检出：`D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\gb-mertens`（branch `goldbach/L-goldbach-finite-rough-four-fourteen/2566be18`）。
+- 编译：`$env:ELAN_HOME='D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\elan-home'; $env:PATH="$env:ELAN_HOME\bin;$env:PATH"; Set-Location <repo>\lean; lake env lean Conjectures\Goldbach\<File>.lean`（cwd 必须是 lean 根）。
 - 写文件：用 write 工具或 `[System.IO.File]::WriteAllText(..., UTF8Encoding($false))`（PS 5.1 的 `-Encoding utf8` 会加 BOM，Lean 报 `expected token`）。
 - 依赖构建：只 build 需要的模块（`lake build Conjectures.Goldbach.FiniteWeightedSieveFactorCap` 等），不要 `lake update`。
-- 发布：`goldbach-ops` 仓库（`D:\CR400BF-5033\goldbach-env\ops-repo`），新账号 `wufanghan703-commits`（token 在 `D:\CR400BF-5033\goldbach-env\.token_wufanghan703`，`$env:GH_TOKEN` 注入）。
+- 发布：`goldbach-ops` 仓库（`D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\ops-repo`），新账号 `wufanghan703-commits`（token 在 `D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\.token_wufanghan703`，`$env:GH_TOKEN` 注入）。
 - 提交前：静态守卫自检（无 sorry/axiom/native_decide 等），单文件 ≤ 2 MiB，module/file 用任务回执里的。

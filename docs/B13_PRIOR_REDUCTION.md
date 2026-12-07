@@ -15,8 +15,8 @@ The desk task JSON for `L-goldbach-b13-residual-point-concentration` carries a `
 | `equivalence.statement` | 37,025 | the exact expected type of the checked theorem |
 | `lean/Conjectures/Goldbach/B13FrozenIffThreeEnergyEstimates.lean` | **3,136,934** | full Lean development, `import Mathlib` only |
 
-Local copies: `D:\CR400BF-5033\goldbach-env\b13\B13FrozenIffThreeEnergyEstimates.lean`,
-`D:\CR400BF-5033\goldbach-env\b13\prior\README.md`, `D:\CR400BF-5033\goldbach-env\b13\prior\equivalence.statement`.
+Local copies: `D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\b13\B13FrozenIffThreeEnergyEstimates.lean`,
+`D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\b13\prior\README.md`, `D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\b13\prior\equivalence.statement`.
 
 ## What it proves
 
@@ -54,7 +54,7 @@ the three low-interior savings. It applies the square to the joint residual.”
 
 `lake env lean Conjectures/Goldbach/B13Evidence.lean` (the file copied into `gb-mertens\lean`), pinned
 Lean 4.36.0 + Mathlib `fc4f59e5`, returned **exit = 0 in 3.2 minutes** (63,255 lines), with only
-unused-variable warnings; log `D:\CR400BF-5033\goldbach-env\b13\prior_compile.log` (307,376 bytes).
+unused-variable warnings; log `D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\b13\prior_compile.log` (307,376 bytes).
 The olean is then produced with `lake env lean -o .lake/build/lib/lean/Conjectures/Goldbach/B13Evidence.olean`,
 and `#print axioms Conjectures.Goldbach.B13FrozenIffThreeEnergyEstimates` (run from `_B13Ax.lean`) was
 launched as the final audit; result in the next revision of this note.

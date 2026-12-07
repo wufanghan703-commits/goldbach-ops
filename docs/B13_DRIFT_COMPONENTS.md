@@ -42,7 +42,7 @@
 ## 复现
 
 ```
-cd D:\CR400BF-5033\goldbach-env\gb-mertens\lean
-$env:GIT_CONFIG_COUNT='0'; $env:ELAN_HOME='D:\CR400BF-5033\goldbach-env\elan-home'
+cd D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\gb-mertens\lean
+$env:GIT_CONFIG_COUNT='0'; $env:ELAN_HOME='D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\elan-home'
 lake build Conjectures.Goldbach.B13XDriftX Conjectures.Goldbach.B13DriftSplit
 ```
