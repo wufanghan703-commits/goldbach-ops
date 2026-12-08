@@ -35,3 +35,26 @@ machinery (arXiv:0809.4381, Sections 2-3), which is not available in Mathlib.
 
 Community PR with the verified slices:
 https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit/pull/423
+
+## Update (2026-12-09): the elementary counting route is ruled out
+
+For `q ≡ 2 (mod 3)`, put `α = (1-a)/3` and pass to `y = x - α`. Choosing the
+X-coefficient of `h` as `u = b + s` makes
+
+`g(x) = y^3 + k y + γ`,  `k = 3α^2 + 2(a-1)α - s`,
+
+and as `s` ranges, `k` ranges over all of `F_q`. The root-avoidance condition is
+`v ∉ Im(y^3 + k y + γ)` and irreducibility of `h` is `u^2 - 4v` nonsquare.
+
+A brute-force scan of `min_k |Im(x^3 + k x)|` for every `q ≡ 2 (mod 3)`, `q ≤ 197`
+gives the value
+
+`|Im(x^3 + k x)| = (2q - 1)/3`   (minimal, attained at `k = 1`),
+
+which is **strictly larger** than `(q-1)/2` for every such `q`. Hence the
+"complement of the image meets the nonsquare set" pigeonhole cannot close the
+argument: the remaining count is a cubic character sum (Weil/Bender), not an
+elementary inequality.
+
+Conclusion unchanged: `q ≡ 2 (mod 3)` needs the function-field/Chebotarev
+machinery of Bender (arXiv:0809.4381, Sections 2-3).
