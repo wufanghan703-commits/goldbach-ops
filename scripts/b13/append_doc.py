@@ -1,8 +1,8 @@
 # Append sections 9-11 (target reduction, active core, S3 sub-goals) to the B13 doc.
 import io, json
 
-DOC = r"D:\CR400BF-5033\goldbach-env\ops-repo\docs\B13_DECOMPOSITION.md"
-DEPS = r"D:\CR400BF-5033\goldbach-env\b13\deps.json"
+DOC = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\ops-repo\docs\B13_DECOMPOSITION.md"
+DEPS = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\b13\deps.json"
 
 doc = io.open(DOC, encoding="utf-8").read()
 if "## 9. 目标归约" in doc:

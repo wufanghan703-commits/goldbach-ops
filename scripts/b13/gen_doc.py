@@ -1,10 +1,10 @@
 # Generate the B13 decomposition doc: def table with types and dependencies. (v2 parsing)
 import re, io, json, datetime
 
-DEFS = r"D:\CR400BF-5033\goldbach-env\b13\B13Defs.lean"
-TYPES = r"D:\CR400BF-5033\goldbach-env\b13\types.out"
-OUT = r"D:\CR400BF-5033\goldbach-env\ops-repo\docs\B13_DECOMPOSITION.md"
-OUTJSON = r"D:\CR400BF-5033\goldbach-env\b13\deps.json"
+DEFS = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\b13\B13Defs.lean"
+TYPES = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\b13\types.out"
+OUT = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\ops-repo\docs\B13_DECOMPOSITION.md"
+OUTJSON = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\b13\deps.json"
 
 txt = io.open(DEFS, encoding="utf-8").read()
 starts = [(m.start(), m.group(1)) for m in re.finditer(r"(?m)^noncomputable def (\S+) := ", txt)]

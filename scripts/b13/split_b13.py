@@ -1,8 +1,8 @@
 # Split the frozen b13 statement into named let-definitions and emit a Lean scaffold.
 import re, io, json, sys
 
-SRC = r"D:\CR400BF-5033\goldbach-env\b13\statement.txt"
-OUT = r"D:\CR400BF-5033\goldbach-env\b13\B13Defs.lean"
+SRC = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\b13\statement.txt"
+OUT = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\b13\B13Defs.lean"
 
 text = io.open(SRC, encoding="utf-8").read()
 

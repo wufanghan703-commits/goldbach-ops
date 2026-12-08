@@ -1,6 +1,6 @@
 ﻿import io, os, re, hashlib, json
 MAIN = r"D:\CR400BF-5033\工具\dsh-data\default-workspace\goldbach-proofs"
-pool = json.load(io.open(r"D:\CR400BF-5033\goldbach-env\tasks_now2.out", encoding="utf-8-sig"))
+pool = json.load(io.open(r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\tasks_now2.out", encoding="utf-8-sig"))
 ids = {t["id"].rsplit("-", 1)[-1]: t for t in pool["tasks"] if t["id"].startswith("L-goldbach-cut-")}
 def h(s): return hashlib.sha256(("goldbach\n" + s).encode("utf-8")).hexdigest()[:24]
 def fm(text, j, oc, cc):
@@ -103,4 +103,4 @@ for dirpath, dirnames, filenames in os.walk(os.path.join(MAIN, "lean", "Conjectu
 print("cut theorems:", nr, "fully-proven-premise candidates that are available tasks:", len(cands))
 for c in sorted(cands, key=lambda c: -c["points"])[:20]:
     print(c["points"], c["task"], c["file"].replace("\\","/"), c["theorem"], "premises", c["premises"])
-json.dump(cands, io.open(r"D:\CR400BF-5033\goldbach-env\assembly_cands.json","w",encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(cands, io.open(r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\assembly_cands.json","w",encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -1,6 +1,6 @@
 ﻿import io, json
 from collections import Counter
-M = json.load(io.open(r"D:\CR400BF-5033\goldbach-env\child_stmts3.json", encoding="utf-8"))
+M = json.load(io.open(r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\child_stmts3.json", encoding="utf-8"))
 print("entries:", len(M))
 print("points:", sorted(v["points"] for v in M.values())[:10], "... max", max(v["points"] for v in M.values()))
 print("parents:", len(set(v["file"] for v in M.values())))
@@ -16,5 +16,5 @@ for tid, v in rows:
     st = v["statement"].replace("|", "\\|")
     lines.append("| %d | L-goldbach-cut-%s | %s | %d | `%s` |" % (v["points"], tid, v["file"].replace("\\", "/"), v["binder_index"], st))
 md = "\n".join(lines) + "\n"
-io.open(r"D:\CR400BF-5033\goldbach-env\cut_child_recovery.md", "w", encoding="utf-8").write(md)
+io.open(r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\cut_child_recovery.md", "w", encoding="utf-8").write(md)
 print("md bytes:", len(md.encode("utf-8")))

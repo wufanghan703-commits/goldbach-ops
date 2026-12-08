@@ -37,4 +37,4 @@ def gen(out, module, whole, var, thresh):
 
 H = json.load(open("hits2.json", encoding="utf-8"))
 s = H["L-goldbach-cut-e8199691f14adfc221677f07"]["statement"]
-gen(r"D:\CR400BF-5033\goldbach-env\artifacts\TestCutB.lean", "TestCutB", s, "x1", "5000000000")
+gen(r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\artifacts\TestCutB.lean", "TestCutB", s, "x1", "5000000000")

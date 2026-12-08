@@ -5,7 +5,7 @@ import hashlib, re, json
 from pathlib import Path
 
 REPO = Path(r"D:\CR400BF-5033\工具\dsh-data\default-workspace\goldbach-proofs")
-OUT = Path(r"D:\CR400BF-5033\goldbach-env\accepted-audit\REPORT.md")
+OUT = Path(r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\accepted-audit\REPORT.md")
 
 BATCH = [
     ("81f660e4d8a5348830ad2f5e", "square-packing", 1495, "MATCH (one-paren-stripped)", "Cuts"),

@@ -1,6 +1,6 @@
 ﻿import io, os, re, hashlib, json
 MAIN = r"D:\CR400BF-5033\工具\dsh-data\default-workspace\goldbach-proofs"
-pool = json.load(io.open(r"D:\CR400BF-5033\goldbach-env\tasks_now2.out", encoding="utf-8-sig"))
+pool = json.load(io.open(r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\tasks_now2.out", encoding="utf-8-sig"))
 ids = {t["id"].rsplit("-", 1)[-1]: t for t in pool["tasks"] if t["id"].startswith("L-goldbach-cut-")}
 def h(s): return hashlib.sha256(("goldbach\n" + s).encode("utf-8")).hexdigest()[:24]
 def fm(text, j, oc, cc):
@@ -70,6 +70,6 @@ for dirpath, dirnames, filenames in os.walk(os.path.join(MAIN, "lean", "Conjectu
                     hits[k] = {"file": os.path.relpath(p, MAIN), "theorem": name, "statement": v, "points": ids[k]["points"]}
                     break
 print("files:", files, "conclusions:", concls, "hits:", len(hits))
-io.open(r"D:\CR400BF-5033\goldbach-env\concl_hits.json", "w", encoding="utf-8").write(json.dumps(hits, ensure_ascii=False, indent=1))
+io.open(r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\concl_hits.json", "w", encoding="utf-8").write(json.dumps(hits, ensure_ascii=False, indent=1))
 for k, v in sorted(hits.items(), key=lambda kv: kv[1]["points"])[:10]:
     print(v["points"], k, v["theorem"], "|", v["statement"][:100])

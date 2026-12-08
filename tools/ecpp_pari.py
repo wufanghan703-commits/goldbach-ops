@@ -30,8 +30,8 @@ import argparse
 import subprocess
 from pathlib import Path
 
-DEFAULT_GP = r"D:\CR400BF-5033\goldbach-env\ecpp\pari\gp.exe"
-DEFAULT_OUT = r"D:\CR400BF-5033\goldbach-env\ecpp\cert_export.txt"
+DEFAULT_GP = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\ecpp\pari\gp.exe"
+DEFAULT_OUT = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\ecpp\cert_export.txt"
 
 
 def run_gp(expr: str, out_path: Path, gp: str = DEFAULT_GP, stack: str = "4000M") -> None:

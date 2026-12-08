@@ -1,8 +1,8 @@
 ﻿import json
 from fractions import Fraction
 
-SRC = r"D:\CR400BF-5033\goldbach-env\sp17_cert.json"
-OUT = r"D:\CR400BF-5033\goldbach-env\artifacts\SquarePacking46756.lean"
+SRC = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\sp17_cert.json"
+OUT = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\artifacts\SquarePacking46756.lean"
 
 def F(s):
     return Fraction(s)

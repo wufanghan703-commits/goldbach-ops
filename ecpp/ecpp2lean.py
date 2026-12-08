@@ -15,7 +15,7 @@ import subprocess
 import sys
 import tempfile
 
-GP = r"D:\CR400BF-5033\goldbach-env\ecpp\pari\gp.exe"
+GP = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\ecpp\pari\gp.exe"
 
 
 def run_gp(expr, stack="2000M"):

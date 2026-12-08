@@ -1,7 +1,7 @@
 # Append section 12 (S3a counting core) to the B13 doc.
 import io
 
-DOC = r"D:\CR400BF-5033\goldbach-env\ops-repo\docs\B13_DECOMPOSITION.md"
+DOC = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\ops-repo\docs\B13_DECOMPOSITION.md"
 doc = io.open(DOC, encoding="utf-8").read()
 if "## 12. S3a 计数核心" in doc:
     print("already")

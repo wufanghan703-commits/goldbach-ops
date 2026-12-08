@@ -14,7 +14,7 @@ import subprocess
 import sys
 import time
 
-ENV_DIR = r"D:\CR400BF-5033\goldbach-env"
+ENV_DIR = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env"
 WATCH_DIR = os.path.join(ENV_DIR, "watch")
 REPO = r"D:\CR400BF-5033\工具\dsh-data\default-workspace\goldbach-proofs"
 PY = sys.executable

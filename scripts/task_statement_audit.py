@@ -16,7 +16,7 @@ import re
 import sys
 
 ROOT = r"D:\CR400BF-5033\工具\dsh-data\default-workspace\goldbach-proofs\lean\Conjectures"
-OUT = r"D:\CR400BF-5033\goldbach-env\task_statement_audit.json"
+OUT = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\task_statement_audit.json"
 
 PREFIXES = ["goldbach", "square-packing", "twin-primes", "quadratic-primes",
             "log-rank", "no-three-in-line", "joshi-abc", "hash-collision-lab"]

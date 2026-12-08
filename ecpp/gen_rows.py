@@ -1,5 +1,5 @@
 import ast, re, sys, json
-path = sys.argv[1] if len(sys.argv) > 1 else r"D:\CR400BF-5033\goldbach-env\ecpp\exp60.txt"
+path = sys.argv[1] if len(sys.argv) > 1 else r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\ecpp\exp60.txt"
 lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
 steps, cur = [], None
 keys = ("N","t","s","a","D","m","q","E","P")
@@ -31,5 +31,5 @@ for st in steps:
 print("rows:", len(rows))
 out = {r["n"].bit_length() for r in rows}; print("n-bits:", sorted(out, reverse=True)[:5], "...", min(out))
 print("all checks: on-curve ok, discInv ok")
-json.dump(rows, open(r"D:\CR400BF-5033\goldbach-env\ecpp\rows60.json","w"), indent=0)
+json.dump(rows, open(r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\ecpp\rows60.json","w"), indent=0)
 print("saved rows60.json")

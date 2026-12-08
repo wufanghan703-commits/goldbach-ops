@@ -1,6 +1,6 @@
 ﻿import io, os, re, hashlib, json
 MAIN = r"D:\CR400BF-5033\工具\dsh-data\default-workspace\goldbach-proofs"
-pool = json.load(io.open(r"D:\CR400BF-5033\goldbach-env\tasks_now2.out", encoding="utf-8-sig"))
+pool = json.load(io.open(r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\tasks_now2.out", encoding="utf-8-sig"))
 ids = {t["id"].rsplit("-", 1)[-1]: t for t in pool["tasks"] if t["id"].startswith("L-goldbach-cut-")}
 def h(s): return hashlib.sha256(("goldbach\n" + s).encode("utf-8")).hexdigest()[:24]
 def fm(text, j, oc, cc):
@@ -61,6 +61,6 @@ for dirpath, dirnames, filenames in os.walk(os.path.join(MAIN, "lean", "Conjectu
                             break
                 else: break
 print("files:", files, "binders:", binders_total, "matched:", len(matches), "unmatched pool:", len(leftover))
-io.open(r"D:\CR400BF-5033\goldbach-env\child_stmts2.json", "w", encoding="utf-8").write(json.dumps(matches, ensure_ascii=False, indent=1))
+io.open(r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\child_stmts2.json", "w", encoding="utf-8").write(json.dumps(matches, ensure_ascii=False, indent=1))
 for k, v in sorted(matches.items(), key=lambda kv: kv[1]["points"])[:5]:
     print(v["points"], k, v["file"], "#", v["binder_index"], "|", v["statement"][:90])

@@ -11,7 +11,7 @@ def load_any(p):
             continue
     raise SystemExit('cannot decode ' + p)
 
-CAT = load_any(r'D:\CR400BF-5033\goldbach-env\cat_goldbach.json')
+CAT = load_any(r'D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\cat_goldbach.json')
 G = json.load(open(r'D:\CR400BF-5033\工具\dsh-data\default-workspace\gb2\research\gaps.json', encoding='utf-8'))
 cat = {g['id']: g for g in CAT['gaps']}
 print('catalogue gaps', len(cat), 'proved', sum(1 for g in cat.values() if g['proved']))

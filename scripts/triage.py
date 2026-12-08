@@ -1,8 +1,8 @@
 """Fast triage: given a fresh tasks snapshot, flag claimable tasks that look mechanically provable."""
 import json,sys,re,os
-WATCH=r"D:\CR400BF-5033\goldbach-env\watch"
-GAPS=r"D:\CR400BF-5033\goldbach-env\b13\gaps_main.json"
-VI=r"D:\CR400BF-5033\goldbach-env\b13\verified_imports.json"
+WATCH=r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\watch"
+GAPS=r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\b13\gaps_main.json"
+VI=r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\b13\verified_imports.json"
 
 def load_snapshot(p):
     b=open(p,"rb").read(2); enc="utf-16" if b==b"\xff\xfe" else "utf-8"

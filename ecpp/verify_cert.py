@@ -1,5 +1,5 @@
 import ast, re, sys
-path = sys.argv[1] if len(sys.argv) > 1 else r'D:\CR400BF-5033\goldbach-env\ecpp\c316.txt'
+path = sys.argv[1] if len(sys.argv) > 1 else r'D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\ecpp\c316.txt'
 lines = open(path, encoding='utf-8', errors='replace').read().splitlines()
 steps, cur = [], None
 keys = ('N','t','s','a','D','m','q','E','P')

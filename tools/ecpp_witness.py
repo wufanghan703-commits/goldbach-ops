@@ -25,7 +25,7 @@ import re
 import subprocess
 import sys
 
-GP = os.environ.get("GP", r"D:\CR400BF-5033\goldbach-env\ecpp\pari\gp.exe")
+GP = os.environ.get("GP", r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\ecpp\pari\gp.exe")
 
 # primes below this bound are discharged by the certificate machinery itself
 SMALL = 1000

@@ -1,6 +1,6 @@
 # ECPP 证书流水线：速度演示
 
-环境：PARI/GP 2.19.1（D:\CR400BF-5033\goldbach-env\ecpp\pari\gp.exe），本机 Windows。
+环境：PARI/GP 2.19.1（D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\ecpp\pari\gp.exe），本机 Windows。
 
 | 目标 n | 位数 | ECPP 步数 | 计算耗时 | 生成 desk Row 全流程 |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@
 ## 复现
 ```powershell
 $env:GIT_CONFIG_COUNT='0'
-Set-Location D:\CR400BF-5033\goldbach-env\ecpp
+Set-Location D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\ecpp
 # demo.gp 内容见下
 .\pari\gp.exe -q -f demo.gp
 ```

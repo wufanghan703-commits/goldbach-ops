@@ -1,6 +1,6 @@
 ﻿import io, json
-prem = json.load(io.open(r"D:\CR400BF-5033\goldbach-env\child_stmts3.json", encoding="utf-8"))
-par  = json.load(io.open(r"D:\CR400BF-5033\goldbach-env\concl_hits.json", encoding="utf-8"))
+prem = json.load(io.open(r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\child_stmts3.json", encoding="utf-8"))
+par  = json.load(io.open(r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\concl_hits.json", encoding="utf-8"))
 L = []
 L.append("# Goldbach desk: available cut tasks mapped to published cut files\n")
 L.append("Generated 2026-11-30 from public data only: the public repository `goldbach-proofs` at main `a42401204bb8e21b33f806cdbe0e0735f8b3aba8` and the public task list printed by `tools/goldbach.py tasks --limit 2500` (2142 available tasks at the time). No task-detail API was used.\n")
@@ -22,5 +22,5 @@ L.append("|---|---|---|---|")
 for tid, v in sorted(par.items(), key=lambda kv: kv[1]["points"]):
     L.append("| %d | L-goldbach-cut-%s | %s | %s |" % (v["points"], tid, v["file"].replace("\\","/"), v["theorem"]))
 md = "\n".join(L) + "\n"
-io.open(r"D:\CR400BF-5033\goldbach-env\cut_task_atlas.md", "w", encoding="utf-8").write(md)
+io.open(r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\cut_task_atlas.md", "w", encoding="utf-8").write(md)
 print("bytes:", len(md.encode("utf-8")), "rows:", len(prem)+len(par))

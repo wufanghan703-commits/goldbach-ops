@@ -68,7 +68,7 @@ for p in ROOT.rglob("Task*.lean"):
     pr=parse(t)
     if pr: pub.append((p.stem, pr[0], pr[1], str(p)))
 print("published parsed:", len(pub))
-avail=json.load(open(r"D:\CR400BF-5033\goldbach-env\child_stmts3.json",encoding="utf-8"))
+avail=json.load(open(r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\child_stmts3.json",encoding="utf-8"))
 hits=[]
 for tid,v in avail.items():
     pr=parse(v["statement"])
@@ -79,4 +79,4 @@ for tid,v in avail.items():
             hits.append((tid,v["points"],hexid,len(ph),len(ah),f))
 print("hits after guard fix:", len(hits))
 for h in hits[:12]: print(h)
-json.dump(hits,open(r"D:\CR400BF-5033\goldbach-env\weaken_hits2.json","w"),indent=1)
+json.dump(hits,open(r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\weaken_hits2.json","w"),indent=1)

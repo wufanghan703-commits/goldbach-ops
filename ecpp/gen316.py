@@ -1,7 +1,7 @@
 import json
 
-STEPS = r"D:\CR400BF-5033\goldbach-env\ecpp\steps316.json"
-OUT = r"D:\CR400BF-5033\goldbach-env\gb-mertens\lean\Conjectures\Goldbach\Ecpp316Gen.lean"
+STEPS = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\ecpp\steps316.json"
+OUT = r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\gb-mertens\lean\Conjectures\Goldbach\Ecpp316Gen.lean"
 
 
 def factor(n):

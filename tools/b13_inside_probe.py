@@ -6,7 +6,7 @@ insideHigh n = sum_{i in X n, u_i <= expandedCap} sum_{j in longHigh n, vh_j <= 
 where symmetric is integer-ramp valued (real).  farCount is imported from b13_far_probe.
 """
 import math, sys
-sys.path.insert(0, r"D:\CR400BF-5033\goldbach-env\ops-repo\tools")
+sys.path.insert(0, r"D:\CR400BF-5033\deepseek1\agent-home\goldbach-env\ops-repo\tools")
 import b13_far_probe as F
 
 def egcd(a, b):
