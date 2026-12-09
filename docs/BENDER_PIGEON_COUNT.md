@@ -1,0 +1,13 @@
+# Bender n=3 pigeonhole counting
+
+Kernel-verified in artifacts/bender/BenderPigeonCount.lean (lake build, 18251 jobs):
+
+- chi_trichotomy: chi a in {1,-1,0}
+- sum_chi_eq: sum_x chi(f x) = #(chi=1) - #(chi=-1)
+- card_neg_one_two_mul: 2*#{chi=-1} + 1 = q (odd char)
+- exists_nonsquare_notMem_of_sum_gt_one: if 1 < sum_x chi((u+2x)^2-4 f x) then exists nonsquare t outside the image
+
+Usage: h = X^2+uX+v, t = u^2-4v; h irreducible <=> t nonsquare; g = f-h root-free <=> t not in image. So the lemma yields good parameters.
+
+Covered: r=3 (f has three roots), since sum_u S_u = 2q forces some S_u >= 2 > 1.
+Open: r = 0,1,2 (generic cubics) needs value-set structure or cubic character sums.
