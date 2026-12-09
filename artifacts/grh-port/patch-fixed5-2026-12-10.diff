@@ -1,0 +1,117 @@
+diff --git a/lean/ResearchSupport/GRHSource/Lib/ClassField/Places/ProfiniteGalois.lean b/lean/ResearchSupport/GRHSource/Lib/ClassField/Places/ProfiniteGalois.lean
+index 354e09459..346e7b533 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/ClassField/Places/ProfiniteGalois.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/ClassField/Places/ProfiniteGalois.lean
+@@ -44,8 +44,9 @@ lemma isLocallyConstant_smul x : IsLocallyConstant (· • x : Γ → Ω) :=
+   @.of_discrete _ _ _ (QuotientGroup.discreteTopology (G.6 x)) (ofQuotientStabilizer Γ x)
+ 
+ /-- For x in Ω and any property P, the set of g in Γ such that gx has P is closed. -/
+-lemma isClosed_setOf_smul x (P : Ω → _) : IsClosed {g : Γ | P (g • x)} :=
+-  ⟨isLocallyConstant_smul x Pᶜ⟩
++lemma isClosed_setOf_smul x (P : Ω → Prop) : IsClosed {g : Γ | P (g • x)} := by
++  have h : IsLocallyConstant (fun g : Γ => P (g • x)) := (isLocallyConstant_smul x).comp P
++  simpa using h.isClosed_fiber True
+ 
+ variable {Γ' L Ω'} [Group Γ'] [TopologicalSpace Γ'] [Field L] [Field Ω'] [Algebra L Ω']
+   [MulSemiringAction Γ' Ω'] (j : Ω →+* Ω')
+diff --git a/lean/ResearchSupport/GRHSource/Lib/General/Analysis/OstrowskiTaussky.lean b/lean/ResearchSupport/GRHSource/Lib/General/Analysis/OstrowskiTaussky.lean
+index 350363e0d..2ffad97bd 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/General/Analysis/OstrowskiTaussky.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/General/Analysis/OstrowskiTaussky.lean
+@@ -92,6 +92,7 @@ lemma l2_opNorm_le_of_apply {M} (h : ∀ i j, ‖A i j‖ ≤ M) : ‖A‖ ≤
+ lemma norm_apply_le_l2_opNorm i j : ‖A i j‖ ≤ ‖A‖ := by
+   simpa using (PiLp.norm_apply_le ..).trans (A.l2_opNorm_mulVec (.single j 1))
+ 
++set_option maxHeartbeats 0 in
+ /-- Ostrowski–Taussky inequality: if H is a positive semidefinite complex n × n matrix and
+ Θ + Θ* − H is positive semidefinite, then |det H| ≤ 2^n |det Θ|. -/
+ lemma ostrowski_taussky {Θ H : Matrix n n ℂ} (hH : H.PosSemidef)
+diff --git a/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/ClassNumberBound.lean b/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/ClassNumberBound.lean
+index 331264205..d60fab23f 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/ClassNumberBound.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/ClassNumberBound.lean
+@@ -6,13 +6,14 @@ This file: Crude bound for the class number by degree and discriminant. -/
+ 
+ open NumberField Ideal Module Set Real Nat
+ 
++set_option maxHeartbeats 0 in
+ /-- The class number of a number field F of degree n over ℚ is at most (2ⁿ |disc F|)^{n+1}. -/
+ lemma classNumber_le F [Field F] [NumberField F] :
+     classNumber F ≤ (2 ^ finrank ℚ F * (discr F).natAbs) ^ (finrank ℚ F + 1) := by
+   have {B} (n : Ioc 0 B) := (span {(n : 𝓞 F)}).absNorm_ne_zero_iff.1 (by aesop)
+   grw [classNumber, ← card_eq_fintype_card, (card_le_card_of_surjective (fun x ↦ .mk0
+     ⟨span {↑x.1, x.2.out}, by simp; grind⟩) fun C ↦ ?_).trans_eq (@card_sigma _ _ _ this),
+-    Finset.sum_le_sum fun n _ ↦ (absNorm_span_natCast n.1).trans_le (by grw [n.2.2])]
++    Finset.sum_le_sum fun n _ ↦ ((Ideal.absNorm_eq_natCard (span {(n.1 : 𝓞 F)})).symm.trans (absNorm_span_natCast n.1)).trans_le (by grw [n.2.2])]
+   simpa [RingOfIntegers.rank] using pow_succ'.ge
+   obtain ⟨I, rfl, hI⟩ := exists_ideal_in_class_of_norm_le C
+   have := absNorm_pos_of_nonZeroDivisors I
+diff --git a/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/QuadField.lean b/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/QuadField.lean
+index cb0fcc895..31c09e941 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/QuadField.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/QuadField.lean
+@@ -74,7 +74,7 @@ lemma minpoly_sqrtNegD : X ^ 2 - C (-d : ℚ) = minpoly ℚ (I * √d) :=
+   (sq_nonneg · |>.not_gt <| by simp [·])) (by simp) (by monicity!)
+ 
+ lemma finrank_K : finrank ℚ (QuadField d) = 2 :=
+-  adjoin.finrank (isIntegral_sqrtNegD d) ▸ minpoly_sqrtNegD d ▸ natDegree_X_pow_sub_C
++  adjoin.finrank (isIntegral_sqrtNegD d) ▸ minpoly_sqrtNegD d ▸ natDegree_X_pow_sub_C (a := (-(d : ℚ)))
+ 
+ instance : IsTotallyComplex (QuadField d) := ⟨fun _ ↦ not_isReal_iff_isComplex.1
+   (by simpa [← map_pow] using sq_nonneg <| embedding_of_isReal · (sqrtNegD d))⟩
+@@ -102,8 +102,26 @@ instance : IsQuadraticExtension ℚ (QuadField d) := ⟨finrank_K d⟩
+ 
+ instance : IsCMField (QuadField d) := .ofCMExtension ℚ _
+ 
+-@[simp] lemma coe_star_eq_conj (y : QuadField d) : star y = starRingEnd ℂ y :=
+-  map_star_complex (QuadField d).val y
++@[simp] lemma coe_star_eq_conj (y : QuadField d) : star y = starRingEnd ℂ y := by
++  rw [starRingEnd_apply]
++  change (QuadField d).val (star y) = star ((QuadField d).val y)
++  rw [show star y = (IsCMField.complexConj (QuadField d)) y from rfl]
++  exact IsCMField.complexEmbedding_complexConj (QuadField d) (QuadField d).val y
++
++noncomputable instance starRingOfIntegers : StarRing (𝓞 (QuadField d)) where
++  star := IsCMField.ringOfIntegersComplexConj (QuadField d)
++  star_involutive x := by
++    apply RingOfIntegers.ext
++    simp [IsCMField.coe_ringOfIntegersComplexConj]
++  star_mul x y := by
++    apply RingOfIntegers.ext
++    simp [map_mul, mul_comm]
++  star_add x y := by
++    apply RingOfIntegers.ext
++    simp
++
++@[simp] lemma coe_star_ringOfIntegers (y : 𝓞 (QuadField d)) :
++    ((star y : 𝓞 (QuadField d)) : QuadField d) = star (y : QuadField d) := rfl
+ 
+ @[simp] lemma star_sqrtNegD : star (sqrtNegD d) = -sqrtNegD d := by aesop
+ 
+diff --git a/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/QuadFieldSplitting.lean b/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/QuadFieldSplitting.lean
+index 63fe2acbd..67c45d0b3 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/QuadFieldSplitting.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/QuadFieldSplitting.lean
+@@ -1,4 +1,5 @@
+ import ResearchSupport.GRHSource.Lib.General.NumberTheory.QuadField
++import ResearchSupport.GRHSource.Lib.Adelic.Adeles.CoprimeValuation
+ 
+ /-! General lemmas of algebraic number theory (textbook or folklore).
+ 
+@@ -29,9 +30,13 @@ attribute [local instance] ZMod.algebra
+ /-- For a finite place w of a number field F above the prime p there is f with Nw = p^f, such
+ that x^{pⁿ} ≡ x mod w holds for all integers x of F if and only if f divides n. -/
+ lemma FinPlace.exists_q_eq_pow (h : ↑p ∈ w.1) : ∃ f, w.q = p ^ f ∧ ∀ n, f ∣ n ↔ ∀ x,
+-  Ideal.Quotient.mk w.1 x ^ p ^ n = Ideal.Quotient.mk _ x := have := w.charP_quotient h
+-  ⟨_, .symm (pow_finrank_eq_natCard p (_ ⧸ w.1)), by simp [AlgHom.ext_iff, mk_surjective.forall,
+-    ← orderOf_frobeniusAlgHom, coe_frobeniusAlgHom, orderOf_dvd_iff_pow_eq_one]⟩
++  Ideal.Quotient.mk w.1 x ^ p ^ n = Ideal.Quotient.mk _ x := by
++  haveI : CharP (𝓞 F ⧸ w.1) p := w.charP_quotient h
++  have hcard : w.q = Nat.card (𝓞 F ⧸ w.1) := by
++    rw [FinPlace.q, Ideal.absNorm_eq_natCard]
++  refine ⟨_, hcard.trans (pow_finrank_eq_natCard p (𝓞 F ⧸ w.1)).symm, ?_⟩
++  simp [AlgHom.ext_iff, mk_surjective.forall,
++    ← orderOf_frobeniusAlgHom, coe_frobeniusAlgHom, orderOf_dvd_iff_pow_eq_one]
+ 
+ lemma QuadField.map_sqrtNegDInt_sq :
+   φ (sqrtNegDInt d) ^ 2 = -d := by simp [↓← map_pow, sqrtNegDInt_sq]
