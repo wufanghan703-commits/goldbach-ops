@@ -24,3 +24,8 @@ Open: r = 0,1,2 (generic cubics) needs value-set structure or cubic character su
 - ender_three_of_direct：由 (u,t)（	 非平方、	 不在 W_u）直接构造 h = X²+uX+v（=(u²−t)/4）、g=f−h 并证不可约/无根。
 - ender_three_q2_r3：用 exists_good_of_three_roots 接上，得 r=3 情形的完整分解。
 - 均在 Conjectures/Goldbach/N3Q2R3.lean，lake build 18253 jobs 通过。
+
+## 追加：r=3 无条件版
+
+- Conjectures/Goldbach/Q2SumU.lean（sum_u_Su 入项目模块）
+- ender_three_q2_r3_uncond：三根三次式在 q≡2 (mod 3) 下无条件可分解（lk build 18255 jobs）。

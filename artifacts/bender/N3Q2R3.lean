@@ -1,5 +1,6 @@
 import Mathlib
 import Conjectures.Goldbach.Q2P
+import Conjectures.Goldbach.Q2SumU
 open Polynomial
 namespace BenderN3R3
 variable {q : Nat} [Fact q.Prime]
@@ -108,5 +109,21 @@ theorem bender_three_q2_r3 (hq2 : q ≠ 2) (a b c : ZMod q)
     (fun x => (X^3 + C a * X^2 + C b * X + C c : (ZMod q)[X]).eval x) hsum hcard
   have hns : ¬ IsSquare t := (quadraticChar_neg_one_iff_not_isSquare).mp ht
   exact bender_three_of_direct hq2 a b c u t hns hgood
+
+theorem bender_three_q2_r3_uncond (hq2 : q ≠ 2) (a b c : ZMod q)
+    (hroots : ((Finset.univ.filter (fun x : ZMod q => (X^3 + C a * X^2 + C b * X + C c : (ZMod q)[X]).eval x = 0)).card : ℤ) = 3)
+    (hcard : 1 ≤ (Fintype.card (ZMod q) : ℤ)) :
+    ∃ g h : (ZMod q)[X], g.Monic ∧ Irreducible g ∧ g.natDegree = 3 ∧
+      h.Monic ∧ Irreducible h ∧ h.natDegree = 2 ∧
+      X^3 + C a * X^2 + C b * X + C c = g + h := by
+  have hF : ringChar (ZMod q) ≠ 2 := by
+    have hrc : ringChar (ZMod q) = q := ZMod.ringChar_zmod_n q
+    rw [hrc]; exact hq2
+  have hsum : (∑ u : ZMod q, ∑ x : ZMod q,
+      quadraticChar (ZMod q) ((u + 2 * x) ^ 2 - 4 * ((X^3 + C a * X^2 + C b * X + C c : (ZMod q)[X]).eval x)))
+      = 2 * (Fintype.card (ZMod q) : ℤ) := by
+    rw [BenderQ2Weil.sum_u_Su hF (fun x : ZMod q => ((X^3 + C a * X^2 + C b * X + C c : (ZMod q)[X]).eval x)), hroots]
+    ring
+  exact bender_three_q2_r3 hq2 a b c hsum hcard
 
 end BenderN3R3
