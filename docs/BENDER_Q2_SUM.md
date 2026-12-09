@@ -10,3 +10,14 @@
 用法：与 `BenderQ2Weil.exists_neg_one_not_mem` 合成 `Σ_u S_u = q(r−1)`，再接 q≡2 片鸽笼。
 
 环境：`D:\CR400BF-5033\leanenv\q2sum.lean`（源）、`lake env lean` 在 `goldbach-proofs\lean` 下运行。
+
+## 追加（2026-12-09）：sum_u_Su
+
+`artifacts/bender/BenderQ2SumU.lean`（`lake env lean` exit 0）：
+
+- `sum_chi_sq : ∑ w, χ(w²) = q − 1`（w≠0 时 χ(w²)=1、χ(0)=0，经 `Finset.sum_erase_add`）。
+- **`sum_u_Su (f : F → F) : ∑_u ∑_x χ((u+2x)² − 4f x) = q·(r−1)`**，`r = #{x : f x = 0}`。
+  证明：交换求和 → 平移 `u ↦ u+2x`（`Fintype.sum_equiv (Equiv.addRight (2*x))`）→ 按 `f x = 0` 分两类
+  （非零用 `sum_chi_sq_sub`，零用 `sum_chi_sq`）→ `∑ (if f x=0 then q−1 else −1) = −q + q·r`。
+
+用途：与 `BenderQ2Weil.exists_neg_one_not_mem` 合成 q≡2 片的鸽笼。
