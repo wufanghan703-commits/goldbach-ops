@@ -11,3 +11,10 @@ Usage: h = X^2+uX+v, t = u^2-4v; h irreducible <=> t nonsquare; g = f-h root-fre
 
 Covered: r=3 (f has three roots), since sum_u S_u = 2q forces some S_u >= 2 > 1.
 Open: r = 0,1,2 (generic cubics) needs value-set structure or cubic character sums.
+
+## 追加（r=3 子类）
+
+- exists_gt_one_of_sum：若 sum_u g u = 2q 则存在 u 使 1 < g u。
+- exists_good_of_three_roots： 有三根时存在 (u,t)，	 非平方且 	 不在 W_u 中。
+
+两者均已随 Q2P 模块 kernel 验证（18251 jobs）。

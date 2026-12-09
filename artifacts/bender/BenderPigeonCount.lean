@@ -164,4 +164,24 @@ theorem exists_nonsquare_notMem_of_sum_gt_one (hF : ringChar F ≠ 2) (f : F →
   by_contra h
   push_neg at h
   exact absurd (sum_le_one_of_cover f hF h) (by omega)
+
+/-- 若 `g` 在 `F` 上求和等于 `2q`，则某个点的值 `> 1`。 -/
+theorem exists_gt_one_of_sum (g : F → ℤ) (hsum : ∑ u : F, g u = 2 * (Fintype.card F : ℤ))
+    (hq : 1 ≤ (Fintype.card F : ℤ)) : ∃ u : F, 1 < g u := by
+  by_contra h
+  push_neg at h
+  have hle : (∑ u : F, g u) ≤ (Fintype.card F : ℤ) := by
+    calc (∑ u : F, g u) ≤ ∑ _u : F, (1 : ℤ) := Finset.sum_le_sum (fun u _ => h u)
+      _ = (Fintype.card F : ℤ) := by simp
+  omega
+
+/-- `f` 有三个根时，存在 `(u, t)`：`t` 非平方且不在 `W_u` 中。 -/
+theorem exists_good_of_three_roots (hF : ringChar F ≠ 2) (f : F → F)
+    (hsum : (∑ u : F, ∑ x : F, quadraticChar F ((u + 2 * x) ^ 2 - 4 * f x))
+      = 2 * (Fintype.card F : ℤ))
+    (hq : 1 ≤ (Fintype.card F : ℤ)) :
+    ∃ u : F, ∃ t : F, quadraticChar F t = -1 ∧ ∀ x : F, (u + 2 * x) ^ 2 - 4 * f x ≠ t := by
+  obtain ⟨u, hu⟩ := exists_gt_one_of_sum (fun u : F => ∑ x : F, quadraticChar F ((u + 2 * x) ^ 2 - 4 * f x)) hsum hq
+  obtain ⟨t, ht, htx⟩ := exists_nonsquare_notMem_of_sum_gt_one hF f u hu
+  exact ⟨u, t, ht, htx⟩
 end BenderQ2P
