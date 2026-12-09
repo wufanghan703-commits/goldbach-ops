@@ -29,3 +29,9 @@ Open: r = 0,1,2 (generic cubics) needs value-set structure or cubic character su
 
 - Conjectures/Goldbach/Q2SumU.lean（sum_u_Su 入项目模块）
 - ender_three_q2_r3_uncond：三根三次式在 q≡2 (mod 3) 下无条件可分解（lk build 18255 jobs）。
+
+## r<=2 barrier (judgement)
+
+- Counting: sum_u_Su = q(r-1); for r=3 average is 2 so pigeonhole gives S_u>1; for r<=2 average is r-1 <= 1 and the pigeonhole fails.
+- Tried 'every cubic takes a square value': exhaustive for q<=53, no exception (r=0 min good-pair counts 11/35/70), but a proof needs Hasse / elliptic-curve counting (|#E-(q+1)|<=2sqrt q), absent from Mathlib.
+- Status: n=3 covered for q>=11 with q=1 mod 3 (all) and q=2 mod 3 with r=3.
