@@ -41,3 +41,29 @@ Set-Location <clone>\lean
 ## 重要结构问题
 这些补丁只作用于本地工作区；Jenkins 编译的是 main 上**未打补丁**的 GRHSource。
 除非上游接受补丁或平台预建 olean，否则即使本地修通、证明验证通过，提交仍可能被拒。
+## 2026-12-10 02:00–03:30 实测进展（本会话）
+
+### 已修好（本地验证通过，补丁已上传）
+- `Lib/General/Analysis/OstrowskiTaussky.lean`：`set_option maxHeartbeats 0 in`（必须在文档注释之前），✔77s。
+
+### QuadField.lean（本轮攻到只剩 2 处，已回滚保持干净）
+- 已确认 Mathlib 4.36 **没有** `RingOfIntegers` 的 `StarRing` 实例、没有 `map_star_complex`、没有 `starRingOfInvolution`。
+- 可用配方（已用 scratch 在抽象 K 上编译通过）：
+  ```lean
+  noncomputable instance starRingOfIntegers : StarRing (𝓞 K) where
+    star := IsCMField.ringOfIntegersComplexConj K
+    star_involutive x := by apply RingOfIntegers.ext; simp [IsCMField.coe_ringOfIntegersComplexConj]
+    star_mul x y := by apply RingOfIntegers.ext; simp [map_mul, mul_comm]
+    star_add x y := by apply RingOfIntegers.ext; simp
+  @[simp] lemma coe_star_ringOfIntegers (y : 𝓞 K) : ((star y : 𝓞 K) : K) = star (y : K) := rfl
+  ```
+  另外 `IsCMField.complexEmbedding_complexConj (φ : K →+* ℂ) (x : K) : φ (complexConj K x) = starRingEnd ℂ (φ x)` 可用 `exact`，**不要** `simpa using`（会被化简成 True）。
+- 剩余两处（需要再想）：
+  1. `star_sqrtNegD : star (sqrtNegD d) = -sqrtNegD d` —— `aesop`/`simp` 都不行；思路：`apply (QuadField d).val.injective; rw [map_neg]; exact IsCMField.complexEmbedding_complexConj …` + 计算 `val (sqrtNegD d) = I*√d`。
+  2. `absNorm_span_eq_mul_star` —— `ext; simp [← coe_norm_int, ← abs_norm_eq_norm_sq, ← cast_abs, mul_conj']` 剩 `↑(y * star y)` 的 cast 未闭合；需补 `map_mul`+`coe_star_ringOfIntegers` 的显式重写。
+
+### 其余 7 文件（未动，错误清单见下）
+`CommonEigenvectors`(90:57/91,91:10)、`SubgroupIntegral`(61:63,63:28)、`OpenSubfunctors`(104:57,133:33)、`ValuationPair`(154:81)、`ReducedClosure`(101:93 grind)、`CircleMean`(35:93 tauto、143:96、145:2)、`RibetCramer`(32:9/34:6/50:5/50:21/51:31)。
+
+### 结论
+全量 port 是 9 文件 × API 漂移的项目，不是几处机械修补；每次 `lake build` 单文件 3–5 分钟。建议新会话按本清单继续，从 QuadField 两处、CircleMean(`tauto`) 这类低成本处先收。
