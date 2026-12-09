@@ -26,3 +26,14 @@ Notes: several are cascades of the same API drift (`omit`/`include`, `grind`/`ae
 8. `Lib/General/Combinatorics/Average.lean`（`Submodule.one_le` 显式限定）
 
 剩余需修（错误已定位）：CircleMean(2)、HolomorphicIntegral(6)、AdeleTopology(6)、RibetCramer(4)、ReducedClosure(2)、OpenSubfunctors(2)、PolarLandau(3)、ValuationPair(1)、InterlacingCone(17)。多为 proof-level 漂移（grind/tactic/API 结构），非机械替换。
+
+## 剩余 6 个文件的精确错误（2026-12-10 07:30，供接手）
+
+- **CircleMean.lean**：`143:96` `(this _ ⟨V f, by simp_all [T]⟩)` —— `this` 在 simp 后变成单条不等式，不再是函数；`145:2` `simpa [...] using congr(‖$k x‖).ge` 报 "No goals to be solved"（前一 `refine` 已收尾）。需重排 132–149 的证明骨架。
+- **HolomorphicIntegral / AdeleTopology**：依赖 CircleMean，未单独定位。
+- **RibetCramer.lean**：`32:9` `erw [show φ _ = ... by ext ⟨⟩; simp [...]; aesop, ...]` 内 `aesop` 留 unsolved（Amitsur 证明）；`50:5/50:21` `⟨⟨_, h₂ g k⟩, by ext x; simpa [ρ] using! ext_iff.1 ...` 的 `ext` 无可用 ext 定理；`51:31` `(basis ..).span_eq` 与 `eq_top_mono` 类型不匹配。
+- **ReducedClosure.lean**：`101:93` `use! {...} <;> simp [...] <;> grind` 的 `grind` 在 submodule 闭包（zero/add/smul 封闭性）失败；可改显式 `constructor` 三段 + `simp`。
+- **OpenSubfunctors.lean**：`104:57` `IsOpenSub.fieldLocus_le` 里 `fieldLocus V` 参数类型（`Subfunctor X` vs 期望）；`133:33` `use s.toFinite.toFinset.inf J, by simp_all [...]` 留 unsolved（`Set.toFinset`/`Finset.inf` API 变化）。
+- **PolarLandau.lean**：`48:94` `iteratedDeriv_complexMGF (interior_maximal ...)` 的 `h` 类型 `(-s).re < 0` 不匹配；`108:46/110:87` `interior_maximal` 的谓词/`Ioi` 参数漂移。
+- **ValuationPair.lean**：`154:81` `use! ... <;> first | rfl | (ext i j; apply Subtype.ext; simp [mul_apply])` 在新版结构字面量下 `map_mul'` 不再是 rfl，`ext` 分支也被用于 `map_mul'` 目标而失败；需要把 `map_mul'` 与 `map_one'` 分开证。
+- **InterlacingCone.lean**：`55:57/55:38` nlinarith 元变量；`64:65/81:35` 缺 `permStep_apply`；`65:4/77:77/138:8` 多处 `grind` 失败；`99:2` unsolved；`106:2` type class instance expected；`130:72/137:77` aesop/grind。
