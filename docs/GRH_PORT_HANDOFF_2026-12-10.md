@@ -55,3 +55,10 @@ desk 仓库 `lean/ResearchSupport/GRHSource`（795 个 Lean 文件，Lean 4.36.0
 - `485bcbd`（13 件 artifacts + 状态文档）
 - `8973f9c`（整树替换负结果）
 - 本文件（交接）
+
+## 新线索：完整 4.33.1 端口仓（2026-12-10 晚）
+
+- **https://github.com/luizfneves404/grh-port**：同一项目的完整端口（829 个 .lean，`src/` 下 Lib/New/... 全量；`lean-toolchain` = `leanprover/lean4:v4.33.1`）。其中 `src/New/Selmer/RibetCramer.lean`（5,652 B）是 grind/simp 风格的压缩重写（`+zetaDelta`、`using!`、`simpa!`、`seal`），与本仓 4.31 版差异很大。
+- 同族候选：`Beneficial-AI-Foundation/grh-compact`、`AugustBrenner/grh-compact-companion`、`mvp593/math`、`GTimG/QuasiRiemannTracker`、`the-omega-institute/trureturing`（4.31 原版）。
+- 建议：下一会话直接拉 `grh-port`（4.33.1 工具链 + 其 lake-manifest 的 mathlib 缓存），先 `lake build` 全量；若能编译，则以它为基线，把本仓 `GRHSource` 换成"4.36 适配层"（差异应远小于从 4.31 手修 7 个压缩文件）。
+- 若坚持在本仓手修：优先顺序 `RibetCramer`（3 错：`⟨⟨_,h₂⟩, ext…⟩` 先元类型未知、`basis ..` 需要显式 `MonoidAlgebra.basis G S` 且 `span` 环实例要统一）→ `CircleMean`（143:96/145:2，`simp :` 伪语法 + `obtain … by simpa` 拆分失败）→ `ValuationPair`（154:72 的 `Subtype.ext`）→ `PolarLandau`/`HolomorphicIntegral`/`Places`/`Packing`。
