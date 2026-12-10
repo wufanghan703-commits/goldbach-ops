@@ -73,3 +73,11 @@ Set-Location <clone>\lean
 - 从 LeanPool/lean-pool（pinned lfp 同 fc4f59e5，"Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1)"）移植并通过本地 `lake build` 验证 3 个文件：`FibreSum`、`ValuationPair`、`AdeleTopology`（声明名集合与旧版一致）。
 - 已核验文件共 **13**：QuadField、QuadFieldSplitting、ClassNumberBound、ProfiniteGalois、OstrowskiTaussky、CommonEigenvectors、SubgroupIntegral、Average、ReducedClosure、OpenSubfunctors、FibreSum、ValuationPair、AdeleTopology。
 - 剩余 7 个仍报错的：CircleMean、PolarLandau、RibetCramer、Packing、HolomorphicIntegral、Places、InterlacingCone（其 LeanPool 版本同样失败，属真实 porting 缺口）。
+
+## 2026-12-10 15:25 负结果：LeanPool 整树替换不可行
+
+- 尝试：`LeanPool/lean-pool` 的 `LeanPool/GeneralizedRiemannHypothesis/`（803 个 Lean 文件、pinned Mathlib 同为 fc4f59e5、头注 "Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1)"）与我们树逐文件对齐：共享 794、我们多 1（`PlaceEmbedding`）、LP 多 9（Challenge/Imports/Submission + 8 个 Crystalline*）。
+- 做法：备份整树（`GRHSource.backup.pre_lp_swap.zip`，3.3 MB）→ 794 个共享文件整体替换为转换版（去 `module`、`public import`→`import`、`import all`→`import`、`@[expose] public section`→`section`）→ 补 8 个 Crystalline 文件 → `lake build ResearchSupport.GRHSource.Main`。
+- 结果：失败。共 53 个 `error:`，涉及 `RibetCramer`、`EulerProduct`、`RingActions`、`Embeddings`、`HolomorphicIntegral`、`ClassNumberBound`、`Packing`、`CircleMean` 等；错误类型以 heartbeat 超时（20000）、`unsolved goals`、`⟨⟩` 无法定类型为主——说明 LP 版依赖其 module-system 下的 elaboration 预算，脱离 `module` 后不成立，且其并非全绿交付。
+- 处置：已回滚到备份状态（13 件验证 + 7 件待修），删除临时 8 个 Crystalline 文件与 `.ours.bak`，当前 `git status` 20 个 M 文件。
+- 教训：LP 树只能"按文件摘取"（FibreSum/ValuationPair/AdeleTopology 三个成功），不能整树替换；剩余 7 件须在 desk 树上逐个适配。
