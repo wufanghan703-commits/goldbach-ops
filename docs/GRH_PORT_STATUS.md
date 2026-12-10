@@ -67,3 +67,9 @@ Set-Location <clone>\lean
 
 ### 结论
 全量 port 是 9 文件 × API 漂移的项目，不是几处机械修补；每次 `lake build` 单文件 3–5 分钟。建议新会话按本清单继续，从 QuadField 两处、CircleMean(`tauto`) 这类低成本处先收。
+
+## 2026-12-10 15:05 更新
+
+- 从 LeanPool/lean-pool（pinned lfp 同 fc4f59e5，"Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1)"）移植并通过本地 `lake build` 验证 3 个文件：`FibreSum`、`ValuationPair`、`AdeleTopology`（声明名集合与旧版一致）。
+- 已核验文件共 **13**：QuadField、QuadFieldSplitting、ClassNumberBound、ProfiniteGalois、OstrowskiTaussky、CommonEigenvectors、SubgroupIntegral、Average、ReducedClosure、OpenSubfunctors、FibreSum、ValuationPair、AdeleTopology。
+- 剩余 7 个仍报错的：CircleMean、PolarLandau、RibetCramer、Packing、HolomorphicIntegral、Places、InterlacingCone（其 LeanPool 版本同样失败，属真实 porting 缺口）。
