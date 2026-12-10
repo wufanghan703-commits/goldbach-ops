@@ -34,7 +34,7 @@ desk 仓库 `lean/ResearchSupport/GRHSource`（795 个 Lean 文件，Lean 4.36.0
 | `Lib/Adelic/QuotientMeasure/Packing.lean` | 4 错 | 未细查 |
 | `Lib/Analytic/.../HolomorphicIntegral.lean` | 6 错，重点是 `isAnalyticFamily_of_differentiable` 已删、heartbeat 20000 不足 | 需找 4.36 的替代引理/提高 maxHeartbeats |
 | `Lib/ClassField/Places/Places.lean` | 9 错（124/127/128/137/144/145…） | `grind` 失败、类型类合成失败（`Ambiguous term`），需逐处显式化 |
-| `New/TwistedHecke/InterlacingCone.lean` | 16 错 | 关键 `permStep_apply` 未生成（`@[simps!] def permStep` 在 `Module.End` 上未产出 simp 引理），可手写 `@[simp] lemma permStep_apply … := rfl`；其余为 `grind`/`nlinarith` 元变量、`aesop` 失败 |
+| `New/TwistedHecke/InterlacingCone.lean` | 16 错 → **2 错**（已手写 `permStep_apply`、`Set.univ_inter`） | 剩余两处均在 `z` 引理：`(mul_eq_zero.1 congr($h (_, _-1)))` 在 4.36 下产生 `Bool.rec … = 0 ∨ …` 形状，`simpa [ite_eq_iff']` 得不到 `P • ν = ν ∘ _`；改写为 `rcases mul_eq_zero … with h0 \| h2` 并 `simp at h0` 即可收 |
 
 ## 经验与教训
 
