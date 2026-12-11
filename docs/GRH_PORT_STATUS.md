@@ -1,83 +1,50 @@
-# GRH 源码移植到 Mathlib fc4f59e5（进度 2026-12-10 00:20）
+# GRH 源码移植到 Mathlib fc4f59e5（终态 2026-12-11 13:55）
 
-## 背景
-`lean/ResearchSupport/GRHSource`（compact Alpöge 版，795 文件）在 desk 锁定 Mathlib
-`fc4f59e577feb1a4956671bc04ac18aaaf8cd842` 下编译失败。
-全量构建到 18278/19839 后共 **9 个文件、约 25 处错**；已修复 1 个文件。
+## 结论
 
-## 已修复
-- `Lib/General/Analysis/OstrowskiTaussky.lean`
-  `lemma ostrowski_taussky` 撞 `maxHeartbeats (200000)`。
-  修法：在**文档注释之前**插 `set_option maxHeartbeats 0 in`
-  （放在 docstring 与 lemma 之间会报 `unexpected token 'set_option'`）。
-  验证：`lake build ResearchSupport.GRHSource.Lib.General.Analysis.OstrowskiTaussky` → ✔ 77s。
-- `Lib/DiscreteSeries/CuspKernel/CircleMean.lean`
-  第 98 行同类心跳超时，同样插入；心跳消失，但同文件暴露出下面 3 处真实错误。
+`lean/ResearchSupport/GRHSource`（compact Alpöge 版，795 文件）在 desk 锁定
+Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` 下**已全树编译通过**：
 
-补丁文件：`artifacts/grh-port/0001-heartbeat-maxHeartbeats.patch`（2 文件、+2 行）。
-
-## 仍失败（按难度排序）
-| 文件 | 行 | 错误 |
-|---|---|---|
-| Lib/General/NumberTheory/QuadField | 77:64 | Type mismatch |
-| | 106:2 | `Unknown identifier map_star_complex` |
-| | 113:80/90, 122:24/50 | 类型类合成失败 / unsolved goals |
-| Lib/General/LinearAlgebra/CommonEigenvectors | 90:57/91, 91:10 | 应用类型不匹配、`⟨⟩` 记法无法定型 |
-| Lib/General/Measure/SubgroupIntegral | 61:63, 63:28 | unsolved goals、应用类型不匹配 |
-| Lib/General/Geometry/OpenSubfunctors | 104:57, 133:33 | 应用类型不匹配、unsolved goals |
-| Lib/General/Groups/ValuationPair | 154:81 | `Subtype.ext` 无法合一 |
-| Lib/General/Geometry/ReducedClosure | 101:93 | `grind` failed |
-| Lib/DiscreteSeries/.../CircleMean | 35:93, 143:96, 145:2 | `tauto` 失败、函数类型错误、no goals |
-| New/Selmer/RibetCramer | 32:9, 34:6, 50:5/21, 51:31 | unsolved goals、aesop 失败、`⟨⟩`/ext 缺失、应用不匹配 |
-
-## 复现命令
-```powershell
-$lean='D:\CR400BF-5033\leanenv\elanhome\toolchains\leanprover--lean4---v4.36.0\bin'
-$env:PATH="$lean;$env:PATH"; $env:GIT_CONFIG_COUNT='0'
-Set-Location <clone>\lean
-& "$lean\lake.exe" build ResearchSupport.GRHSource.Main *> grh_build.log
+```
+lake build   # 默认全部 target
+EXIT=0        # 2026-12-11 13:54，日志 D:\CR400BF-5033\leanenv\full_green_check.log
 ```
 
-## 重要结构问题
-这些补丁只作用于本地工作区；Jenkins 编译的是 main 上**未打补丁**的 GRHSource。
-除非上游接受补丁或平台预建 olean，否则即使本地修通、证明验证通过，提交仍可能被拒。
-## 2026-12-10 02:00–03:30 实测进展（本会话）
+工作区 20 文件改动（+1112 / −239），7 个本轮目标文件全部以
+`lake build ResearchSupport.GRHSource.<…>.<Module>` 单独复验 exit 0。
+7 个文件均无 `sorry`/`axiom`/`native_decide`/`admit`（grep 复核）。
 
-### 已修好（本地验证通过，补丁已上传）
-- `Lib/General/Analysis/OstrowskiTaussky.lean`：`set_option maxHeartbeats 0 in`（必须在文档注释之前），✔77s。
+## 本轮 7 件（全部 lake build exit 0）
 
-### QuadField.lean（本轮攻到只剩 2 处，已回滚保持干净）
-- 已确认 Mathlib 4.36 **没有** `RingOfIntegers` 的 `StarRing` 实例、没有 `map_star_complex`、没有 `starRingOfInvolution`。
-- 可用配方（已用 scratch 在抽象 K 上编译通过）：
-  ```lean
-  noncomputable instance starRingOfIntegers : StarRing (𝓞 K) where
-    star := IsCMField.ringOfIntegersComplexConj K
-    star_involutive x := by apply RingOfIntegers.ext; simp [IsCMField.coe_ringOfIntegersComplexConj]
-    star_mul x y := by apply RingOfIntegers.ext; simp [map_mul, mul_comm]
-    star_add x y := by apply RingOfIntegers.ext; simp
-  @[simp] lemma coe_star_ringOfIntegers (y : 𝓞 K) : ((star y : 𝓞 K) : K) = star (y : K) := rfl
-  ```
-  另外 `IsCMField.complexEmbedding_complexConj (φ : K →+* ℂ) (x : K) : φ (complexConj K x) = starRingEnd ℂ (φ x)` 可用 `exact`，**不要** `simpa using`（会被化简成 True）。
-- 剩余两处（需要再想）：
-  1. `star_sqrtNegD : star (sqrtNegD d) = -sqrtNegD d` —— `aesop`/`simp` 都不行；思路：`apply (QuadField d).val.injective; rw [map_neg]; exact IsCMField.complexEmbedding_complexConj …` + 计算 `val (sqrtNegD d) = I*√d`。
-  2. `absNorm_span_eq_mul_star` —— `ext; simp [← coe_norm_int, ← abs_norm_eq_norm_sq, ← cast_abs, mul_conj']` 剩 `↑(y * star y)` 的 cast 未闭合；需补 `map_mul`+`coe_star_ringOfIntegers` 的显式重写。
+| 文件 | 修法要点 |
+|---|---|
+| `Lib/DiscreteSeries/CuspKernel/CircleMean.lean` | 全局 `maxSynthPendingDepth 3` + `maxHeartbeats 4000000`；按上游 full-port（90f0b910a）重写 `integral_idem_mul_eq_zero` 尾部（multiply/invariant/S、`hcn : c^n = -1`、逐点估计、`‖S^n‖ ≤ ‖S^n‖/2` ⇒ `S^n = 0`）；补回 `integral_eq_of_circle_mean`/`integral_to_circle`/`le_of_halving` |
+| `Lib/General/Analysis/HolomorphicIntegral.lean` | 新增 `integral_cauchyKernel_circleMap`（吸收 2πI 因子）；`isAnalyticFamily_of_differentiable` 改上游 zero/succ 归纳；`hasFDerivAt_mvPolynomial_eval` 改三分支显式证明 |
+| `Lib/Adelic/QuotientMeasure/Packing.lean` | 删两处失败的 `@[to_additive]`（`IsCutoff.measurePreserving`/`measurePreserving_orbitMeasure`/`lintegral_orbitMeasure_lintegral`）；`IsCutoff` 在 compact 版是 `def IsCutoff β := Measurable β ∧ ∀ x, …`（即 `And`），`hβ.measurePreserving` 点记法失效 → 显式 `IsCutoff.measurePreserving hβ`（4 处） |
+| `New/TwistedHecke/InterlacingCone.lean` | `z` 引理按上游语义重写：kernel 非零向量 → `permStep_apply` 得 `P * ν (i,j+1) = ν (σ j i, j)` → `(j-1)+1 = j` → `P‖ν‖ ≤ ‖ν‖` 与 `1 < P` 矛盾 |
+| `Lib/Analytic/Landau/PolarLandau.lean` | `interior_maximal` 现为 2 参、须显式 `(t := Iio 0) (s := integrableExpSet …)`；`I` 块改 `meromorphicOrderAt_eq_top_iff` 正反向显式构造（假设放宽为 `a < ρ.re`）；加 `maxHeartbeats 1000000` + `maxSynthPendingDepth 3` |
+| `Lib/ClassField/Places/Places.lean` | 删多余 `namespace GRH` 外壳（依赖模块在 root namespace，dot-notation 错全消）；`GRH.Ω` → `_root_.Ω`；`h.isEquiv` → `IsPlaceOver.isEquiv`；`exists_above` 处 `let U : OpenSubgroup Γ := …` + `haveI : Fact (IsOpen ↑↑U)` + `haveI : NumberField ↥(fixedFieldOf ↑{…})` |
+| `New/Selmer/RibetCramer.lean` | **一行**：docstring 前 `set_option maxSynthPendingDepth 3 in` 作用于 `exists_ribet_element_cramer`（本仓库 `ResearchSupport` lib 未继承上游 `lakefile.toml` 的 `maxSynthPendingDepth = 3`；默认 1 导致 `Ring (↥S)[G]` 合一失败后展开 DivisionRing/CStarAlgebra 等烧光心跳） |
 
-### 其余 7 文件（未动，错误清单见下）
-`CommonEigenvectors`(90:57/91,91:10)、`SubgroupIntegral`(61:63,63:28)、`OpenSubfunctors`(104:57,133:33)、`ValuationPair`(154:81)、`ReducedClosure`(101:93 grind)、`CircleMean`(35:93 tauto、143:96、145:2)、`RibetCramer`(32:9/34:6/50:5/50:21/51:31)。
+## 关键教训（写给下次）
 
-### 结论
-全量 port 是 9 文件 × API 漂移的项目，不是几处机械修补；每次 `lake build` 单文件 3–5 分钟。建议新会话按本清单继续，从 QuadField 两处、CircleMean(`tauto`) 这类低成本处先收。
+1. **`lake env lean` 不可信**：`.lake/build` 里混有旧版 full-port olean，`lake env lean`
+   会加载它们，制造 `unknown constant GRH.subgroupMonoid`、`Unknown identifier Z1`、
+   `tauto` 失效、whnf 爆炸等假错误。**必须用 `lake build <Module>`**（会按当前源码重建依赖）。
+2. `ResearchSupport` lib 没继承上游 `maxSynthPendingDepth = 3`：实例合一失败会让 Lean
+   展开 `DivisionRing`/`NormedRing`/`CStarAlgebra` 等烧光心跳；docstring 前加
+   `set_option maxSynthPendingDepth 3 in` 可根治（RibetCramer 从超时变 exit 0）。
+3. `set_option maxHeartbeats … in` 必须放在**文档注释之前**（放 docstring 与 lemma 之间报
+   `unexpected token 'set_option'`）。
+4. compact 版里若某文件多包了一层 `namespace GRH`，dot-notation 会把接收者推成函数类型，
+   报 `Invalid field …` / `environment does not contain Function.…`；先查这层外壳。
+5. `@[to_additive]` 对名字无 mul/add 标记的声明会生成同名而报错；对含显式实例参数的
+   证明项做翻译也会失败（`Group H` vs `AddGroup H`）——若无人使用增性版本，直接删属性。
+6. 旧文档里"11 个文件已绿"是 `lake env lean` 口径，曾含假阳性；本终态以 `lake build` 为准。
 
-## 2026-12-10 15:05 更新
+## 备份与日志
 
-- 从 LeanPool/lean-pool（pinned lfp 同 fc4f59e5，"Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1)"）移植并通过本地 `lake build` 验证 3 个文件：`FibreSum`、`ValuationPair`、`AdeleTopology`（声明名集合与旧版一致）。
-- 已核验文件共 **13**：QuadField、QuadFieldSplitting、ClassNumberBound、ProfiniteGalois、OstrowskiTaussky、CommonEigenvectors、SubgroupIntegral、Average、ReducedClosure、OpenSubfunctors、FibreSum、ValuationPair、AdeleTopology。
-- 剩余 7 个仍报错的：CircleMean、PolarLandau、RibetCramer、Packing、HolomorphicIntegral、Places、InterlacingCone（其 LeanPool 版本同样失败，属真实 porting 缺口）。
-
-## 2026-12-10 15:25 负结果：LeanPool 整树替换不可行
-
-- 尝试：`LeanPool/lean-pool` 的 `LeanPool/GeneralizedRiemannHypothesis/`（803 个 Lean 文件、pinned Mathlib 同为 fc4f59e5、头注 "Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1)"）与我们树逐文件对齐：共享 794、我们多 1（`PlaceEmbedding`）、LP 多 9（Challenge/Imports/Submission + 8 个 Crystalline*）。
-- 做法：备份整树（`GRHSource.backup.pre_lp_swap.zip`，3.3 MB）→ 794 个共享文件整体替换为转换版（去 `module`、`public import`→`import`、`import all`→`import`、`@[expose] public section`→`section`）→ 补 8 个 Crystalline 文件 → `lake build ResearchSupport.GRHSource.Main`。
-- 结果：失败。共 53 个 `error:`，涉及 `RibetCramer`、`EulerProduct`、`RingActions`、`Embeddings`、`HolomorphicIntegral`、`ClassNumberBound`、`Packing`、`CircleMean` 等；错误类型以 heartbeat 超时（20000）、`unsolved goals`、`⟨⟩` 无法定类型为主——说明 LP 版依赖其 module-system 下的 elaboration 预算，脱离 `module` 后不成立，且其并非全绿交付。
-- 处置：已回滚到备份状态（13 件验证 + 7 件待修），删除临时 8 个 Crystalline 文件与 `.ours.bak`，当前 `git status` 20 个 M 文件。
-- 教训：LP 树只能"按文件摘取"（FibreSum/ValuationPair/AdeleTopology 三个成功），不能整树替换；剩余 7 件须在 desk 树上逐个适配。
+- 备份目录：`D:\CR400BF-5033\leanenv\`（`*_backup*.lean`、`*_before_*.lean`、`hi_backup\`）
+- 验证日志：`D:\CR400BF-5033\leanenv\verify_<Module>.log`、`verify_all.log`、
+  `full_green_check.log`
+- 子代理工作日志：`cm_*.log`、`hi_*.log`、`ic_build*.log`、`pl_*.log`、`ribet_*.log`

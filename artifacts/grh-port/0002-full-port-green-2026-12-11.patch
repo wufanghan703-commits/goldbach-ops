@@ -1,0 +1,2163 @@
+From f203c1c5c74573f67d5e896e0184ebfefa450160 Mon Sep 17 00:00:00 2001
+From: wufanghan703-commits
+ <363355462+wufanghan703-commits@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 13:55:02 +0800
+Subject: [PATCH] port: GRHSource compiles on Mathlib fc4f59e5 (7 remaining
+ files fixed, full lake build green)
+
+---
+ .../Lib/Adelic/Adeles/AdeleTopology.lean      |  68 +++-
+ .../Lib/Adelic/QuotientMeasure/Packing.lean   | 147 +++++++--
+ .../Lib/Analytic/Landau/PolarLandau.lean      | 116 +++++--
+ .../Lib/ClassField/Places/Places.lean         |  79 ++++-
+ .../ClassField/Places/ProfiniteGalois.lean    |   5 +-
+ .../DiscreteSeries/CuspKernel/CircleMean.lean | 290 ++++++++++++++++--
+ .../GaloisRep/Pseudocharacter/FibreSum.lean   | 137 +++++++--
+ .../General/Analysis/HolomorphicIntegral.lean | 148 +++++++--
+ .../General/Analysis/OstrowskiTaussky.lean    |   1 +
+ .../Lib/General/Combinatorics/Average.lean    |   4 +-
+ .../Lib/General/Geometry/OpenSubfunctors.lean |  24 +-
+ .../Lib/General/Geometry/ReducedClosure.lean  |   2 +-
+ .../Lib/General/Groups/ValuationPair.lean     |  84 +++--
+ .../LinearAlgebra/CommonEigenvectors.lean     |  12 +-
+ .../Lib/General/Measure/SubgroupIntegral.lean |   7 +-
+ .../NumberTheory/ClassNumberBound.lean        |   3 +-
+ .../Lib/General/NumberTheory/QuadField.lean   |  24 +-
+ .../NumberTheory/QuadFieldSplitting.lean      |  11 +-
+ .../GRHSource/New/Selmer/RibetCramer.lean     |  76 ++++-
+ .../New/TwistedHecke/InterlacingCone.lean     | 113 +++++--
+ 20 files changed, 1112 insertions(+), 239 deletions(-)
+
+diff --git a/lean/ResearchSupport/GRHSource/Lib/Adelic/Adeles/AdeleTopology.lean b/lean/ResearchSupport/GRHSource/Lib/Adelic/Adeles/AdeleTopology.lean
+index 3eebc1ef5..462e71313 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/Adelic/Adeles/AdeleTopology.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/Adelic/Adeles/AdeleTopology.lean
+@@ -1,17 +1,31 @@
++/-
++Copyright (c) 2026 Anthropic, PBC. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Levent Alp?ge, Luke Sernau, Anthropic contributors
++-/
++
++import Mathlib.RingTheory.Henselian
++import Mathlib.Topology.Algebra.Group.SubmonoidClosure
++import Mathlib.Topology.Algebra.Valued.LocallyCompact
++import Mathlib.Topology.UniformSpace.Uniformizable
+ import ResearchSupport.GRHSource.Lib.Adelic.Adeles.CoprimeValuation
+ import ResearchSupport.GRHSource.Lib.General.Analysis.OstrowskiTaussky
+ 
++-- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
++
+ /-! Part of: Adeles of a number field: base change, discreteness and compact quotient, modulus
+ (known result; see Lib.Adelic.Adeles.IdeleHilbert90).
+ 
+ This file: Topology of completions and finite adeles: local compactness, density of field,
+ conjugation. -/
+ 
++@[expose] public section
++
++namespace GRH
++
+ open Nat Set Fact IsIntegralClosure IsLocalRing NumberField RestrictedProduct Valued WithZero
+   WithZeroTopology IsDedekindDomain.HeightOneSpectrum integer
+ 
+-attribute [-simp] multiplicity_eq_one_of_not_finiteMultiplicity
+-
+ variable {E : Type*} [Field E] [NumberField E] (w : FinPlace E) (x : ??f E) {a : ?? E}
+ 
+ /-- Two elements a, b of the valuation ring of a valuation v on a field have the same image in
+@@ -28,17 +42,24 @@ lemma isOpen_v_lt ? : IsOpen {x : LocField w | v x < ?} := isOpen_lt continuou
+ lemma exists_int_approx (x : LocInt w) n : ? a : ?? E, v (algebraMap E _ a - x.1) < exp n := by
+   have ?y, hy, h? := (w.denseRange_algebraMap E).exists_mem_open (((isOpen_v_lt w (exp n)).preimage
+     (continuous_sub_right ?x)).inter (isOpen_integer _)) ?x, by aesop?
+-  peel w.exists_valuation_sub_lt_of_integer ((v_algebraMap_eq_valuation _).ge.trans h) (expEquiv _)
+-  simpa using v.map_add_lt ((v_algebraMap_eq_valuation _).substr this) hy
++  obtain ?a, close? :=
++    w.exists_valuation_sub_lt_of_integer ((v_algebraMap_eq_valuation _).ge.trans h) (expEquiv _)
++  exact ?a, by simpa using v.map_add_lt ((v_algebraMap_eq_valuation _).substr close) hy?
+ 
+ lemma algebraMap_ResField_surjective : (?(algebraMap (?? E) (ResField w))).Surjective := Quot.ind
+     (exists_int_approx w ? 0 |>.imp fun _ ? residue_eq_iff_valuation_sub_lt_one.2)
+ 
+-lemma card_ResField : .card (ResField w) = w.q := card_congr
+-    (RingHom.quotientKerEquivOfSurjective (algebraMap_ResField_surjective w)).1 ? by rcongr; simp
++lemma card_ResField : .card (ResField w) = w.q := by
++  have kernel : RingHom.ker (algebraMap (?? E) (ResField w)) = w.asIdeal := by
++    ext a
++    exact algebraMap_ResField_eq_zero
++  calc
++    _ = Nat.card (?? E ? RingHom.ker (algebraMap (?? E) (ResField w))) :=
++      (card_congr (RingHom.quotientKerEquivOfSurjective (algebraMap_ResField_surjective w)).1).symm
++    _ = _ := by rw [kernel, ? Ideal.absNorm_eq_natCard]
+ 
+ instance instFiniteResField : Finite (ResField w) :=
+-  finite_of_card_ne_zero (by simp [card_ResField])
++  finite_of_card_ne_zero (by rw [card_ResField]; exact (zero_lt_one.trans w.one_lt_q).ne')
+ 
+ instance : ProperSpace (LocField w) :=
+     properSpace_iff_completeSpace_and_isDiscreteValuationRing_integer_and_finite_residueField.2
+@@ -57,17 +78,28 @@ deriving instance PolishSpace for LocField
+ instance (priority := low) : Countable E := (integralBasis E).1.injective.countable
+ 
+ instance : Countable (FinPlace E) := .of_preimage_singleton
+-    (Ideal.finite_setOfPred_absNorm_eq ? |>.countable.preimage asIdeal_injective)
++    (Ring.HasFiniteQuotients.finite_absNorm_eq ? |>.countable.preimage asIdeal_injective)
+ 
+ instance : Fact (? w : FinPlace E, IsOpen (LocInt w).carrier) := ?(isOpen_integer <| LocField ?)?
+ 
+ deriving instance T0Space, LocallyCompactSpace for ??f E
+ 
+-lemma isCompact_? :
+-    IsCompact (? E : Set (??f E)) := (Set.ext fun _ ? mem_?).substr ((range_structureMap ..).subst
+-    (isCompact_range (X := ? w, LocInt w) isEmbedding_structureMap.continuous))
+-
+-lemma isOpen_? : IsOpen (? E : Set (??f E)) := (Set.ext fun _ ? mem_?).substr (isOpen_forall_mem out)
++lemma isCompact_? : IsCompact (? E : Set (??f E)) := by
++  let embed : (? w : FinPlace E, LocInt w) ? ??f E :=
++    structureMap (fun w ? LocField w) (fun w ? LocInt w) Filter.cofinite
++  let : ? w : FinPlace E, CompactSpace (LocInt w) := compactSpace_LocInt
++  have compact := isCompact_range (f := embed) isEmbedding_structureMap.continuous
++  have range_eq : Set.range embed = (? E : Set (??f E)) := by
++    change Set.range (structureMap _ _ _) = _
++    rw [range_structureMap]
++    exact Set.ext fun _ ? mem_?.symm
++  rwa [range_eq] at compact
++
++lemma isOpen_? : IsOpen (? E : Set (??f E)) := by
++  have openSet : IsOpen {a : ??f E | ? w : FinPlace E, a w ? LocInt w} := isOpen_forall_mem out
++  convert openSet using 1
++  ext x
++  exact mem_?
+ 
+ @[fun_prop] lemma continuous_evalAt : Continuous (evalAt w) := continuous_eval w
+ 
+@@ -118,12 +150,14 @@ element of O_E (Chinese remainder theorem). -/
+ lemma exists_dvd_sub_algebraMap (h : a ? 0) x : ? b,
+   algebraMap _ (? E) a ? algebraMap (?? E) _ b - x := by
+   choose c A using (exists_int_approx _ ?_, mem_?.1 x.2 ?? _)
+-  peel IsDedekindDomain.exists_forall_sub_mem_ideal (s := (Ideal.finite_factors (I := .span {a})
+-    (by simpa)).toFinset) asIdeal _ (by simp [prime]) (by grind +extAll) (c ?)
++  obtain ?b, hb? := IsDedekindDomain.exists_forall_sub_mem_ideal
++    (s := (Ideal.finite_factors (I := .span {a}) (by simpa)).toFinset)
++    asIdeal _ (by simp [prime]) (by grind +extAll) (c ?)
++  refine ?b, ?_?
+   simpa [dvd_def, Subtype.ext_iff, exists_eq_mul_iff_v_le, intValuation_eq_exp_neg_multiplicity, h,
+     valuation_of_algebraMap] using! fun w ?
+     v.map_add_le (A w).le ((v_algebraMap_eq_intValuation (_ - _)).substr
+-    ((intValuation_le_pow_iff_mem ..).2 (by_cases (this w)
++    ((intValuation_le_pow_iff_mem ..).2 (by_cases (hb w)
+       (by simp_all [multiplicity_eq_zero_of_not_dvd]))))
+ 
+ lemma dense_? : DenseRange (algebraMap (?? E) (? E)) := fun x ? by
+@@ -159,3 +193,5 @@ instance : ContinuousStar (??f E) := ?continuous_adeleMap _?
+ @[simp] lemma star_toAdele [PlaceEmbedding E] : star (toAdele x) = star x := by aesop
+ 
+ lemma star_mem_? {x} (h : x ? ? E) : star x ? ? E := by simp_all [mem_?]
++
++end GRH
+diff --git a/lean/ResearchSupport/GRHSource/Lib/Adelic/QuotientMeasure/Packing.lean b/lean/ResearchSupport/GRHSource/Lib/Adelic/QuotientMeasure/Packing.lean
+index 5a12a2c72..5ada3e142 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/Adelic/QuotientMeasure/Packing.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/Adelic/QuotientMeasure/Packing.lean
+@@ -1,5 +1,18 @@
++/-
++Copyright (c) 2026 Anthropic, PBC. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Levent Alp?ge, Luke Sernau, Anthropic contributors
++-/
++
++import Mathlib.Algebra.Ring.IsFormallyReal
++import Mathlib.Analysis.SpecialFunctions.Pow.Integral
++import Mathlib.Probability.IdentDistrib
+ import ResearchSupport.GRHSource.Lib.General.Measure.SubgroupIntegral
+ 
++-- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
++-- `encard_le_of_separated` adapts `Besicovitch.card_le_of_separated` from
++-- `Mathlib/MeasureTheory/Covering/BesicovitchVectorSpace.lean`.
++
+ /-! General lemmas of real and complex analysis (textbook or folklore).
+ 
+ Part of: Invariant integration on a quotient (Weil's formula), unfolding, unimodularity (known
+@@ -8,7 +21,11 @@ result; see Lib.Adelic.QuotientMeasure.Unimodular).
+ This file: Quotient integral via weights: independence of the weight and Weil's unfolding
+ formula. -/
+ 
+-open Classical Filter MeasureTheory Metric Module ProbabilityTheory Real MeasureTheory.Measure
++@[expose] public section
++
++namespace GRH
++
++open Filter MeasureTheory Metric Module ProbabilityTheory Real MeasureTheory.Measure
+ 
+ to_additive_name_hint Quot AddQuot
+ 
+@@ -16,23 +33,24 @@ variable {H X W Y} [MeasurableSpace H] [MeasurableSpace X] [MeasurableSpace W] [
+   [NormedAddCommGroup W] [NormedSpace ? W] [BorelSpace W] {F : X ? Y} {f : X ? W}
+ 
+ /-- Let ? on H have a cutoff on X, ? carry ? to ?, and (z, l) ? ?(l)?T(z) carry m ? ? to ?, with
+-m, ? s-finite, T measurable. For measurable H-invariant F, F under `orbitMeasure` ? ? and F?T
++? s-finite and T measurable. For measurable H-invariant F, F under `orbitMeasure` ? ? and F?T
+ under m are identically distributed. -/
+ @[to_additive identDistrib_addOrbitMeasure_of_unfold] lemma identDistrib_orbitMeasure_of_unfold
+   [SMul H X] [MeasurableSMul? H X] {? ? Z L} [MeasurableSpace Z] [MeasurableSpace L] {?} [SFinite ?]
+-  [c : HasCutoff ? X] {? : L ? H} (s : MeasurePreserving ? ? ?) {T m} [@SFinite Z _ m] (h :
++  [c : HasCutoff ? X] {? : L ? H} (s : MeasurePreserving ? ? ?) {T : Z ? X} {m : Measure Z} (h :
+   MeasurePreserving (fun p ? ? p.2 ? T p.1) (m.prod ?) ?) (hF : Measurable F) (hT :
+   Measurable T) (hi : ? (h : H) x, F (h ? x) = F x) : IdentDistrib F (F ? T) (orbitMeasure ? ?) m :=
+   (fun ?b, _? _ ? ?by fun_prop, by fun_prop, ext_of_lintegral
+   _ (by simp +contextual (disch := fun_prop) [lintegral_map, lintegral_withDensity_eq_lintegral_mul,
+   *, ? h.lintegral_comp, lintegral_mul_const, lintegral_prod, Function.comp_def,
+-  s.lintegral_comp (b.fun_comp (measurable_smul_const _))])?) (epsilon_spec c.1) s.1
++  s.lintegral_comp (b.fun_comp (measurable_smul_const _))])?) (Classical.epsilon_spec c.1) s.1
+ 
+ variable [Group H] [MulAction H X] [MeasurableInv H] [MeasurableSMul? H X] {?} [@SFinite H _ ?]
+   {? : Measure X} [SFinite ?] [SMulInvariantMeasure H X ?] {?} [IsInvInvariant ?] {S : Subgroup H}
+ 
+ @[to_additive] instance : MeasurableSMul? S X := ?.smul (by fun_prop) measurable_snd?
+ 
++set_option maxHeartbeats 4000000 in
+ /-- Let a group H act measurably on X, ? an s-finite measure on H, ? an s-finite H-invariant
+ measure on X, ? : X ? [0,?] measurable. Then (x,h) ? hx pushes (??) ? ? forward to ? with
+ density x ? ? ?(h??x) d?(h). -/
+@@ -41,11 +59,13 @@ density x ? ? ?(h??x) d?(h). -/
+     MeasurePreserving (fun p ? p.2 ? p.1) ((?.withDensity ?).prod ?)
+     (?.withDensity fun x ? ?? h, ? (h ? x) ??.inv) := ?by fun_prop,
+   by ext; erw [map_apply, prod_apply_symm, withDensity_apply, lintegral_lintegral_swap,
+-       lintegral_map]; congr!
+-     rw [? (measurePreserving_smul ?_? _).setLIntegral_comp_preimage, withDensity_apply]
+-     repeat measurability?
++       lintegral_map]
++     ? congr!
++       rw [? (measurePreserving_smul ?_? _).setLIntegral_comp_preimage, withDensity_apply]
++       all_goals measurability
++     all_goals measurability?
+ 
+-@[to_additive] lemma IsCutoff.measurePreserving :
++lemma IsCutoff.measurePreserving :
+     IsCutoff ? ? ? MeasurePreserving (fun p ? p.2 ? p.1) ((?.withDensity ?).prod ?) ?
+     | ?m, _? => by convert measurePreserving_smul_prod m <;> simp_all
+ 
+@@ -54,15 +74,15 @@ H-invariant on X (both s-finite) and any cutoff ?, an H-invariant measurable F
+ distribution under ?? as under the quotient measure `orbitMeasure`. -/
+ lemma identDistrib_orbitMeasure (h? : IsCutoff ? ?) : Measurable F ?
+   (? (h : H) x, F (h ? x) = F x) ? IdentDistrib F F (orbitMeasure ? ?) (?.withDensity ?) :=
+-  (identDistrib_orbitMeasure_of_unfold (c := ?_, h??) (.id _) h?.measurePreserving ? measurable_id)
++  (identDistrib_orbitMeasure_of_unfold (c := ?_, h??) (.id _) (IsCutoff.measurePreserving h?) ? measurable_id)
+ 
+ lemma IsCutoff.ae_lt_top : IsCutoff ? ? ? ?? x ??, ? x < ? | h@?_, _? => by simp (disch :=
+-  measurability) [? h.measurePreserving.hasLaw.ae_iff, ae_prod_iff_ae_ae, MeasureTheory.ae_lt_top]
++  measurability) [? (IsCutoff.measurePreserving h).hasLaw.ae_iff, ae_prod_iff_ae_ae, MeasureTheory.ae_lt_top]
+ 
+ lemma IsCutoff.integral_orbitMeasure (h : IsCutoff ? ?) (i : ? (h : H) y, f (h ? y) = f y) (m :
+   Measurable f := by fun_prop) : (orbitMeasure ? ?)[f] = ? y, (? y).toReal ? f y ?? :=
+   (identDistrib_orbitMeasure h m
+-  i).integral_eq.trans (integral_withDensity_eq_integral_toReal_smul h.1 h.ae_lt_top _)
++  i).integral_eq.trans (integral_withDensity_eq_integral_toReal_smul h.1 (IsCutoff.ae_lt_top h) _)
+ 
+ variable {V} {I : Type*} [NormedAddCommGroup V] [NormedSpace ? V] [FiniteDimensional ? V]
+   {f : I ? V} {m R A c : ?} (hm : 0 < m) [c : HasCutoff ? X]
+@@ -72,9 +92,9 @@ variable {V} {I : Type*} [NormedAddCommGroup V] [NormedSpace ? V] [FiniteDimen
+ where ?? is `orbitMeasure` for the chosen cutoff ?.
+ 
+ Known result: Invariant integration on a quotient (Weil's formula), unfolding, unimodularity. -/
+-@[to_additive measurePreserving_addOrbitMeasure] lemma measurePreserving_orbitMeasure :
++lemma measurePreserving_orbitMeasure :
+   MeasurePreserving (fun p ? p.2 ? p.1)
+-  ((orbitMeasure ? ?).prod ?) ? := (epsilon_spec c.1).measurePreserving
++  ((orbitMeasure ? ?).prod ?) ? := IsCutoff.measurePreserving (Classical.epsilon_spec c.1)
+ 
+ /-- Let the action of H on X have a cutoff and let the invariant measure ? be positive on
+ nonempty open sets. An H-stable property that holds almost everywhere for the quotient
+@@ -88,7 +108,7 @@ lemma dense_of_ae_orbitMeasure [TopologicalSpace X] [BorelSpace X] [?.IsOpenPos
+ /-- Unfolding: let H act measurably on X preserving the s-finite ?, with ? an s-finite
+ inversion-invariant measure on H admitting a cutoff. For measurable f : X ? [0,?],
+ integrating x ? ?_H f(hx) d? over H\X gives ?_X f d?. -/
+-@[to_additive lintegral_addOrbitMeasure_lintegral] lemma lintegral_orbitMeasure_lintegral {f} :
++lemma lintegral_orbitMeasure_lintegral {f} :
+     Measurable f ? ?? x, ?? h, f (h ? x) ?? ?orbitMeasure ? ? = ?? x, f x ?? :=
+     (.trans (lintegral_lintegral (by fun_prop)) <| measurePreserving_orbitMeasure.lintegral_comp ?)
+ 
+@@ -100,17 +120,45 @@ lemma integral_rpow_neg_le_of_layers {K} (A : ?) {e d : ?} {S} {_ : Measurab
+   (hA : e * d < A := by norm_cast; lia) (hc : A ? c * (A - e * d) := by norm_cast; lia) :
+   Integrable (u ? ^ (-A)) ? ? ? s, u s ^ (-A) ?? ? K ^ d * c * V.toReal := by
+   have : 0 ? c := by nlinarith
+-  suffices : lintegral .. ? .ofReal c * ?? _, .ofReal (1 ^ (A - e * d)) ?(.ofReal K ^ d * V) ?
+-    .dirac ()
+-  grw [Integrable, integral_eq_lintegral_of_nonneg_ae, hasFiniteIntegral_iff_ofReal, this]
+-  case' this => simp_rw [rpow_neg_eq_inv_rpow]
+-                repeat rw [lintegral_rpow_eq_lintegral_meas_le_mul]
+-                nth_grw 1 [hc, ENNReal.ofReal_mul, mul_assoc, setLIntegral_mono' _ fun t o ? ?_]
+-  all_goals simp [*, EventuallyLE, (h _).trans', m.aemeasurable, hA.trans_le', mul_nonneg, field,
+-    rpow_nonneg, (m.pow_const (-A)).aestronglyMeasurable] <;> try finiteness
+-  by_cases t ? 1 <;> simp_all [le_inv_comm? o.out, (h _).trans_lt', ? one_le_inv?, mt (h _).trans]
+-  grw [H] <;> simp (disch := bound) [*, rpow_sub, rpow_mul, mul_pow, division_def]
+-  ac_nf
++  suffices integral_bound : (?? s, ENNReal.ofReal (u s ^ (-A)) ??) ?
++      .ofReal c * ?? _, .ofReal (1 ^ (A - e * d)) ?(.ofReal K ^ d * V) ? .dirac () by
++    grw [Integrable, integral_eq_lintegral_of_nonneg_ae,
++      hasFiniteIntegral_iff_ofReal, integral_bound]
++    all_goals
++      first
++      | exact Filter.Eventually.of_forall fun s ?
++          rpow_nonneg ((zero_le_one : (0 : ?) ? 1).trans (h s)) _
++      | simp (disch := finiteness) [? lt_top_iff_ne_top, ENNReal.mul_lt_top,
++          (m.pow_const (-A)).aestronglyMeasurable, mul_left_comm, mul_comm]
++  simp_rw [rpow_neg_eq_inv_rpow]
++  repeat rw [lintegral_rpow_eq_lintegral_meas_le_mul]
++  ? nth_grw 1 [hc, ENNReal.ofReal_mul this, mul_assoc, setLIntegral_mono' measurableSet_Ioi]
++    intro t o
++    have boundOnSet (lower : 1 ? t??) :
++        ? {s | u s ? t??} * ENNReal.ofReal (t ^ (A - 1)) ?
++          ENNReal.ofReal K ^ d * V * ENNReal.ofReal (t ^ (A - ?e * ?d - 1)) := by
++      have powers : (t ^ e) ^ d = t ^ ((e : ?) * d) := by
++        rw [rpow_natCast_mul o.out.le, rpow_natCast]
++      have products : ENNReal.ofReal (t?? * t ^ A) * (ENNReal.ofReal (t ^ ((e : ?) * d)))?? =
++          ENNReal.ofReal (t?? * ((t ^ ((e : ?) * d))?? * t ^ A)) := by
++        rw [? ENNReal.ofReal_inv_of_pos (rpow_pos_of_pos o.out _),
++          ? ENNReal.ofReal_mul (mul_nonneg (inv_nonneg.mpr o.out.le) (rpow_nonneg o.out.le _))]
++        congr 1
++        ring
++      have equality : ENNReal.ofReal ((K * (t??) ^ e) ^ d) * V *
++          ENNReal.ofReal (t ^ (A - 1)) =
++            ENNReal.ofReal K ^ d * V * ENNReal.ofReal (t ^ (A - ?e * ?d - 1)) := by
++        simpa (disch := bound) [powers, rpow_sub, mul_pow, division_def, mul_assoc, mul_left_comm,
++          mul_comm] using congrArg (fun z ? V * (z * ENNReal.ofReal K ^ d)) products
++      exact (mul_le_mul_of_nonneg_right (H _ lower) zero_le).trans_eq equality
++    by_cases small : t ? 1
++    ? have lower := (one_le_inv? o.out).mpr small
++      have := boundOnSet lower
++      simp [le_inv_comm? o.out, (h _).trans_lt', *]
++    ? simp_all [le_inv_comm? o.out, (h _).trans_lt', ? one_le_inv?, mt (h _).trans]
++  all_goals
++    simp [*, EventuallyLE, (h _).trans', m.aemeasurable, hA.trans_le', mul_nonneg, field]
++
+ 
+ /-- Packing bound: in a finite-dimensional real normed space V, if the points f(i), i in S, have
+ pairwise distances at least m > 0 and norms at most R, with R ? 0, then S has at most (1 +
+@@ -121,7 +169,7 @@ lemma encard_le_of_separated (hm : 0 < m) (hR : 0 ? R) {S} (hf : Set.Pairwise
+   grw [? ENNReal.mul_le_mul_iff_left, ? addHaar.addHaar_ball_mul_of_pos 0 _ (m / 2),
+     ? Set.iUnion_subset fun i ? ball_subset (?? := m / 2) _,
+     ? tsum_meas_le_meas_iUnion_of_disjoint _ (by measurability) (hf.subtype.mono _)]
+-  any_goals simp [addHaar_ball_center, field]
++  all_goals simp [addHaar_ball_center, field]
+   repeat grind [measure_ball_pos, measure_ball_ne_top, ball_disjoint_ball, dist_eq_norm]
+ 
+ /-- Let points f_i of a real normed space of dimension d have mutual distances at least m > 0,
+@@ -130,10 +178,33 @@ is ? (1 + 2R/m)^d c. -/
+ lemma tsum_le_of_separated {c : ?} (hm : 0 < m) (hR : 0 ? R) (hf : Pairwise (m ? ?f ? - f ??)) {u :
+     I ? _} (h1 : ? i, 1 ? u i) (hu : ? i, ?f i? ? R * u i) (hA : finrank ? V < A) (hc : A ? c * (A -
+     finrank ? V)) : Summable (u ? ^ (-A)) ? ?' i, u i ^ (-A) ? (1 + 2 * R / m) ^ finrank ? V * c :=
+-    .elim (by simp [count, integral_sum_measure ?_?, integrable_count_iff.1 ? |>.of_norm]; tauto)
+-    (integral_rpow_neg_le_of_layers A (e := 1) (? := @count I ?) (V := 1) h1 (by
+-    simp_intro .. [count_apply]; grw [encard_le_of_separated hm _ (by tauto) (by grw [hu]; bound)]
+-    gcongr; grind; bound) c nofun)
++    .elim (by simp [count, integral_sum_measure ?_?, integrable_count_iff.1 ? |>.of_norm] <;> tauto)
++    (integral_rpow_neg_le_of_layers A (e := 1) (? := @count I ?) (V := 1) (K := 1 + 2 * R / m)
++    (d := finrank ? V) (hK := by
++      have : 0 ? 2 * R / m := div_nonneg (mul_nonneg (by norm_num) hR) hm.le
++      linarith) h1 (by
++    intro Rq hRq
++    letI : MeasurableSpace I := ?
++    have hcount : MeasureTheory.Measure.count {s | u s ? Rq} = ({s | u s ? Rq} : Set I).encard :=
++      MeasureTheory.Measure.count_apply (by simp)
++    rw [hcount]
++    refine le_trans (encard_le_of_separated (S := {s | u s ? Rq}) (f := f) (R := R * Rq) hm
++      (mul_nonneg hR (by linarith))
++      (fun i _ j _ hij => hf hij) (fun i hi => by
++        have hui : u i ? Rq := hi
++        calc ?f i? ? R * u i := hu i
++          _ ? R * Rq := mul_le_mul_of_nonneg_left hui hR)) ?_
++    rw [mul_one]
++    apply ENNReal.ofReal_le_ofReal
++    have hbase : 0 ? 1 + 2 * (R * Rq) / m := by
++      have h2 : 0 ? 2 * (R * Rq) / m :=
++        div_nonneg (mul_nonneg (by norm_num) (mul_nonneg hR (by linarith))) hm.le
++      linarith
++    refine pow_le_pow_left? hbase ?_ (finrank ? V)
++    have hdiff : (1 + 2 * R / m) * Rq - (1 + 2 * (R * Rq) / m) = Rq - 1 := by
++      field_simp
++      ring
++    linarith) c nofun)
+ 
+ include hm in
+ /-- Let points f_i of a real normed space of finite dimension d have norms and mutual distances
+@@ -142,5 +213,17 @@ lemma tsum_inv_pow_le_of_separated (hf : Pairwise (m ? ?f ? - f ??)) (h0
+     (hn : finrank ? V + 2 ? n) : Summable (?f ???? ^ n) ? ?' i, ?f i??? ^ n ? (5 / m) ^ n := by
+   have := tsum_le_of_separated hm hm.le hf ((one_le_inv_mul? hm).2 <| h0 ?) (by simp [field])
+     (c := 1 + n * 2??) (A := n) (mod_cast by lia) (by rify at *; nlinarith)
+-  simp_all [mul_pow, tsum_mul_right, summable_mul_right_iff, ne_of_gt]
+-  grw [div_pow, le_div_iff?, this.2, one_add_mul_le_pow, le_of_add_le_left hn, ? mul_pow] <;> bound
++  have rewrite (i : I) : (m?? * ?f i?) ^ (-(n : ?)) = (?f i? ^ n)?? * m ^ n := by
++    rw [Real.rpow_neg (by positivity), Real.rpow_natCast, mul_pow, mul_inv_rev, inv_pow, inv_inv]
++  simp_rw [rewrite] at this
++  rw [summable_mul_right_iff (pow_ne_zero _ hm.ne'), tsum_mul_right] at this
++  simp only [inv_pow, div_pow, le_div_iff? (pow_pos hm _)]
++  refine ?this.1, ?_?
++  have three : 1 + 2 * m / m = (3 : ?) := by
++    rw [mul_div_assoc, div_self hm.ne', mul_one]
++    norm_num
++  rw [three] at this
++  grw [this.2, one_add_mul_le_pow, le_of_add_le_left hn, ? mul_pow] <;>
++    (try gcongr) <;> norm_num
++
++end GRH
+diff --git a/lean/ResearchSupport/GRHSource/Lib/Analytic/Landau/PolarLandau.lean b/lean/ResearchSupport/GRHSource/Lib/Analytic/Landau/PolarLandau.lean
+index ce108f3d9..e44f035f5 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/Analytic/Landau/PolarLandau.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/Analytic/Landau/PolarLandau.lean
+@@ -1,5 +1,21 @@
++/-
++Copyright (c) 2026 Anthropic, PBC. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Levent Alp?ge, Luke Sernau, Anthropic contributors
++-/
++
++import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
++import Mathlib.Analysis.Complex.HalfPlane
++import Mathlib.Analysis.Complex.TaylorSeries
++import Mathlib.Analysis.Meromorphic.Order
++import Mathlib.NumberTheory.LSeries.Nonvanishing
++import Mathlib.Probability.Moments.ComplexMGF
+ import ResearchSupport.GRHSource.Lib.General.NumberTheory.QuadFieldSplitting
+ 
++-- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
++-- `tendsto_sub_mul_logDeriv_entireL` adapts `AnalyticAt.tendsto_mul_logDeriv_simple_zero` from
++-- `Mathlib/Analysis/Calculus/LogDeriv.lean`.
++
+ /-! Known result: Landau's lemma on Dirichlet integrals of one sign. The form here allows real
+ simple poles of non-negative residue. It concludes that no pole lies right of the exponent of the
+ one-sided bound. Source: Montgomery and Vaughan, Multiplicative Number Theory I, 2007, Lemma 15.1
+@@ -9,6 +25,10 @@ This file: Landau's lemma for one-sided bounds; Laplace transforms of
+ powers; logarithmic derivatives of
+ L-functions. -/
+ 
++@[expose] public section
++
++namespace GRH
++
+ open ArithmeticFunction DirichletCharacter Complex Set Filter MeasureTheory Metric ProbabilityTheory
+   Nat Topology ComplexOrder AnalyticOnNhd Real Calc
+ 
+@@ -44,10 +64,14 @@ lemma integrableOn_laplace_of_abs_le {C} (m : Measurable E) (h : ? v ? 0, |E
+ 
+ /-- Laplace transform of a power: for complex s with re s > 0 and every natural number k, ??^?
+ t^k e^{?st} dt = k!/s^{k+1}. -/
+-lemma laplace_pow (h : (-s).re < 0) k : ? t : ? in Ioi 0, t ^ k * exp (-s * t) = k ! / s ^ (k + 1)
+-  := (iteratedDeriv_complexMGF (interior_maximal (@integrableOn_exp_mul_Ioi ? ? 0) isOpen_Iio h) _ ?
+-  EqOn.iteratedDeriv_of_isOpen (@integral_exp_mul_complex_Ioi ? ? 0) (isOpen_re_lt 0) k h).trans (by
+- simp [neg_div, iteratedDeriv_eq_iterate, zpow_sub? (h.ne ? congr rfl), neg_pow s, pow_succ, field])
++lemma laplace_pow (h : (-s).re < 0) k : ? t : ? in Ioi 0, t ^ k * exp (-s * t) = k ! / s ^ (k + 1) := by
++  have hmem : (-s).re ? interior (integrableExpSet (fun x : ? => x) (volume.restrict (Ioi (0:?)))) :=
++    interior_maximal (t := Iio (0:?))
++      (s := integrableExpSet (fun x : ? => x) (volume.restrict (Ioi (0:?))))
++      (@integrableOn_exp_mul_Ioi ? ? 0) isOpen_Iio h
++  refine (iteratedDeriv_complexMGF hmem k ?
++  EqOn.iteratedDeriv_of_isOpen (@integral_exp_mul_complex_Ioi ? ? 0) (isOpen_re_lt 0) k h).trans ?_
++  simp [neg_div, iteratedDeriv_eq_iterate, zpow_sub? (h.ne ? congr rfl), neg_pow s, pow_succ, field]
+ 
+ @[fun_prop] lemma analyticAt_entireL s : AnalyticAt ? (entireL ?) s := Differentiable.analyticAt (by
+   grind [entireL, differentiable_LFunctionTrivChar?, differentiable_LFunction]) s
+@@ -81,6 +105,8 @@ lemma summable_taylor_of_removable {? ?} {a z : ?} ? (D :
+   ((differentiableOn_dslope (isOpen_ball.mem_nhds u.2.1)).2 D.differentiableOn) u.2.2
+   ).summable.congr (by erw [(eqOn_dslope_sub_smul ..).iteratedDeriv_of_isOpen isOpen_ne ? u.1])
+ 
++set_option maxHeartbeats 1000000 in
++set_option maxSynthPendingDepth 3 in
+ /-- Landau's lemma. Let E satisfy `IsPolar` with residues r, and let ? > 0. If re r(x) ? 0 for
+ all real x > ? and E(v) ? e^{(??1)v} for large v, then r(?) = 0 whenever re ? > ?.
+ 
+@@ -99,24 +125,52 @@ lemma IsPolar.landau {r} (h : IsPolar E r) {? : ?} (h? : 0 < ?) (hr : ? x
+       integral_congr_ae ?q ? by simp [integral_sub i j, integral_exp_mul_complex_Ioi, w]; grind)?
+     filter_upwards [ae_restrict_mem (by simp)] with v u
+     rw [coe_toNNReal, abs_of_pos u]
+-    simp [sub_mul, mul_assoc, ? Complex.exp_add]; rfl
+-    cases le_total Y v <;> [grw [hY, sub_mul, Real.exp_sub]; grw [le_of_abs_le (hC ..),
+-      ? one_le_exp]] <;> simp [field, *, u.out.le] <;> bound
++    ? simp [sub_mul, mul_assoc, ? Complex.exp_add]; rfl
++    cases le_total Y v with
++    | inl large =>
++      grw [hY v large, sub_mul, Real.exp_sub]
++      ? simp only [one_mul, isUnit_iff_ne_zero, ne_eq, Real.exp_ne_zero, not_false_eq_true,
++          IsUnit.div_mul_cancel, sub_nonneg, fieldLe]
++        bound
++    | inr small =>
++      grw [le_of_abs_le (hC ..), ? one_le_exp]
++      ? simp only [mul_one, sub_nonneg, fieldLe]
++        bound
++      ? simp only [mul_nonneg_iff_of_pos_left, u.out.le, h?]
++      ? simp only [ge_iff_le, u.out.le]
+   have H ? u := ((ContinuousWithinAt.tendsto (by fun_prop (disch := aesop))).sub (h ?
+     (h?.trans u))).congr fun z ? (.symm (mul_sub ..) : _ = _ * ? z)
+   obtain ?a, ha? := exists_isLUB (S?.insert_nonempty ?) ?2 + ?, (by grind [e ??, 0?])?
+-  obtain ?A, T? := interior_maximal (fun x ? (?.not_ge.imp_symm (ha.1 <| .inr ?))) isOpen_Ioi,
+-    ((hasDerivAt_id' a).ofReal_comp.tendsto_nhdsNE one_ne_zero).mono_left (nhdsGT_le_nhdsNE a)
+-  obtain ?N : Meromorphic ?, G? := fun _ ? by fun_prop, analyticOnNhd_complexMGF.mono (@A ?.re)
+-  have I {?} h? := eventuallyEq_iff_sub.2 <| meromorphicOrderAt_eq_top_iff.1 <| ((
+-   N.meromorphicOn.fun_sub G.meromorphicOn).meromorphicOrderAt_ne_top_of_isPreconnected (x := ?)
+-   (convex_halfSpace_re_gt a).isPreconnected h? (by grind : a < re ?a ? ? + 3, 0?)).mtr <|
+-   meromorphicOrderAt_eq_top_iff.2 (mem_nhdsWithin.2 ?_, isOpen_re_gt (2 + ?), by clear hr; grind?)
++  have A : Ioi a ? interior S := interior_maximal (fun x hx ?
++    notMem_compl_iff.mp (fun h ? hx.not_ge (ha.1 (Or.inr h)))) isOpen_Ioi
++  have T := ((hasDerivAt_id' a).ofReal_comp.tendsto_nhdsNE one_ne_zero).mono_left
++    (nhdsGT_le_nhdsNE a)
++  have N : Meromorphic ? := by fun_prop
++  have G : AnalyticOnNhd ? (complexMGF (-|?|) ?) {z : ? | a < z.re} :=
++    analyticOnNhd_complexMGF.mono fun z hz ? A hz
++  have I {?} (h? : a < ?.re) : ? =?[??[?] ?] complexMGF (-|?|) ? := by
++    have hf' : MeromorphicOn (fun z : ? ? ? z - complexMGF (-|?|) ? z) {z : ? | a < z.re} :=
++      N.meromorphicOn.fun_sub G.meromorphicOn
++    have hzero : ?? z in ??[?] (?a ? ? + 3, 0? : ?), ? z - complexMGF (-|?|) ? z = 0 := by
++      refine mem_nhdsWithin.2 ?_, isOpen_re_gt (2 + ?), ?_?
++      refine ??_, ?_?
++      ? change 2 + ? < max a ? + 3
++        linarith [le_max_right a ?]
++      ? intro z hz
++        have hz' : 2 + ? < z.re := hz.1
++        exact sub_eq_zero.mpr (e z (by linarith) (by linarith)).2.symm
++    have hfp : meromorphicOrderAt (fun z : ? ? ? z - complexMGF (-|?|) ? z) ?a ? ? + 3, 0? = ? :=
++      meromorphicOrderAt_eq_top_iff.2 hzero
++    have hmem : (?a ? ? + 3, 0? : ?) ? {z : ? | a < z.re} := by
++      simp only [mem_ofPred_eq]
++      linarith [le_sup_left (a := a) (b := ?)]
++    exact eventuallyEq_iff_sub.2 (meromorphicOrderAt_eq_top_iff.1 (hf'.meromorphicOrderAt_eq_top_of_isPreconnected
++      (convex_halfSpace_re_gt a).isPreconnected hmem h? hfp))
+   obtain rfl | p := (ha.1 (.inl rfl)).eq_or_lt
+-  simpa using tendsto_nhds_unique ((H ? h?).congr' (I h?).mul_left)
+-    (tendsto_inf_left (.mul (.sub_const le_rfl ?) (G _ h?).continuousAt))
++  ? simpa using tendsto_nhds_unique ((H ? h?).congr' (I h?).mul_left)
++      (tendsto_inf_left (.mul (.sub_const le_rfl ?) (G _ h?).continuousAt))
+   have J := (T.eventually (N a).eventually_analyticAt).mp (mem_inf_of_right
+-    fun z u B ? (B.frequently_eq_iff_eventually_eq (G _ u)).1 (I u).frequently)
++    fun z u B ? (B.frequently_eq_iff_eventually_eq (G _ u)).1 (I (? := ?z) u).frequently)
+   obtain ??, o, D? := (MeromorphicAt.analyticAt (by fun_prop) (continuousWithinAt_compl_self.1
+     ((H a p).trans_eq congr(?? $((ge_of_tendsto ((H a p).comp T) (J.mp (mem_inf_of_right fun z u B ?
+     by simp [B.self_of_nhds, complexMGF_ofReal, mul_nonneg, u.out.le, mgf_nonneg]))).eq_of_not_lt'
+@@ -128,9 +182,25 @@ lemma IsPolar.landau {r} (h : IsPolar E r) {? : ?} (h? : 0 < ?) (hr : ? x
+    fun k ? ?_)).trans_lt
+     ((summable_taylor_of_removable ? (D.mono (ball_half_subset ?z ?_)) ?_).mapL reCLM
+    ).tsum_ofReal_lt_top).trans_le' <| lintegral_mono fun y ? ((NormedSpace.exp_series_hasSum_exp'
+-   (?? := ?) ((? - z) * -|y|)).mul_right (z * -|y|).exp).tsum_eq.trans ?_ ? enorm_tsum_le_tsum_enorm?
+-  rw [EventuallyEq.iteratedDeriv_eq k J, iteratedDeriv_complexMGF]
+-  simp_rw [? integral_smul, smul_eq_mul, ? ofReal_natCast, mul_pow, mul_assoc]
+-  rw_mod_cast [? ofReal_integral_norm_eq_lintegral_enorm (by fun_prop)]
+-  all_goals simp [? mul_pow, ? mul_assoc, ? neg_mul, dist_eq_norm, ? ofReal_sub,
+-    ? exp_eq_exp_?, ? Real.exp_add]; clear e H; grind
++   (?? := ?) ((? - z) * -|y|)).mul_right (z * -|y|).exp).tsum_eq.trans ?_ ? eNorm_tsum_le_tsum_eNorm?
++  ? rw [EventuallyEq.iteratedDeriv_eq k J, iteratedDeriv_complexMGF]
++    ? simp_rw [? integral_smul, smul_eq_mul, ? ofReal_natCast, mul_pow, mul_assoc]
++      rw_mod_cast [? ofReal_integral_norm_eq_lintegral_eNorm (by fun_prop)]
++      simp only [mul_neg, ? neg_mul, ? mul_assoc, ? mul_pow, neg_sub, norm_mul, norm_inv,
++        RCLike.norm_natCast, norm_pow, norm_eq_abs, abs_abs, abs_exp, reCLM_apply, ofReal_re]
++      clear e H
++      grind
++    ? simp only [ofReal_re]
++      clear e H
++      grind
++  ? simp only [mem_ball, dist_eq_norm, ? ofReal_sub, norm_real, norm_eq_abs]
++    clear e H
++    grind
++  ? simp only [ne_eq, ofReal_inj, mem_ball, dist_eq_norm, ? ofReal_sub, norm_real, norm_eq_abs]
++    clear e H
++    grind
++  ? simp only [mul_neg, ? neg_mul, neg_sub, ? exp_eq_exp_?, ? Real.exp_add, exp_eq_exp]
++    clear e H
++    grind
++
++end GRH
+diff --git a/lean/ResearchSupport/GRHSource/Lib/ClassField/Places/Places.lean b/lean/ResearchSupport/GRHSource/Lib/ClassField/Places/Places.lean
+index 43ac75432..8bbe8bffc 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/ClassField/Places/Places.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/ClassField/Places/Places.lean
+@@ -1,13 +1,29 @@
++/-
++Copyright (c) 2026 Anthropic, PBC. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Levent Alp?ge, Luke Sernau, Anthropic contributors
++-/
++
++import Mathlib.RingTheory.Coalgebra.IsFrobenius
++import Mathlib.RingTheory.HopfAlgebra.Basic
++import Mathlib.RingTheory.Invariant.Profinite
++import Mathlib.RingTheory.Valuation.IsTrivialOn
++import Mathlib.RingTheory.Valuation.LocalSubring
+ import ResearchSupport.GRHSource.Lib.Adelic.Adeles.CoprimeValuation
+ import ResearchSupport.GRHSource.Lib.ClassField.Places.CyclotomicCharacter
+ 
++-- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
++
+ /-! Part of: Hilbert ramification theory for infinite Galois extensions; ideles and ideal classes
+ (known result; see Lib.ClassField.Places.LocalFrobenius).
+ 
+ This file: Places as valuation rings over primes: existence, conjugacy, finitely many ramified. -/
+ 
++@[expose] public section
++
++
+ open NumberField IsDedekindDomain.HeightOneSpectrum Pointwise Ideal WithZero Valuation Nat
+-  IsScalarTower RingOfIntegers IsLocalRing Classical Algebra IsGaloisGroup
++  IsScalarTower RingOfIntegers IsLocalRing Algebra IsGaloisGroup
+ variable {K ? ?} [Field K] [Field ?] [Algebra K ?] [Group ?] [MulSemiringAction ? ?]
+   {A A' : ValuationSubring ?} {w : Valuation K ???}
+ 
+@@ -88,7 +104,7 @@ lemma smul [SMulCommClass ? K ?] (g : ?) : IsPlaceOver (g ? A) v := (by
+ end IsPlaceOver
+ 
+ lemma FinPlace.isPlaceOver_placeOver [Algebra K _root_.?] (v : FinPlace K) :
+-  IsPlaceOver (placeOver v) v := @epsilon_spec _
++  IsPlaceOver (placeOver v) v := @Classical.epsilon_spec _
+   (IsPlaceOver ? _) ((exists_factor_valuationRing (algebraMap (v.valuationSubringAtPrime K) _)).imp
+   fun _ ?_, ?h?? ? .of_le_centrePrime fun _ ? (((maximalIdeal _).over_def _).le ? <| h _ ?))
+ 
+@@ -121,30 +137,61 @@ variable {K}
+ /-- For an open subgroup U of the Galois group ? of ?/K, only finitely many primes v of K have a
+ place above them whose inertia group is not contained in U. -/
+ lemma finite_ramified {U} (h : U.IsOpen) : ?? v in .cofinite, ? A, @IsPlaceOver K ? _ _ _ A v ?
+-  inertiaGroup ? A ? U := le_nhds_of_unique_clusterPt (l := .bind (.bind .cofinite (.principal ? _))
+-  (.principal ? _)) (fun g ? ((faithful (?? K)).1 fun x : ?? ? ? by_contra fun n ? ?.frequently
+-  ((isLocallyConstant_smul ?x).eventually_eq g) ((finite_factors ((span {g ? x - x}).under_ne_bot _
+-  (by aesop))).eventually_cofinite_notMem.mono fun v k A a _ I e ? k (dvd_iff_le.2
+-  ((IsPlaceOver.centrePrime_liesOver a).1 ? comap_mono
+-  (by simpa [e, mem_centrePrime] using! I.2 x (by
+-                  simpa using algebraMap_ringOfIntegers_mem A x))))))) (h.mem_nhds U.one_mem)
++  inertiaGroup ? A ? U := by
++  let places (v : FinPlace K) : Set (ValuationSubring ?) := {A | IsPlaceOver A v}
++  let inertias (A : ValuationSubring ?) : Set ? := inertiaGroup ? A
++  change (U : Set ?) ? ((Filter.cofinite.bind (Filter.principal ? places)).bind
++    (Filter.principal ? inertias))
++  refine le_nhds_of_unique_clusterPt ?_ (h.mem_nhds U.one_mem)
++  intro g cluster
++  apply (faithful (B := ?? ?) (?? K)).1
++  intro x
++  by_contra nonfixed
++  have nonzero : span {g ? x - x} ? ? := by
++    simpa [Ideal.span_singleton_eq_bot, sub_eq_zero] using nonfixed
++  exact cluster.frequently ((isLocallyConstant_smul (?x : ?)).eventually_eq g)
++    ((finite_factors ((span {g ? x - x}).under_ne_bot _ nonzero)).eventually_cofinite_notMem.mono
++      fun v k A a ? I e ? by
++        apply k
++        apply dvd_iff_le.2
++        rw [(IsPlaceOver.centrePrime_liesOver a).1]
++        apply comap_mono
++        have hx : A.valuation (x : ?) ? 1 := by
++          simpa using algebraMap_ringOfIntegers_mem (K := ?) A x
++        refine (Ideal.span_singleton_le_iff_mem _).mpr (mem_centrePrime.mpr ?_)
++        change A.valuation (algebraMap (?? ?) ? (g ? x - x)) < 1
++        rw [_root_.map_sub]
++        change A.valuation (g ? (x : ?) - (x : ?)) < 1
++        have equalAction : ? ? (x : ?) = g ? (x : ?) := e
++        simpa only [equalAction, pow_one] using I.2 (x : ?) hx)
+ 
+ variable (?)
+ include h
+ 
+ omit [Algebra.IsAlgebraic K ?] in
+ lemma IsPlaceOver.exists_above [Algebra.IsAlgebraic L ?] : ? u : FinPlace L, IsPlaceOver A u ?
+-  u.below K = v := by grind [exists_isPlaceOver_of_val_ne_one L (by simp [?map_ne_zero])
+-  ((h _).2 (absNorm_mem _)).ne, ? isPlaceOver_below, unique]
++  u.below K = v := by
++  have nonzero : v.1.absNorm ? 0 := v.q_bounds.2.1
++  have value := (h _).2 (absNorm_mem v.1)
++  have hx : algebraMap K ? (v.1.absNorm : K) ? 0 :=
++    (map_ne_zero (algebraMap K ?)).mpr (Nat.cast_ne_zero.mpr nonzero)
++  obtain ?u, hu? := exists_isPlaceOver_of_val_ne_one L (A := A) hx value.ne
++  exact ?u, hu, (isPlaceOver_below (K := K) hu).unique h?
+ 
+ /-- The Galois group ? of ?/K acts transitively on the valuation subrings of ? lying over a
+ given prime v of K. -/
+ lemma IsPlaceOver.exists_smul (h' : IsPlaceOver A' v) : ? g : ?, g ? A = A' :=
+   let : UniformSpace (?? ?) := ?
+-  have := continuousSMul_iff_stabilizer_isOpen.2 (Subgroup.isOpen_mono (fun _ ? (ext ?)) <| G.6 ?.1)
++  have : ContinuousSMul ? (?? ?) := continuousSMul_iff_stabilizer_isOpen.2 fun x ?
++    Subgroup.isOpen_mono (fun _ h ? RingOfIntegers.ext h) (G.isOpen_stabilizer x.1)
+   (IsInvariant.exists_smul_of_under_eq_of_profinite _ _
+     (h'.centrePrime_liesOver.1 ? h.centrePrime_liesOver.1)).imp' (???) fun g e ? SetLike.ext
+-    fun x ? have ?_, o, _? := h'.exists_above (L := fixedFieldOf (id (OpenSubgroup.mk _ (G.6 x))).1)
+-    by simpa using (isEquiv (A :=
+-      g?? ? A) (by simpa [mem_centrePrime, ? o _, ? val_smul_lt_one g?? (A := A), algebraMap.smul']
+-      using! congr(g ? algebraMap _ (?? ?) ? ? $e))).trans o.isEquiv.symm ?x, (?.2)? 1
++    fun x ? by
++      let U : OpenSubgroup ? := ?MulAction.stabilizer ? x, G.isOpen_stabilizer x?
++      haveI : Fact (IsOpen (?(?U) : Set ?)) := ?U.isOpen'?
++      haveI : NumberField ?(fixedFieldOf (U : Subgroup ?)) := inferInstance
++      have ?_, o, _? := h'.exists_above (L := fixedFieldOf (U : Subgroup ?))
++      simpa using (IsPlaceOver.isEquiv (A :=
++        g?? ? A) (by simpa [mem_centrePrime, ? o _, ? val_smul_lt_one g?? (A := A), algebraMap.smul']
++        using! congr(g ? algebraMap _ (?? ?) ? ? $e))).trans o.isEquiv.symm ?x, (?.2)? 1
++
+diff --git a/lean/ResearchSupport/GRHSource/Lib/ClassField/Places/ProfiniteGalois.lean b/lean/ResearchSupport/GRHSource/Lib/ClassField/Places/ProfiniteGalois.lean
+index 354e09459..346e7b533 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/ClassField/Places/ProfiniteGalois.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/ClassField/Places/ProfiniteGalois.lean
+@@ -44,8 +44,9 @@ lemma isLocallyConstant_smul x : IsLocallyConstant (? ? x : ? ? ?) :=
+   @.of_discrete _ _ _ (QuotientGroup.discreteTopology (G.6 x)) (ofQuotientStabilizer ? x)
+ 
+ /-- For x in ? and any property P, the set of g in ? such that gx has P is closed. -/
+-lemma isClosed_setOf_smul x (P : ? ? _) : IsClosed {g : ? | P (g ? x)} :=
+-  ?isLocallyConstant_smul x P??
++lemma isClosed_setOf_smul x (P : ? ? Prop) : IsClosed {g : ? | P (g ? x)} := by
++  have h : IsLocallyConstant (fun g : ? => P (g ? x)) := (isLocallyConstant_smul x).comp P
++  simpa using h.isClosed_fiber True
+ 
+ variable {?' L ?'} [Group ?'] [TopologicalSpace ?'] [Field L] [Field ?'] [Algebra L ?']
+   [MulSemiringAction ?' ?'] (j : ? ?+* ?')
+diff --git a/lean/ResearchSupport/GRHSource/Lib/DiscreteSeries/CuspKernel/CircleMean.lean b/lean/ResearchSupport/GRHSource/Lib/DiscreteSeries/CuspKernel/CircleMean.lean
+index 306b152e4..0e668b46f 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/DiscreteSeries/CuspKernel/CircleMean.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/DiscreteSeries/CuspKernel/CircleMean.lean
+@@ -1,4 +1,22 @@
++/-
++Copyright (c) 2026 Anthropic, PBC. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Levent Alp?ge, Luke Sernau, Anthropic contributors
++-/
++
++import Mathlib.Analysis.CStarAlgebra.ContinuousMap
++import Mathlib.Analysis.Complex.MeanValue
++import Mathlib.Analysis.Normed.Module.Ray
++import Mathlib.Analysis.Normed.Operator.Perturbation.StrictByFinite
++import Mathlib.Analysis.SpecialFunctions.Complex.Circle
++import Mathlib.Dynamics.Ergodic.Action.Regular
++import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
++import Mathlib.Probability.HasLaw
+ import ResearchSupport.GRHSource.Lib.General.Analysis.ZpowSum
++set_option maxSynthPendingDepth 3
++set_option maxHeartbeats 4000000
++
++-- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
+ 
+ /-! Known result: Schur orthogonality, and coefficients of integrable discrete series are cusp
+ forms. Orthogonality is proved for the module generated by one explicit coefficient of U(p,q).
+@@ -12,6 +30,10 @@ This file: Cauchy-Schwarz, Fubini along measure-preserving maps, convolution; in
+ idempotent definition. Integrable idempotent kernel kills bounded continuous functions invariant
+ under the unipotent radical. -/
+ 
++@[expose] public section
++
++namespace GRH
++
+ open BoundedContinuousFunction Complex ComplexConjugate ENNReal MeasureTheory ProbabilityTheory
+ 
+ variable {Z W X} [MeasurableSpace Z] [MeasurableSpace W] {? : Measure Z} {? : Measure W}
+@@ -32,7 +54,7 @@ lemma IsBoundedMeasurable.of [TopologicalSpace Z] [BorelSpace Z] [SecondCountabl
+   ? C) (c : Continuous F := by fun_prop) : IsBoundedMeasurable F := ?c.stronglyMeasurable, h?
+ 
+ lemma IsBoundedMeasurable.comp (h : IsBoundedMeasurable F) (j : W ? Z) (m :
+-  Measurable j := by fun_prop) : IsBoundedMeasurable (F <| j ?) := ?by fun_prop, h.2.imp (by tauto)?
++  Measurable j := by fun_prop) : IsBoundedMeasurable (F <| j ?) := ?by fun_prop, h.2.imp (fun a ha y => ha (j y))?
+ 
+ lemma IsBoundedMeasurable.memLp_top (h : IsBoundedMeasurable F) :
+     MemLp F ? ? := memLp_top_of_bound ?_, h.1, .rfl? _ (.of_forall h.2.choose_spec)
+@@ -45,14 +67,16 @@ lemma IsBoundedMeasurable.integrable_mul_comp {F : Z ? ?} (h : IsBoundedMeas
+ are almost everywhere measurable and h? ? fg pointwise, then (?h)? ? ?f ? ?g. -/
+ lemma sq_lintegral_le {f g h} (hf : AEMeasurable f ?) (hg : AEMeasurable g ?)
+     (e : ? x, h x ^ 2 ? f x * g x) : lintegral ? h ^ 2 ? lintegral ? f * lintegral ? g := by
+-  simp_all [-rpow_ofNat, ? rpow_two, ? le_rpow_inv_iff, mul_rpow_of_nonneg]
++  simp_all only [? rpow_two, Nat.ofNat_pos, ? le_rpow_inv_iff, inv_nonneg, Nat.ofNat_nonneg,
++    mul_rpow_of_nonneg]
+   grw [e, lintegral_mul_norm_pow_le] <;> bound
+ 
+ variable [SFinite ?] [SFinite ?] {G} [Group G] [TopologicalSpace G] [MeasureSpace G] {e : G ? ?}
+ 
+ /-- Fubini's theorem along a map T carrying ? ? ? (both s-finite) to ?: for ?-integrable f, f?T
+ is integrable and ?? f(T(k, g)) d?(g) d?(k) = ? f d?. -/
+-lemma MeasureTheory.MeasurePreserving.fubini {Y} [MeasurableSpace Y] [NormedSpace ? X] {? T f}
++lemma _root_.MeasureTheory.MeasurePreserving.fubini {Y} [MeasurableSpace Y]
++    [NormedSpace ? X] {? T f}
+     (m : MeasurePreserving T (?.prod ?) ?) (h : Integrable f ?) :
+     Integrable (f ? T) (?.prod ?) ? ? k, ? g, f (T (k, g) : Y) ?? ?? = (integral ? f : X) := by
+     simp [? m.hasLaw.integral_comp, ?integral_prod, m.integrable_comp, h, h.1]
+@@ -95,6 +119,7 @@ attribute [-instance] SubfieldClass.toSubringClass in
+ attribute [-simp] map_mul norm_pow in
+ attribute [local simp] norm_coe_le_norm DFunLike.ext_iff Prod.mul_def mul_add mul_assoc
+   mul_le_mul_of_nonneg_left sub_mul in
++
+ /-- Let e be a kernel (`IsIdempotentKernel`), |e|? integrable, H continuous, |H(xg)?H(x)| ? ?(g), D
+ ? G???, H(zg) = H(g)?log|c| on D, each neighbourhood W of 1 having c, |c| ? 1, with
+ (xWx???{c})?D ? ? for all x. Then ?e(g)f(xg)dg = 0 for bounded continuous f left invariant
+@@ -111,45 +136,242 @@ lemma integral_idem_mul_eq_zero [IsTopologicalGroup G] [SecondCountableTopology
+   choose hi hd using fun {k} (hk : Integrable k) (f : G ?? ?) x ?
+     And.intro ((IsBoundedMeasurable.of ?_, f.norm_coe_le_norm?).integrable_mul_comp hk (x * ?)) (by
+     grw [L1.norm_of_fun_eq_integral_norm, ? integral_mul_const, norm_integral_le_of_norm_le]
+-    fun_prop; simp : ?? g, k g * f (x * g)? ? ?hk.toL1? * ?f?)
++    ? fun_prop
++    ? simp : ?? g, k g * f (x * g)? ? ?hk.toL1? * ?f?)
+   let T := (??fun f ? ofNormedAddCommGroup _ (continuous_of_dominated (by fun_prop) (by simp)
+     (he.norm.mul_const ?f?) (.of_forall (by fun_prop))) _ (hd he f), by simp [*, integral_add]?, by
+     simp [mul_left_comm]? : _ ??[?] _).mkContinuous _ (norm_le_of_nonempty.2 <| hd he ?)
+   choose ? h? b hW hb using hb _ ((by fun_prop :
+     ContinuousAt (DomMulAct.mk ??? ? he.toL1) _) (Metric.ball_mem_nhds _ one_half_pos))
+-  obtain ?ha, n, h0, hn? := by simpa using And.intro (hb 1) (exists_nat_gt (0 ? ? g,
+-    ?.pi / ??.1?.log? * ?e g? * ? g))
++  have ha : (b 1, ?) ? D := by simpa using hb 1
++  obtain ?n, hn? := exists_nat_gt (0 ? ? g, ?.pi / ??.1?.log? * ?e g? * ? g)
++  have h0 : 0 < n := by
++    have : (0 : ?) < (n : ?) := lt_of_le_of_lt le_sup_left hn
++    exact_mod_cast this
+   let m := ofNormedAddCommGroup (circleMap 0 1 <| H ? * ((?n)?? * (.pi * ??.1?.log??))) (by
+     fun_prop) 1 (by simp)
+-  let p := T.eqLocus 1 ? ? r ? D.comap (.inl ..), (compContinuousCLM _ _ (.mulLeft r)).eqLocus 1
++  let translate (r : G) := compContinuousCLM ? ? (.mulLeft r)
++  have translate_apply (r : G) (g : G ?? ?) (x : G) : translate r g x = g (r * x) := rfl
++  let kernel : Subgroup G := D.comap (MonoidHom.inl G ??)
++  let p : Submodule ? (G ?? ?) := T.eqLocus 1 ? ? r ? kernel, (translate r).eqLocus 1
+   have V f : T (T f) = T f := by simpa [k.convolution_self, T] using fun x ?
+-    (_root_.integral_conv id he he (.of ?_, (f.norm_coe_le_norm <| x * ?)?)).2
+-  let U : p ?L[?] p := (compContinuousCLM _ _ (.mulLeft (b 1))).restrict fun f k ? by
+-    simp_all +zetaDelta [? mul_assoc]
+-    intros; convert k.2 _ (by simpa using mul_mem (mul_mem ha ?_?) (inv_mem ha)) _ using 2; simp
+-  let S : p ?L[?] p := (T * .mul _ _ m).restrict fun f k ? ?V _, by simp_all +zetaDelta [hP (_, 1)]?
++    (_root_.GRH.integral_conv id he he (.of ?_, (f.norm_coe_le_norm <| x * ?)?)).2
++  let U : p ?L[?] p := (translate (b 1)).restrict fun f hf ? by
++    simp only [p, Submodule.mem_inf, Submodule.mem_iInf] at hf ?
++    constructor
++    ? have fixed : T f = f := LinearMap.mem_eqLocus.mp hf.1
++      apply LinearMap.mem_eqLocus.mpr
++      ext x
++      simpa [T, translate_apply, ? mul_assoc] using congrArg (fun h : G ?? ? ? h (b 1 * x)) fixed
++    ? intro r hr
++      have conjugate : (b 1 * r * (b 1)??, 1) ? D := by
++        simpa using mul_mem (mul_mem ha (show (r, (1 : ??)) ? D from hr)) (inv_mem ha)
++      have atConjugate := hf.2 (b 1 * r * (b 1)??) conjugate
++      have fixed := LinearMap.mem_eqLocus.mp atConjugate
++      apply LinearMap.mem_eqLocus.mpr
++      ext x
++      simpa [translate_apply, mul_assoc] using congrArg (fun h : G ?? ? ? h (b 1 * x)) fixed
++  let multiply : (G ?? ?) ?L[?] (G ?? ?) := .mul _ _ m
++  have invariant (f : G ?? ?) (hf : f ? p) : (T * multiply) f ? p := by
++    refine ?V _, ?_?
++    simp_all +zetaDelta [hP (_, 1), multiply]
++  let S : p ?L[?] p := (T * multiply).restrict invariant
+   have w := (1 - U).opNorm_le_bound one_half_pos.le fun ?f, k, l? ? norm_le_of_nonempty.2 fun x ?
+-    show ?f x - f _? ? _ * ?f? by
+-    simp_all [T]; grw [? hW]; simpa [dist_eq_norm', ? mul_assoc, *, integral_sub, he.comp_mul_left,
+-      ? l _ (by simpa using div_mem (hb x) ha) (_ * x), ? integral_mul_left_eq_self (fun g ? e (_ *
+-      g) * _) (b x)] using! hd (he.sub (he.comp_mul_left (b x)??)) f x
+-  have := by simpa [((by ext; simp [U, S, T, ? integral_const_mul, *, hP _ ha, add_mul, exp_add, m,
+-    circleMap, mul_left_comm] : SemiconjBy U S (exp ((?n)?? * Real.pi * -I) ? S)).pow_right
+-    n).eq, mul_sub, smul_pow, ? exp_nat_mul, h0.ne', field, mul_two, SameRay.rfl.norm_add] using
+-    norm_add_le_of_le (norm_mul_le_of_le w (refl ?S ^ n?)) (norm_mul_le_of_le le_rfl w)
+-  refine congr($((Function.Injective.of_ker S fun ?f, k, _? h ? Subtype.ext (norm_le_zero_iff.1
+-    (le_imp_le_of_lt_imp_lt (mul_lt_mul_of_pos_right hn) ((le_div_iff?' (by simpa)).1
+-    (norm_le_of_nonempty.2 fun x ? .trans (b := ?T (m * f - m x ? f) x?) ?_ ?_))))).iterate _ ((this
+-    _ ?V f, by simp_all [T]?).trans (iterate_map_zero ..).symm)).1 x)
+-  simpa [(congr($h) : T (m * f) = 0), m] using congr(?$k x?).ge
+-  rw [? mul_div, mul_right_comm, ? integral_const_mul]
+-  apply norm_integral_le_of_norm_le; fun_prop; simp [? sub_mul, m]
+-  grw [(lipschitzWith_circleMap 0 1).norm_sub_le, ? hl]
+-  simp [field, ? sub_mul]
+-
+-/-- Let T_?, ? on the circle, be a jointly measurable family of maps preserving an s-finite
+-measure ?. If f is integrable and the mean over ? of f(T_? x) is g(x) for every x, then ? f
+-d? = ? g d?. -/
++    show ?f x - f (b 1 * x)? ? _ * ?f? by
++    have hNear : dist ((DomMulAct.mk (b x))?? ? he.toL1) he.toL1 < 2?? := by
++      simpa [Metric.mem_ball, one_div] using hW x
++    have fixed : T f = f := LinearMap.mem_eqLocus.mp k
++    let r := (x * b x * x??) / b 1
++    have r_member : r ? kernel := by simpa [kernel, r] using div_mem (hb x) ha
++    have restricted := (Submodule.mem_iInf _).mp ((Submodule.mem_iInf _).mp l r) r_member
++    have translation : translate r f = f := LinearMap.mem_eqLocus.mp restricted
++    have shift t : f (x * (b x * t)) = f (b 1 * (x * t)) := by
++      simpa [translate_apply, r, div_eq_mul_inv, mul_assoc] using
++        congrArg (fun g : G ?? ? ? g (b 1 * (x * t))) translation
++    let translated : G ? ? := fun t ? e ((b x)?? * t)
++    have translatedIntegrable : Integrable translated := he.comp_mul_left _
++    have translatedL1 : (DomMulAct.mk (b x))?? ? he.toL1 = translatedIntegrable.toL1 := rfl
++    have convolution (y : G) : (? g, e g * f (y * g)) = f y :=
++      congrArg (fun a : G ?? ? ? a y) fixed
++    have translatedConvolution : (? g, translated g * f (x * g)) = f (b 1 * x) := by
++      rw [? integral_mul_left_eq_self _ (b x), ? convolution]
++      apply integral_congr_ae
++      filter_upwards with g
++      simp only [translated, inv_mul_cancel_left, shift, mul_assoc]
++    have difference :
++        (? g, (e - translated) g * f (x * g)) = f x - f (b 1 * x) := by
++      simp only [Pi.sub_apply, sub_mul]
++      rw [integral_sub (hi he f x) (hi translatedIntegrable f x),
++        convolution, translatedConvolution]
++    have translateNorm := hd (he.sub translatedIntegrable) f x
++    calc
++      ?f x - f (b 1 * x)? ? dist ((DomMulAct.mk (b x))?? ? he.toL1) he.toL1 * ?f? := by
++        rw [dist_eq_norm', translatedL1, ? Integrable.toL1_sub, ? difference]
++        exact translateNorm
++      _ ? (1 / 2) * ?f? := mul_le_mul_of_nonneg_right (by simpa only [one_div] using hNear.le)
++        (norm_nonneg _)
++  have hsem : SemiconjBy U S (cexp ((?n)?? * Real.pi * -I) ? S) := by
++    ext; simp [U, translate, S, multiply, T, ? integral_const_mul, *, hP _ ha, add_mul, exp_add, m,
++      circleMap, mul_left_comm]
++  have hcn : cexp ((?n)?? * Real.pi * -I) ^ n = -1 := by
++    rw [? Complex.exp_nat_mul]
++    have hn' : (?n : ?) * ((?n)?? * ?Real.pi * -I) = ?Real.pi * -I := by
++      have hn0 : (?n : ?) ? 0 := Nat.cast_ne_zero.mpr h0.ne'
++      have h1 : (?n : ?) * ((?n)?? * ?Real.pi) = ?Real.pi := by
++        rw [? mul_assoc, mul_inv_cancel? hn0, one_mul]
++      rw [? mul_assoc, h1]
++    rw [hn', mul_neg, Complex.exp_neg, Complex.exp_pi_mul_I, inv_neg, inv_one]
++  have hpt0 : ? z : ?p, U (S z) = cexp ((?n)?? * Real.pi * -I) ? S (U z) := by
++    intro z
++    simpa [mul_apply_eq_comp, smul_apply] using DFunLike.congr_fun hsem z
++  have hptC : ? k : ?, ? z : ?p, ((cexp ((?n)?? * Real.pi * -I) ? S) ^ k) z
++      = cexp ((?n)?? * Real.pi * -I) ^ k ? ((S ^ k) z) := by
++    intro k
++    induction k with
++    | zero => intro z; simp
++    | succ k ih =>
++      intro z
++      simp only [pow_succ, mul_apply_eq_comp, smul_apply, map_smul, smul_smul, ih]
++  have hpt : ? k : ?, ? z : ?p,
++      U ((S ^ k) z) = cexp ((?n)?? * Real.pi * -I) ^ k ? ((S ^ k) (U z)) := by
++    intro k
++    induction k with
++    | zero => intro z; simp
++    | succ k ih =>
++      intro z
++      simp only [pow_succ, mul_apply_eq_comp, ih (S z), hpt0 z, map_smul, smul_smul]
++  have hptn : ? z : ?p, U ((S ^ n) z) = - ((S ^ n) (U z)) := by
++    intro z
++    rw [hpt n z, hcn]
++    first
++    | exact neg_one_smul (R := ?) _
++    | exact neg_one_smul ? _
++    | exact neg_one_smul _
++    | rw [neg_one_smul]
++    | rw [neg_smul, one_smul]
++    | ext g; simp
++    | simp
++  have hconv : S ^ n - U * S ^ n + S ^ n * (1 - U) = S ^ n + S ^ n := by
++    refine ContinuousLinearMap.ext fun z => ?_
++    rw [ContinuousLinearMap.add_apply, sub_apply, mul_apply_eq_comp, hptn z, mul_apply_eq_comp,
++      sub_apply, one_apply_eq_self, map_sub, ContinuousLinearMap.add_apply]
++    first
++    | abel
++    | simp only [sub_neg_eq_add, sub_eq_add_neg, add_assoc, add_left_comm, add_comm, add_neg_cancel, add_zero]
++  have hraw : ?S ^ n - U * S ^ n + S ^ n * (1 - U)? ? 2?? * ?S ^ n? + ?S ^ n? * 2?? := by
++    simpa using norm_add_le_of_le (norm_mul_le_of_le w (le_refl ?S ^ n?))
++      (norm_mul_le_of_le (le_refl ?S ^ n?) w)
++  have har : 2?? * ?S ^ n? + ?S ^ n? * 2?? = ?S ^ n? := by ring
++  have h2 : ?S ^ n + S ^ n? ? ?S ^ n? := by
++    calc ?S ^ n + S ^ n? = ?S ^ n - U * S ^ n + S ^ n * (1 - U)? := by rw [hconv]
++      _ ? 2?? * ?S ^ n? + ?S ^ n? * 2?? := hraw
++      _ = ?S ^ n? := har
++  have h5 : ?S ^ n + S ^ n? = ?S ^ n? + ?S ^ n? := by
++    first
++    | exact SameRay.norm_add (SameRay.rfl (x := S ^ n))
++    | exact SameRay.norm_add SameRay.rfl
++    | rw [SameRay.rfl.norm_add]
++    | simp [SameRay.rfl.norm_add]
++  have h4 : 2 * ?S ^ n? ? ?S ^ n? := by nlinarith [h2, h5]
++  have h3 : ?S ^ n? ? 0 := by linarith [h4]
++  have hpow : S ^ n = 0 := norm_eq_zero.mp (le_antisymm h3 (norm_nonneg _))
++  let v : p := ?T f, ?V f, by simp_all [T, kernel]??
++  have killed : (S ^ n) v = 0 := by rw [hpow]; simp
++  have injective : Function.Injective S := by
++    apply Function.Injective.of_ker S
++    rintro ?f, k, _? hf
++    apply Subtype.ext
++    apply norm_le_zero_iff.1
++    refine le_imp_le_of_lt_imp_lt (mul_lt_mul_of_pos_right hn) ?_
++    apply (le_div_iff?' (by simpa)).1
++    apply norm_le_of_nonempty.2
++    intro x
++    refine le_trans (b := ?T (m * f - m x ? f) x?) ?_ ?_
++    ? simpa [(congr($hf) : T (m * f) = 0), m] using congr(?$k x?).ge
++    ? have hgoal : ?(T (m * f - m x ? f)) x?
++          ? max 0 (? g, ?Real.pi / ??.1?.log? * ?e g? * ? g) * ?f? / ?n := by
++        set c : ? := (?n)?? * (Real.pi * ??.1?.log??) with hc
++        have hm_eq : ? u : G, m u = circleMap 0 1 (H u * c) := fun u => rfl
++        have hc_norm : ?c? = (?n : ?)?? * ?Real.pi / ??.1?.log? := by
++          rw [hc, Real.norm_eq_abs, abs_mul,
++            abs_of_nonneg (inv_nonneg.mpr (Nat.cast_nonneg n)), abs_mul, abs_of_pos Real.pi_pos,
++            abs_inv, Real.norm_eq_abs, abs_div, abs_of_pos Real.pi_pos]
++          ring
++        have hm_bound : ? a : G, ?m (x * a) - m x?
++            ? (?n : ?)?? * ?Real.pi / ??.1?.log? * ? a := by
++          intro a
++          rw [hm_eq (x * a), hm_eq x]
++          refine le_trans ((lipschitzWith_circleMap 0 1).norm_sub_le (H (x * a) * c) (H x * c)) ?_
++          rw [show (?(Real.nnabs (1 : ?)) : ?) = 1 from by simp, one_mul]
++          have hsub : H (x * a) * c - H x * c = (H (x * a) - H x) * c := by ring
++          rw [hsub, norm_mul, hc_norm, Real.norm_eq_abs]
++          have hK : (0 : ?) ? (?n : ?)?? * ?Real.pi / ??.1?.log? := by positivity
++          calc |H (x * a) - H x| * ((?n : ?)?? * ?Real.pi / ??.1?.log?)
++              ? ? a * ((?n : ?)?? * ?Real.pi / ??.1?.log?) :=
++                mul_le_mul_of_nonneg_right (hl x a) hK
++            _ = (?n : ?)?? * ?Real.pi / ??.1?.log? * ? a := by ring
++        have hsplit : ? a : G, (m * f - m x ? f) (x * a) = (m (x * a) - m x) * f (x * a) := by
++          intro a
++          have h1 : ? u, (m * f) u = m u * f u := fun u => rfl
++          have h2 : ? u, (m x ? f) u = m x * f u := fun u => by rw [smul_apply, smul_eq_mul]
++          calc (m * f - m x ? f) (x * a) = m (x * a) * f (x * a) - m x * f (x * a) := by
++                rw [sub_apply, h1, h2]
++            _ = (m (x * a) - m x) * f (x * a) := by ring
++        have hpt : ? a : G, ?e a * ((m * f - m x ? f) (x * a))?
++            ? ?e a? * ((?n : ?)?? * ?Real.pi / ??.1?.log? * ? a) * ?f? := by
++          intro a
++          rw [hsplit a, norm_mul, norm_mul]
++          calc ?e a? * (?m (x * a) - m x? * ?f (x * a)?)
++              ? ?e a? * (?m (x * a) - m x? * ?f?) :=
++                mul_le_mul_of_nonneg_left
++                  (mul_le_mul_of_nonneg_left (f.norm_coe_le_norm _) (norm_nonneg _)) (norm_nonneg _)
++            _ ? ?e a? * (((?n : ?)?? * ?Real.pi / ??.1?.log? * ? a) * ?f?) :=
++                mul_le_mul_of_nonneg_left
++                  (mul_le_mul_of_nonneg_right (hm_bound a) (norm_nonneg _)) (norm_nonneg _)
++            _ = ?e a? * ((?n : ?)?? * ?Real.pi / ??.1?.log? * ? a) * ?f? := by ring
++        have hint : Integrable (fun a => ?e a * ((m * f - m x ? f) (x * a))?) :=
++          (hi he (m * f - m x ? f) x).norm
++        have hbound_int : Integrable (fun a =>
++            ?e a? * ((?n : ?)?? * ?Real.pi / ??.1?.log? * ? a) * ?f?) := by
++          convert h?.const_mul ((?n : ?)?? * ?Real.pi / ??.1?.log? * ?f?) using 1
++          funext a
++          ring
++        have hbase : ? a, ?Real.pi / ??.1?.log? * ?e a? * ? a
++            = ?Real.pi / ??.1?.log? * ? a, ?e a? * ? a := by
++          rw [show (? a, ?Real.pi / ??.1?.log? * ?e a? * ? a)
++              = ? a, ?Real.pi / ??.1?.log? * (?e a? * ? a) from by
++            congr 1
++            funext a
++            ring]
++          rw [integral_const_mul]
++        have hval : ? a, ?e a? * ((?n : ?)?? * ?Real.pi / ??.1?.log? * ? a) * ?f?
++            = (? a, ?Real.pi / ??.1?.log? * ?e a? * ? a) * ?f? / ?n := by
++          rw [hbase]
++          rw [show (? a, ?e a? * ((?n : ?)?? * ?Real.pi / ??.1?.log? * ? a) * ?f?)
++              = ? a, ((?n : ?)?? * ?Real.pi / ??.1?.log? * ?f?) * (?e a? * ? a) from by
++            congr 1
++            funext a
++            ring]
++          rw [integral_const_mul]
++          ring
++        have hTint : (T (m * f - m x ? f)) x
++            = ? a, e a * ((m * f - m x ? f) (x * a)) := rfl
++        rw [hTint]
++        calc ?? a, e a * ((m * f - m x ? f) (x * a))?
++            ? ? a, ?e a * ((m * f - m x ? f) (x * a))? := norm_integral_le_integral_norm _
++          _ ? ? a, ?e a? * ((?n : ?)?? * ?Real.pi / ??.1?.log? * ? a) * ?f? :=
++              integral_mono hint hbound_int hpt
++          _ = (? a, ?Real.pi / ??.1?.log? * ?e a? * ? a) * ?f? / ?n := hval
++          _ ? max 0 (? g, ?Real.pi / ??.1?.log? * ?e g? * ? g) * ?f? / ?n := by
++              rw [show (? a, ?Real.pi / ??.1?.log? * ?e a? * ? a)
++                  = ? g, ?Real.pi / ??.1?.log? * ?e g? * ? g from rfl]
++              gcongr
++              exact le_max_right _ _
++      simpa using hgoal
++  have eq : S^[n] v = S^[n] 0 := by
++    rw [? FunLike.coe_pow_eq_iterate, killed, map_zero]
++  exact congrArg (fun z : p ? z.1 x) (Function.Injective.iterate injective n eq)
++
+ lemma integral_eq_of_circle_mean {?} [SFinite ?] {f g : W ? ?} {T : UnitAddCircle ? _}
+     (hT : ? ?, ?.map (T ?) = ?) (hi : Integrable f ?) (h : ? x, ? ?, f (T ? x) = g x)
+     (c : Measurable T.uncurry := by apply Continuous.measurable; fun_prop) : ?[f] = ?[g] := by
+@@ -169,3 +391,5 @@ bound M ? 0 of f each value is ? M/2 or ? c, then f ? c. -/
+ lemma le_of_halving {X} {f : X ? ?} {c B} (hB : ? x, f x ? B) (hc : 0 ? c) (h : ? M ? 0, (? x, f x ?
+   M) ? ? x, f x ? M / 2 ? f x ? c) x : f x ? c := have := le_ciSup ?B, Set.forall_mem_range.2 hB?
+   by grind [Real.iSup_le (le_max_iff.2 <| h |iSup f| (by simp) (by grind) ?) (by bound)]
++
++end GRH
+diff --git a/lean/ResearchSupport/GRHSource/Lib/GaloisRep/Pseudocharacter/FibreSum.lean b/lean/ResearchSupport/GRHSource/Lib/GaloisRep/Pseudocharacter/FibreSum.lean
+index 44b52cccd..c001864cf 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/GaloisRep/Pseudocharacter/FibreSum.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/GaloisRep/Pseudocharacter/FibreSum.lean
+@@ -1,5 +1,15 @@
++/-
++Copyright (c) 2026 Anthropic, PBC. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Levent Alp?ge, Luke Sernau, Anthropic contributors
++-/
++
++import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
++import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+ import ResearchSupport.GRHSource.Lib.GaloisRep.Pseudocharacter.SemisimpleReps
+ 
++-- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
++
+ /-! Known result: pseudocharacters, Brauer?Nesbitt, Clifford, and the fact that compact subgroups of
+ GL_n stabilise a lattice. The hypothesis of `exists_rep_of_pseudo` asks for all polynomial
+ identities among traces, not only the Frobenius
+@@ -15,6 +25,10 @@ characteristic zero. Functions obeying all trace identities are traces of semisi
+ representations. det(1 - cN) as product over eigenvalues. A vanishing finite sum descends along a
+ map, weighted by fibre sizes. -/
+ 
++@[expose] public section
++
++namespace GRH
++
+ section
+ 
+ variable {k G m : Type} [Field k] [Group G] [Fintype m] (? : G ?* k?) (R : G ?* GL m k)
+@@ -25,7 +39,17 @@ noncomputable abbrev twistByChar := MonoidHom.mk' (fun g ? ? g ? R g) (by a
+         smul_mul_smul))
+ 
+ lemma IsTraceNondeg.twist {R : G ?* GL m k} (h : IsTraceNondeg R) ? :
+-  IsTraceNondeg (twistByChar ? R) := by simp_all [IsTraceNondeg, Submodule.mem_span, Units.smul_def]
++  IsTraceNondeg (twistByChar ? R) := by
++  intro x hx traceZero
++  apply h x
++  ? apply (Submodule.span_le.mpr ?_) hx
++    rintro _ ?g, rfl?
++    change (? g : k) ? (R g).1 ? _
++    exact Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_range_self g))
++  ? intro g
++    have scaled : (? g : k) * (x * (R g).1).trace = 0 := by
++      simpa [twistByChar, Units.smul_def, Matrix.mul_smul] using traceZero g
++    exact (mul_eq_zero.mp scaled).resolve_left (Units.ne_zero (? g))
+ 
+ /-- Over algebraically closed k of characteristic 0, let r?, r? be semisimple of rank n+t with
+ tr r? ? ???? = tr r? ? ????, no character ??? being a ???. Then some semisimple s of rank n
+@@ -106,11 +130,25 @@ lemma isApproximatingMonoid_of_mem_closure (hf : f ? 0) (h : f ? uniformClos
+   ? i, T (y i) = p.2 i ? y i) ? p ? N := (Function.ne_iff.1 hf).elim fun z (o : _ ? 0) ? by
+   choose s a y b using Subtype.forall'.1 (by
+     simpa [mem_span_set', mem_uniformClosure, ?? Pi.sub_apply] using smul_mem _ (f z)?? h)
+-  refine ?s, _, .topologicalClosure ??_, (?.rec fun T _ ? .imp' (? * T) (by simp_all [mul_smul]))?,
+-    .intro 1 (by simp)?, ?isClosed_closure, tendstoUniformly_iff.2 (eventually_lt_atBot ??, ??
++  let operators : Submonoid (K ? ((? ?, Fin (s ?)) ? K)) :=
++    { carrier := {p | ? T : End K (? ? K), (? u r, (? x, ?u x? ? r) ? ? x, ?T u x? ? r) ?
++        T f = p.1 ? f ? ? i, T (y i.1 i.2) = p.2 i ? y i.1 i.2}
++      one_mem' := ?1, by simp?
++      mul_mem' := by
++        rintro p q ?T, hT, hf, hy? ?U, hU, h'f, h'y?
++        refine ?T * U, fun u r hu ? hT _ r (hU _ r hu), ?_, ?_?
++        ? change T (U f) = (p.1 * q.1) ? f
++          rw [h'f, map_smul, hf, smul_comm q.1 p.1, mul_smul]
++        ? intro i
++          change T (U (y i.1 i.2)) = (p.2 i * q.2 i) ? (y i.1 i.2 : ? ? K)
++          rw [h'y, map_smul, hy, smul_comm (q.2 i) (p.2 i), mul_smul] }
++  refine ?s, _, operators.topologicalClosure,
++    ?isClosed_closure, tendstoUniformly_iff.2 (eventually_lt_atBot ??, ??
+     |>.mono fun ? e p ? (le_on_closure (by rintro q ?T, t, _, v?; simpa [v ??, _?, *,
+     ? dist_eq_norm, mul_comm, ? mul_assoc] using t _ _ (b ?) z) ?_ ?_ p.2).trans_lt e)?,
+-    (?.rec y), subset_closure? <;> fun_prop
++    (fun i : ? ?, Fin (s ?) ? y i.1 i.2), fun p hp ?
++      (subset_closure : operators.carrier ? closure operators.carrier) hp? <;>
++    fun_prop
+ 
+ attribute [local simp] Multiset.esymm det_apply DFunLike.ext_iff Finsupp.sum lift_apply
+   Function.comp_def mul_assoc Prod.fst_prod Prod.snd_prod eval_monomial mul_sum Finsupp.prod
+@@ -131,8 +169,11 @@ lemma eval_newtonPoly (s : Multiset k) : ? j, eval (fun m ? (s.map (? ^ m))
+   j := have (a : k) p j : ? m, eval (fun m ? a ^ m + p m) (newtonPoly j.succ m) = eval p (newtonPoly
+     j.succ m + j ? a ? newtonPoly j m + a ^ m ? newtonPoly j 1) ? (newtonPoly j.succ
+     m).constantCoeff = (0 : k) := by induction j with (simp_all [newtonPoly]; grind)
+-  by induction s using Multiset.induction with rintro ?? <;> simp! [*, this 0 0, newtonPoly.eq_1 0,
+-    Multiset.sum_map_mul_left, Multiset.powersetCard_zero_right] <;> ring
++  by
++    induction s using Multiset.induction <;> rintro (_ | j) <;>
++      simp! [*, this 0 0, newtonPoly.eq_1 0, Multiset.sum_map_mul_left,
++        Multiset.powersetCard_zero_right]
++    ring
+ 
+ /-- Pseudo-representations (Procesi, Taylor): over an algebraically closed field k of characteristic
+ 0, a function T: G ? k satisfying every polynomial identity that holds among traces of homomorphisms
+@@ -148,26 +189,57 @@ lemma exists_rep_of_pseudo [IsAlgClosed k] [CharZero k] {T} (h : ? B, (? x :
+   have : I.IsTwoSided := ?by aesop?
+   let ? : _ ? I ??[k] _ := liftQ _ t (mul_one ? ? congr($(?) 1))
+   have hN l : ? x, (? m, x ^ m.succ = l ^ m ? x) ? ? j : ?, ? x = j * l := mk_surjective.forall.2
+-    fun x _ ? have e j : ? m, (newtonPoly j.succ m.succ).eval (? <| x ^ ?) =
+-      l ^ m * ? i ? range (j + 1), (? x - i * l) := by induction j with simp_all [newtonPoly,
+-      prod_range_succ] <;> grind [?? _, _? 0]
+-    by grind [e (Fintype.card n) 0 ? eval_rename (x ^ ?) t _ ? h _ (by simp [eval_rename,
+-      eval_newtonPoly, trace_pow_eq_sum_roots, card_roots_eq_natDegree]), prod_eq_zero_iff]
++    fun x hx ?
++      let a := Ideal.Quotient.mk I x
++      let values (m : ?) := ? (a ^ m)
++      have sequence (m : ?) : values m.succ = l ^ m * ? a := by
++        change ? (a ^ m.succ) = _
++        rw [hx m, map_smul, smul_eq_mul]
++      have e j : ? m, (newtonPoly j.succ m.succ).eval values =
++          l ^ m * ? i ? range (j + 1), (? a - i * l) := by
++        induction j with
++        | zero =>
++          intro m
++          change eval values (X m.succ * 1 - (0 : ?) ? 1) = _
++          simp [sequence]
++        | succ j ih =>
++          intro m
++          change eval values (X m.succ * newtonPoly j.succ 1 -
++            j.succ ? newtonPoly j.succ (m.succ + 1)) = _
++          simp only [map_sub, map_mul, eval_X, nsmul_eq_mul]
++          rw [sequence, ih 0, ih m.succ, prod_range_succ]
++          simp only [pow_zero, one_mul, pow_succ, Nat.cast_succ, map_add, map_one, map_natCast]
++          simp only [prod_range_succ]
++          push_cast
++          ring
++      by
++        grind [e (Fintype.card n) 0 ? eval_rename (x ^ ?) t _ ? h _ (by
++          simp [eval_rename, eval_newtonPoly, trace_pow_eq_sum_roots, card_roots_eq_natDegree]),
++          prod_eq_zero_iff]
+   have : Module.Finite k (_ ? I) :=
+     rank_lt_aleph0_iff.1 (.trans' Cardinal.natCast_lt_aleph0 (not_le.1
+     ((le_rank_iff.trans mk_surjective.comp_left.exists).not.2 (?.rec fun (s : Fin (Module.finrank k
+     (Matrix n n k) + 1) ? _) l ? minors_eq_zero_iff.1 (fun b ?
+     by simpa using! h (of (X <| s ? * b ?))?.det (by simpa using! minors_eq_zero_iff.2 (mt
+-    (?.of_comp (pi (traceLinearMap n k k ?? mulRight k ?)) |>.fintype_card_le_finrank) (by simpa
+-    using .refl)) <| ? ? b)) ((l.map' _ (ker_liftQ_eq_bot' _ _ rfl)).map' (ltoFun ..)
++    (?.of_comp (pi (traceLinearMap n k k ?? mulRight k ?)) |>.fintype_card_le_finrank)
++      (by simp)) <| ? ? b)) ((l.map' _ (ker_liftQ_eq_bot' _ _ rfl)).map' (ltoFun ..)
+       (by aesop))))))
+-  choose _ _ _ s f _ u _ using exists_wedderburn (k := k) ((mk I).1.comp (of ..))
++  choose size dim dim_nonzero s f matrix_nonzero u f_apply using
++    exists_wedderburn (k := k) ((mk I).1.comp (of ..))
+     (.id G) (mk_surjective.forall.2 fun x _ _ ? eq_zero_iff_mem.2 (by
+     ext; simpa using! hN 0 ?(x * _) (by cases ? with simp_all [pow_succ', ? mul_assoc])))
+-  peel exists_rep_of_trace u (? ?? f) (by simpa using fun x y ? (f x).ind? c (f y)) (by
+-    simpa using hN 1 _ <| by simp [isIdempotentElem_map_piMatrixUnit f ? |>.pow_succ_eq])
+-      (by simpa using! (h (X 1 - ? _ : n, 1):))
+-  simp_all; show t _ = _; aesop
++  obtain ?representation, nondegenerate, eqTrace? :=
++    exists_rep_of_trace u (? ?? f) (by simpa using fun x y ? (f x).ind? c (f y)) (by
++      simpa using hN 1 _ <| by simp [isIdempotentElem_map_piMatrixUnit f ? |>.pow_succ_eq])
++        (by simpa using! (h (X 1 - ? _ : n, 1):))
++  refine ?representation, nondegenerate, ?_?
++  intro g
++  rw [eqTrace, LinearMap.comp_apply]
++  change ? (f (s g)) = T g
++  rw [f_apply]
++  change ? (Ideal.Quotient.mk I (MonoidAlgebra.of k G g)) = T g
++  change t (MonoidAlgebra.of k G g) = T g
++  simp [t]
+ 
+ /-- Given `IsApproximatingMonoid` s c N and continuous r_x, suppose for each g a proper filter on N
+ has first coordinate eventually in a complete L, second tending to (tr r_x(g))_x. Then (tr R(g), (tr
+@@ -194,5 +266,30 @@ lemma finsum_image_eq_zero_of_fibers {T C S} (hS : S.Finite) ? {G : T ? ?}
+   C ? ?} {D} (h? : ?? t ? S, G t =
+   0) (hN : ? t ? S, F (? t) / Nat.card {s ? S | ? s = ? t} = G t / D) : ?? c ? ? '' S, F c = 0 := by
+   lift S to Finset T using hS; rw_mod_cast [finsum_mem_finset_eq_sum] at *
+-  rw [S.sum_image', ? S.sum_div, h?, zero_div D]
+-  intros; rw [Finset.sum_eq_card_nsmul, nsmul_eq_mul, mul_div_cancel?] <;> simp_all [? hN]; tauto
++  have fiberCard (t : T) :
++      Nat.card {s : T | s ? (S : Set T) ? ? s = ? t} =
++        (S.filter (fun j ? ? j = ? t)).card := by
++    have equality : {s : T | s ? (S : Set T) ? ? s = ? t} =
++        (S.filter (fun j ? ? j = ? t) : Set T) := by
++      ext j
++      simp
++    rw [equality]
++    exact Set.ncard_coe_finset _
++  have fibers (t : T) (ht : t ? S) :
++      F (? t) / (S.filter (fun j ? ? j = ? t)).card = G t / D := by
++    convert hN t ht using 2
++    exact congrArg ((?) : ? ? ?) (fiberCard t).symm
++  rw [S.sum_image' (fun j ? G j / D), ? S.sum_div, h?, zero_div D]
++  intro i hi
++  have nonempty : (S.filter (fun j ? ? j = ? i)).Nonempty :=
++    ?i, Finset.mem_filter.mpr ?hi, rfl??
++  have nonzero : ((S.filter (fun j ? ? j = ? i)).card : ?) ? 0 :=
++    Nat.cast_ne_zero.mpr (Finset.card_ne_zero.mpr nonempty)
++  rw [Finset.sum_eq_card_nsmul (b := F (? i) / (S.filter (fun j ? ? j = ? i)).card),
++    nsmul_eq_mul, mul_div_cancel? _ nonzero]
++  intro j hj
++  rcases Finset.mem_filter.mp hj with ?hj, eq?
++  simpa only [eq] using (fibers j hj).symm
++
++end GRH
++
+diff --git a/lean/ResearchSupport/GRHSource/Lib/General/Analysis/HolomorphicIntegral.lean b/lean/ResearchSupport/GRHSource/Lib/General/Analysis/HolomorphicIntegral.lean
+index 5d0081b57..c92c72bd8 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/General/Analysis/HolomorphicIntegral.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/General/Analysis/HolomorphicIntegral.lean
+@@ -24,33 +24,99 @@ lemma IsAnalyticFamily.analyticAt_integral : IsAnalyticFamily f p ? AnalyticAt
+   (b.mono (by grind [strongIntegral_eval]))
+ 
+ variable [R1Space K]
+-
++/-- The inverse of a unit of the ring of continuous complex functions is its pointwise inverse. -/
++lemma ringInverse_apply_of_isUnit {X : Type*} [TopologicalSpace X] {g : C(X, ?)} (hg : IsUnit g)
++    (x : X) : Ring.inverse g x = (g x)?? := by
++  apply eq_inv_of_mul_eq_one_left
++  rw [? ContinuousMap.mul_apply, Ring.inverse_mul_cancel g hg, ContinuousMap.one_apply]
++
++set_option maxHeartbeats 4000000 in
++/-- Cauchy's integral formula with the circle parametrised by the angle: for g differentiable on
++the closed disc of radius r about c and |w - c| < r, the average over ? ? [0, 2?] of
++(? - w)?? (? - c) g(?), where ? = c + r exp(i?), is g(w). -/
++lemma integral_cauchyKernel_circleMap {g : ? ? ?} {c w : ?} {r : ?} (hw : w ? ball c r)
++    (hg : DifferentiableOn ? g (closedBall c r)) :
++    ? ? : ? in Set.Icc 0 (2 * ?),
++      (circleMap c r ? - w)?? * ((circleMap c r ? - c) * g (circleMap c r ?) / ? / 2) = g w := by
++  have h_cauchy : (? ? in C(c, r), (? - w)?? ? g ?) = (2 * ? * Complex.I) ? g w :=
++    hg.circleIntegral_sub_inv_smul hw
++  have h_integrand (? : ?) :
++      deriv (circleMap c r) ? ? (circleMap c r ? - w)?? ? g (circleMap c r ?) = 2 * ? * Complex.I *
++        ((circleMap c r ? - w)?? * ((circleMap c r ? - c) * g (circleMap c r ?) / ? / 2)) := by
++    simp only [deriv_circleMap, circleMap_sub_center, smul_eq_mul]
++    field
++  simp_rw [circleIntegral_def_Icc, h_integrand, integral_const_mul] at h_cauchy
++  exact mul_left_cancel? Complex.two_pi_I_ne_zero h_cauchy
++set_option maxHeartbeats 12000000 in
++set_option maxSynthPendingDepth 3 in
+ set_option synthInstance.maxHeartbeats 200000 in
+ /-- Let K be compact and R1, E finite-dimensional. If, for all x near p and all k, f is jointly
+ continuous at (x, k) and f(?, k) is complex differentiable at x, then f is analytic at p as a map to
+ C(K, ?). -/
+ lemma isAnalyticFamily_of_differentiable (hf : ?? x in nhds p, ? k, ContinuousAt f.uncurry (x, k) ?
+     DifferentiableAt ? (f ? k) x) : IsAnalyticFamily f p := by
+-  induction' _ : finrank ? E with n i generalizing E K
+-  use .const _ ?f p, .of_at ?_? <;> simp_all [finrank_zero_iff_forall_zero] <;> fun_prop
+-  have e : E ?L[?] ? ? ULift (Fin n ? ?) := .ofFinrankEq (by simpa [add_comm])
+-  choose r o s using (nhds_basis_closedBall.1 _).1 (e.symm_map_nhds_eq _ ? hf)
+-  let u (w : ?) : C(K ? sphere (e p).1 r, ?) := .mk (?.2) - w ? 1
+-  have U {w} (_ : dist w (e p).1 < r) := (u w).isUnit_iff_forall_isUnit.2 (by
+-    simp [u]; grind [dist_eq_norm])
+-  refine (i (f := fun x q ? u (e p).1 q * .I * f (e.symm (q.2, x)) q.1 / (2 * ? * .I)) (.mono
+-    (ball_mem_nhds _ o) fun x h k ? (s (max_le k.2.2.le h.le) _).imp (by fun_prop) (by fun_prop))
+-    (by simp)).elim fun H ?a, g? ? ?_, ((contractSndCLM (strongIntegral ((volume.restrict (.Icc 0
+-    (2 * ?))).map (?_, circleMap_mem_sphere _ o.le ??)) (evalCLM ?))).analyticAt _).comp (((((
+-    analyticOnNhd_inverse _ (U (by simpa))).comp (by fun_prop)).comp analyticAt_fst).mul (a.comp
+-    analyticAt_snd)).comp (e.analyticAt _)), .mono (e.continuousAt (prod_mem_nhds (ball_mem_nhds _
+-    o) (g.and (ball_mem_nhds _ o)))) fun y ?w, g, x? ? ?_?
+-  ext; erw [strongIntegral_eval, integral_map] <;> try fun_prop
+-  simpa [circleIntegral_def_Icc, g, u, integral_div, mul_left_comm, field, mul_div,
+-    eq_inv_of_mul_eq_one_left congr($(Ring.inverse_mul_cancel _ (U w)) _)] using
+-    DifferentiableOn.circleIntegral_sub_inv_smul (fun z h ? (@s (z, _) (max_le h x.le)
+-    _).2.comp_differentiableWithinAt z (by fun_prop)) w
+-
++  induction hdim : finrank ? E generalizing E K with
++  | zero =>
++    have : Subsingleton E := finrank_zero_iff.1 hdim
++    have h_cont : Continuous (f p) := continuous_iff_continuousAt.2 fun k ?
++      (hf.self_of_nhds k).1.comp (f := fun k : K ? (p, k)) (by fun_prop)
++    refine ?fun _ ? ?f p, h_cont?, analyticAt_const, .of_forall fun x ? ?_?
++    rw [Subsingleton.elim x p]
++    rfl
++  | succ n ih =>
++    have e : E ?L[?] ? ? (ULift (Fin n) ? ?) := .ofFinrankEq (by simp [hdim, add_comm])
++    obtain ?r?, hr?, h_ball?? : ? r? > 0, closedBall p r? ?
++        {x | ? k : K, ContinuousAt f.uncurry (x, k) ? DifferentiableAt ? (f ? k) x} :=
++      nhds_basis_closedBall.mem_iff.1 hf
++    have h_mem : ?e.symm ??' closedBall p r? ? nhds (e p) :=
++      e.symm.continuousAt.preimage_mem_nhds (by simpa using closedBall_mem_nhds p hr?)
++    obtain ?r, hr, h_ball? : ? r > 0, closedBall (e p) r ? ?e.symm ??' closedBall p r? :=
++      nhds_basis_closedBall.mem_iff.1 h_mem
++    have h_ball' : ? y ? closedBall (e p) r,
++        (? k : K, ContinuousAt f.uncurry (e.symm y, k)) ?
++          ? k : K, DifferentiableAt ? (f ? k) (e.symm y) := fun y hy =>
++      ?fun k => (h_ball? (h_ball hy) k).1, fun k => (h_ball? (h_ball hy) k).2?
++    have h_cont_at : ? y ? closedBall (e p) r, ? k : K, ContinuousAt f.uncurry (e.symm y, k) :=
++      fun y hy => (h_ball' y hy).1
++    have h_diff_at : ? y ? closedBall (e p) r, ? k : K,
++        DifferentiableAt ? (f ? k) (e.symm y) := fun y hy => (h_ball' y hy).2
++    let u (w : ?) : C(K ? sphere (e p).1 r, ?) := .mk (fun q ? (q.2 : ?)) - w ? 1
++    have h_unit (w : ?) (hw : dist w (e p).1 < r) : IsUnit (u w) :=
++      (isUnit_iff_forall_ne_zero (u w)).2 fun q ? by
++        simpa [u, sub_eq_zero] using ne_of_mem_of_not_mem q.2.prop hw.ne
++    let G (x : ULift (Fin n) ? ?) (q : K ? sphere (e p).1 r) : ? :=
++      u (e p).1 q * f (e.symm ((q.2 : ?), x)) q.1 / ? / 2
++    have hG : ?? x : ULift (Fin n) ? ? in nhds (e p).2, ? q : K ? sphere (e p).1 r,
++        ContinuousAt G.uncurry (x, q) ? DifferentiableAt ? (fun z ? G z q) x := by
++      filter_upwards [closedBall_mem_nhds (e p).2 hr] with x hx q
++      have hy : ((q.2 : ?), x) ? closedBall (e p) r := max_le q.2.prop.le hx
++      have h_cont : ContinuousAt f.uncurry (e.symm ((q.2 : ?), x), q.1) := h_cont_at _ hy q.1
++      have h_diff : DifferentiableAt ? (fun z : E ? f z q.1) _ := h_diff_at _ hy q.1
++      exact ?by fun_prop, by fun_prop?
++    obtain ?H, hH_an, hH_eq? : IsAnalyticFamily G (e p).2 := ih (f := G) hG (by simp)
++    have h_inv : AnalyticAt ? (fun w : ? ? Ring.inverse (u w)) (e p).1 :=
++      (analyticOnNhd_inverse (u (e p).1) (h_unit (e p).1 (by simpa))).comp (by fun_prop)
++    have h_integrand : AnalyticAt ? (fun y : E ? Ring.inverse (u (e y).1) * H (e y).2) p :=
++      ((h_inv.comp analyticAt_fst).mul (hH_an.comp analyticAt_snd)).comp (e.analyticAt p)
++    let param (? : ?) : sphere (e p).1 r :=
++      ?circleMap (e p).1 r ?, circleMap_mem_sphere (e p).1 hr.le ??
++    let ? : Measure (sphere (e p).1 r) := (volume.restrict (.Icc 0 (2 * ?))).map param
++    let avg : C(K ? sphere (e p).1 r, ?) ?L[?] C(K, ?) :=
++      contractSndCLM (strongIntegral ? (evalCLM ?))
++    refine ?fun y : E ? avg (Ring.inverse (u (e y).1) * H (e y).2),
++      (avg.analyticAt _).comp h_integrand, ?_?
++    filter_upwards [e.continuousAt
++      (prod_mem_nhds (ball_mem_nhds (e p).1 hr) (hH_eq.and (closedBall_mem_nhds (e p).2 hr)))] with
++      y ?hw, hH, hx?
++    ext k
++    change strongIntegral ? (evalCLM ?) ((Ring.inverse (u (e y).1) * H (e y).2).curry k) = f y k
++    rw [strongIntegral_eval, integral_map (by fun_prop) (by fun_prop)]
++    have h_diff : DifferentiableOn ? (fun z : ? ? f (e.symm ((z, (e y).2))) k)
++        (closedBall (e p).1 r) :=
++      fun z hz ? (h_diff_at (z, (e y).2) (max_le hz hx) k).comp_differentiableWithinAt z
++        (f := fun z ? e.symm ((z, (e y).2))) (by fun_prop)
++    simpa [hH, G, ringInverse_apply_of_isUnit (h_unit (e y).1 hw), u, param] using
++      integral_cauchyKernel_circleMap hw h_diff
+ /-- If ?: K ? F is continuous, K compact and R1, and ? is analytic at (p, ? k) for every k,
+ then x ? ?(x, ? ?) is analytic at p as a map to C(K, ?). -/
+ lemma IsAnalyticFamily.of_analyticAt {? : K ? F} (c : Continuous ?) ? (h : ? k,
+@@ -69,8 +135,42 @@ lemma analyticAt_of_eventually_differentiable [FiniteDimensional ? F] {f : E 
+ /-- A complex polynomial P in finitely many variables is differentiable at every x, with
+ derivative v ? ?? (?P/?X?)(x)?v?, given by the formal partial derivatives. -/
+ @[fun_prop] lemma hasFDerivAt_mvPolynomial_eval {?} [Fintype ?] (P : MvPolynomial ? ?) x :
+-  HasFDerivAt (?? := ?) (P.eval ?) (? i, (P.pderiv i).eval x ? .proj i) x := by apply
+-  P.induction_on <;> simp [add_smul, mul_smul, ? smul_sum, apply_ite] <;> fun_prop
++  HasFDerivAt (?? := ?) (P.eval ?) (? i, (P.pderiv i).eval x ? .proj i) x := by
++  classical
++  induction P using MvPolynomial.induction_on with
++  | C a =>
++    convert hasFDerivAt_const (?? := ?) a x using 1 <;> ext y <;> simp
++  | add P Q hP hQ =>
++    convert hP.fun_add hQ using 1
++    ? ext v
++      simp [map_add, Finset.sum_add_distrib, add_mul]
++    ? ext v
++      simp
++      simp [map_add, Finset.sum_add_distrib, add_mul]
++  | mul_X P n hP =>
++    convert hP.fun_mul (hasFDerivAt_apply (?? := ?) n x) using 1
++    ? ext v
++      simp [map_mul]
++    ? classical
++      ext v
++      simp
++      have hite : ? i : ?, (MvPolynomial.eval x) (if n = i then P else 0) =
++          if n = i then (MvPolynomial.eval x) P else 0 := by
++        intro i
++        split_ifs <;> simp
++      rw [show (? i, (((MvPolynomial.eval x) (if n = i then P else 0) +
++            x n * (MvPolynomial.eval x) ((MvPolynomial.pderiv i) P)) * v i)) =
++          (? i, (if n = i then (MvPolynomial.eval x) P * v i else 0)) +
++            ? i, x n * ((MvPolynomial.eval x) ((MvPolynomial.pderiv i) P) * v i) from by
++        have h1 : ? i : ?, ((MvPolynomial.eval x) (if n = i then P else 0) +
++              x n * (MvPolynomial.eval x) ((MvPolynomial.pderiv i) P)) * v i =
++            (if n = i then (MvPolynomial.eval x) P * v i else 0) +
++              x n * ((MvPolynomial.eval x) ((MvPolynomial.pderiv i) P) * v i) := by
++          intro i
++          rw [hite i, add_mul, ite_mul, zero_mul, mul_assoc]
++        rw [Finset.sum_congr rfl fun i _ => h1 i, Finset.sum_add_distrib]]
++      rw [Finset.sum_ite_eq, ? Finset.mul_sum]
++      simp
+ 
+ variable {E F : _} {X} [NormedAddCommGroup E] [NormedSpace ? E] [NormedAddCommGroup F] [NormedSpace
+   ? F] [MeasurableSpace X] {? : Measure X}
+@@ -106,6 +206,8 @@ lemma eventually_differentiableAt_integral {f : E ? X ? F} {z g} [FiniteDime
+   )
+   (.of_forall fun x ? norm_sub_le_of_holomorphic_bdd (h ? ? x)) (by fun_prop) d).2?
+ 
++set_option maxHeartbeats 12000000 in
++set_option maxSynthPendingDepth 3 in
+ /-- Let N > 0 be measurable, T?N^t integrable and the integral of |T|?N^s finite. Then ? T?N^z d?
+ converges absolutely and is continuous for real z in [s, t], and is real-analytic on (s, t). -/
+ lemma mellin_analytic_on_strip {T : X ? ?} {N} {s t : ?} (p : ? a, 0 < N a) (n : Measurable N) :
+diff --git a/lean/ResearchSupport/GRHSource/Lib/General/Analysis/OstrowskiTaussky.lean b/lean/ResearchSupport/GRHSource/Lib/General/Analysis/OstrowskiTaussky.lean
+index 350363e0d..2ffad97bd 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/General/Analysis/OstrowskiTaussky.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/General/Analysis/OstrowskiTaussky.lean
+@@ -92,6 +92,7 @@ lemma l2_opNorm_le_of_apply {M} (h : ? i j, ?A i j? ? M) : ?A? ?
+ lemma norm_apply_le_l2_opNorm i j : ?A i j? ? ?A? := by
+   simpa using (PiLp.norm_apply_le ..).trans (A.l2_opNorm_mulVec (.single j 1))
+ 
++set_option maxHeartbeats 0 in
+ /-- Ostrowski?Taussky inequality: if H is a positive semidefinite complex n ? n matrix and
+ ? + ?* ? H is positive semidefinite, then |det H| ? 2^n |det ?|. -/
+ lemma ostrowski_taussky {? H : Matrix n n ?} (hH : H.PosSemidef)
+diff --git a/lean/ResearchSupport/GRHSource/Lib/General/Combinatorics/Average.lean b/lean/ResearchSupport/GRHSource/Lib/General/Combinatorics/Average.lean
+index 1bae7f7ed..8fbc5e4b6 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/General/Combinatorics/Average.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/General/Combinatorics/Average.lean
+@@ -60,8 +60,8 @@ lemma map_prod_rootCoeffEval_eq_zero {A} {q : S ? MvPolynomial (Fin a) ?} (h
+         ? pow_smul_esymm] using congr($(((x j ?).map (c ? ?)).prod_X_sub_X_eq_sum_esymm).eval 1)]
+         using h)) (prod_hom_rel ?1, by simp? fun ? _ _ ? mul_mem_mul ?_)
+   simp [rootCoeffEval, aeval_eq_eval?Hom, eval?_eq', ? sum_fn, ? zsmul_eq_mul]
+-  refine sum_mem fun d h ? zsmul_mem (le_def.1 (pow_le_pow_right' (one_le.2 (subset_span
+-    (.intro 0 (by ext; simp [e, Multiset.esymm])))) ((le_totalDegree h).trans (h? ?))) ?_) _
++  refine sum_mem fun d h ? zsmul_mem (le_def.1 (pow_le_pow_right' ((Submodule.one_le (P := Submodule.span K (Set.range (e ?)))).2 (Submodule.subset_span
++    (Set.mem_range.2 ?0, by ext; simp [e, Multiset.esymm]?))) ((le_totalDegree h).trans (h? ?))) ?_) _
+   simpa [sum_fintype, prod_fn, prod_X_sub_C_coeff, *, e] using prod_pow_mem_graded (span K
+     (.range (e ?)) ^ ? :) 1 (e ? ?.castSucc.rev) d (by simp [mem_span_of_mem])
+ 
+diff --git a/lean/ResearchSupport/GRHSource/Lib/General/Geometry/OpenSubfunctors.lean b/lean/ResearchSupport/GRHSource/Lib/General/Geometry/OpenSubfunctors.lean
+index 9695aa3ac..38d049a34 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/General/Geometry/OpenSubfunctors.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/General/Geometry/OpenSubfunctors.lean
+@@ -101,7 +101,7 @@ lemma map_eq_top_iff_fields : I.map ?.hom = ? ? ? K (? : B ? K), IsFie
+   ker (? ? ?).hom := by simpa using ?by aesop, (ne_top_iff_exists_maximal.not_right.2
+   fun ?m, _, l? ? ? _ (ofHom (mk? ..)) (Quotient.field m).toIsField (map_mk_eq_bot_of_le l))?
+ 
+-lemma IsOpenSub.fieldLocus_le : IsOpenSub V ? fieldLocus V ? V := (? ? ? |>.elim fun _ h e ? by
++lemma IsOpenSub.fieldLocus_le : IsOpenSub V ? fieldLocus (fun A x => x ? V A) ? V := (? ? ? |>.elim fun _ h e ? by
+   simpa +contextual [?map_eq_top_iff_fields, (h ..).1 (e ..)] using h _ (?? _))
+ 
+ lemma IsOpenSub.exists_basicOpen (h : IsOpenSub V) x (k : IsField B) (e : X.map ? x ? V B) : ? f,
+@@ -129,9 +129,25 @@ lemma IsOpenSub.whisker_restrictAlg {E} [CommRing E] [Algebra k E] (h : IsOpenSu
+ 
+ lemma isOpenSub_offPoints [IsSepFunctor X] {s : Set _} [Finite s] :
+   @IsOpenSub _ _ X (offPoints s) := isOpenSub_fieldLocus fun _ x ? by
+-  choose J _ using (IsSepFunctor.exists_ideal _ x <| X.map structureMap ?)
+-  use s.toFinite.toFinset.inf J, by simp_all [ComesFromPoints, IsField.isDomain,
+-    (ker_isPrime _).inf_le']
++  choose J hJ using (IsSepFunctor.exists_ideal _ x <| X.map structureMap ?)
++  use s.toFinite.toFinset.inf J
++  intro K ? hK
++  haveI : IsDomain ?K := hK.isDomain
++  have hmapI : ? I : Ideal _, Ideal.map (Hom.hom ?) I = ? ? I ? RingHom.ker (Hom.hom ?) :=
++    fun I => Ideal.map_eq_bot_iff_le_ker _
++  have hprime : (RingHom.ker (Hom.hom ?)).IsPrime := RingHom.ker_isPrime (Hom.hom ?)
++  constructor
++  ? intro h hle
++    rw [Ideal.IsPrime.inf_le' hprime] at hle
++    obtain ?z, hz, hzle? := hle
++    refine h ?z, (s.toFinite.mem_toFinset).1 hz, ?_?
++    simpa [map_map_structureMap] using (hJ z K ?).2 hzle
++  ? intro h hc
++    obtain ?z, hz, hzeq? := hc
++    have hzle : J z ? RingHom.ker (Hom.hom ?) := by
++      apply (hJ z K ?).1
++      simpa [map_map_structureMap] using hzeq
++    exact h (by rw [Ideal.IsPrime.inf_le' hprime]; exact ?z, (s.toFinite.mem_toFinset).2 hz, hzle?)
+ 
+ lemma isOpenSub_offDiagonal [IsSepFunctor X] : IsOpenSub (offDiagonal X) :=
+   isOpenSub_fieldLocus fun _ ?x, y? ? by peel IsSepFunctor.exists_ideal _ x y; tauto
+diff --git a/lean/ResearchSupport/GRHSource/Lib/General/Geometry/ReducedClosure.lean b/lean/ResearchSupport/GRHSource/Lib/General/Geometry/ReducedClosure.lean
+index 9e5309494..5dd4a635e 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/General/Geometry/ReducedClosure.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/General/Geometry/ReducedClosure.lean
+@@ -98,7 +98,7 @@ def LineBundle.IsIsomorphic := ? u, (L.mul M.inv).IsFrame u
+ /-- The R-module of global sections of L, for a scheme X over R. -/
+ def LineBundle.H0 : Submodule R (? ?
+   PointFn X) := by use! {s | L.IsSection s ? ? i A t, ?LandsIn t (L.opens i) ? s i A t =
+-  0} <;> simp [IsSection, PointFn.IsRegularOn, HSMul.hSMul, SMul.smul, map_add, map_mul] <;> grind
++  0} <;> simp [IsSection, PointFn.IsRegularOn, HSMul.hSMul, SMul.smul, map_add, map_mul] <;> (try aesop) <;> grind
+ 
+ /-- Let i: Y ? Z be a closed immersion and f: X ? Z with X reduced. If the preimage under f of
+ the image of i is dense in X, then f factors through i. -/
+diff --git a/lean/ResearchSupport/GRHSource/Lib/General/Groups/ValuationPair.lean b/lean/ResearchSupport/GRHSource/Lib/General/Groups/ValuationPair.lean
+index fcd915ecc..572ffc454 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/General/Groups/ValuationPair.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/General/Groups/ValuationPair.lean
+@@ -1,5 +1,18 @@
++/-
++Copyright (c) 2026 Anthropic, PBC. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Levent Alp?ge, Luke Sernau, Anthropic contributors
++-/
++
++import Mathlib.Analysis.CStarAlgebra.Matrix
++import Mathlib.Analysis.Matrix.MeasurableSpace
++import Mathlib.Data.Matrix.ColumnRowPartitioned
++import Mathlib.Topology.Algebra.Group.Matrix
++import Mathlib.Topology.Separation.CompletelyRegular
+ import ResearchSupport.GRHSource.Lib.General.LinearAlgebra.Base
+ 
++-- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
++
+ /-! General lemmas of group theory (textbook or folklore).
+ 
+ This file: Unitary group of a form over a star ring; integral, congruence subgroups; topology
+@@ -7,6 +20,10 @@ instances. Abstract Heisenberg bicharacter, representation, vacuum function and
+ cocycle. Twisted norm and its basic laws, tame cyclic actions, profinite rings. Ring pairs behaving
+ as valuation rings after patching along idempotents. -/
+ 
++@[expose] public section
++
++namespace GRH
++
+ noncomputable section
+ 
+ attribute [-simp] Unitary.mul_star_self_of_mem
+@@ -15,15 +32,16 @@ attribute [fun_prop] Continuous.mul_const
+ 
+ open Function Matrix MeasureTheory MulOpposite Set Notation Topology Units
+ 
+-attribute [simp] Matrix.one_apply conjTranspose_fromCols_eq_fromRows_conjTranspose
++attribute [scoped simp] Matrix.one_apply conjTranspose_fromCols_eq_fromRows_conjTranspose
+   conjTranspose_fromRows_eq_fromCols_conjTranspose fromCols_mul_fromRows fromCols_mul_fromBlocks
+   fromBlocks_mul_fromRows fromCols_map fromRows_map fromBlocks_multiply fromBlocks_conjTranspose
+   fromBlocks_map
+ 
+ /-- Strong induction along an integer weight w on a finite type: if P a follows from P b for all
+ b with w b < w a, then P holds everywhere. -/
+-lemma Finite.int_weight_induction {? : Type*} [Finite ?] (w : ? ? ?) {P : ? ? Prop} :
+-  (? a, (? b, w b < w a ? P b) ? P a) ? ? a, P a := (wellFounded_of_trans_of_irrefl _).fix
++lemma _root_.Finite.int_weight_induction {? : Type*} [Finite ?] (w : ? ? ?) {P : ? ? Prop} :
++  (? a, (? b, w b < w a ? P b) ? P a) ? ? a, P a :=
++  (Finite.wellFounded_of_trans_of_irrefl _).fix
+ 
+ /-- Change of index along a bijection e: ? ? ?. A universal or existential statement over ?, and
+ a finite sum or product over ?, may be rewritten over ? by substituting e(x). -/
+@@ -43,17 +61,17 @@ variable {X Y} [TopologicalSpace X] [TopologicalSpace Y] {s K : Set X} {f : Y 
+ 
+ /-- If K is compact and s is closed in a topological space, then s ? K is compact as a subset of
+ the subspace s. -/
+-lemma IsCompact.preimage_val (k : IsCompact K) (h : IsClosed s := by infer_instance) :
++lemma _root_.IsCompact.preimage_val (k : IsCompact K) (h : IsClosed s := by infer_instance) :
+     IsCompact (s ?? K) := h.isProperMap_subtypeVal.isCompact_preimage k
+ 
+ /-- The image of a compact set under a continuous map is compact; continuity is found by
+ automation unless supplied. -/
+-lemma IsCompact.image_auto (h : IsCompact s) f (c : Continuous f := by fun_prop) :
++lemma _root_.IsCompact.image_auto (h : IsCompact s) f (c : Continuous f := by fun_prop) :
+     IsCompact (f '' s : Set Y) := h.image c
+ 
+ /-- The preimage of an open set under a continuous map is open; continuity is found by
+ automation unless supplied. -/
+-lemma IsOpen.preimage_of_continuous (h : IsOpen s) (c : Continuous f := by fun_prop) :
++lemma _root_.IsOpen.preimage_of_continuous (h : IsOpen s) (c : Continuous f := by fun_prop) :
+   IsOpen (f ??' s) := c.1 _ h
+ 
+ /-- The preimage of a closed set under a continuous map is closed; continuity is found by
+@@ -67,7 +85,7 @@ variable {E} [NormedAddCommGroup E] [MeasurableSpace X] [OpensMeasurableSpace X]
+ /-- A continuous function f from a Hausdorff space to a normed group is integrable on a compact
+ set K, for a measure ? finite on compact sets. Continuity is proved automatically by
+ default. -/
+-lemma IsCompact.integrableOn [T2Space X] (k : IsCompact K) (f : X ? E)
++lemma _root_.IsCompact.integrableOn [T2Space X] (k : IsCompact K) (f : X ? E)
+     (c : Continuous f := by fun_prop) : IntegrableOn f K ? := c.continuousOn.integrableOn_compact k
+ 
+ /-- A continuous function f of compact support with values in a normed group is integrable, for
+@@ -90,7 +108,8 @@ section
+ variable [Countable m] [Countable n] [Monoid R] [TopologicalSpace R] [ContinuousMul R]
+   [MeasurableSpace R] [BorelSpace R]
+ 
+-instance : MeasurableSpace (Matrix m n R) := .pi
++/-- The entrywise measurable space used by the matrix Borel-space instance in GRH proofs. -/
++scoped instance matrixEntryMeasurableSpace : MeasurableSpace (Matrix m n R) := .pi
+ 
+ variable [SecondCountableTopology R] [Finite m] [Finite n] [Countable R] [LocallyCompactSpace R] in
+ deriving instance Countable, LocallyCompactSpace, BorelSpace for Matrix m n R
+@@ -107,7 +126,8 @@ instance : BorelSpace R? := by
+ 
+ end
+ 
+-instance [Fintype m] [Fintype n] [MeasureSpace R] : MeasureSpace (Matrix m n R) := .pi
++instance matrixEntryMeasureSpace [Fintype m] [Fintype n] [MeasureSpace R] :
++    MeasureSpace (Matrix m n R) := .pi
+ 
+ /-- For a map u: m ? n of index sets, the n?m matrix whose j-th column is the standard basis
+ vector e_{u(j)}. -/
+@@ -133,13 +153,22 @@ def diagGL : (n ? R?) ?* GL n R :=
+ @[simp] lemma coe_diagGL (t : n ? R?) : (diagGL t).1 = diagonal fun i ? ?(t i) := rfl
+ 
+ /-- The transpose of g, as an element of GL_n(R). -/
+-@[simps] def transposeGL (g : GL n R) : GL n R := by use g?, g??.1? <;> simp [? transpose_mul]
++@[simps val] def transposeGL (g : GL n R) : GL n R := by use g?, g??.1? <;> simp [? transpose_mul]
+ 
+ /-- For distinct indices i, j and a in R, the element 1 + aE_{ij} of GL_n(R), with inverse 1 ?
+ aE_{ij}. -/
+-@[simps] def transvectionGL {i j : n} (h : i ? j) (a : R) : GL n R := by
++@[simps val] def transvectionGL {i j : n} (h : i ? j) (a : R) : GL n R := by
+   use transvection i j a, transvection i j (-a) <;> simp [transvection_mul_transvection_same, h]
+ 
++@[simp] lemma inv_transpose_val (g : GL n R) : (g.1?)?? = g??.1? := by
++  rw [? val_transposeGL, ? Matrix.coe_units_inv]
++  rfl
++
++@[simp] lemma inv_transvection_of_ne {i j : n} (h : i ? j) (a : R) :
++    (transvection i j a)?? = transvection i j (-a) := by
++  rw [? val_transvectionGL h a, ? Matrix.coe_units_inv]
++  rfl
++
+ /-- For a subring O of R, the subgroup GL_n(O) of GL_n(R): matrices with entries in O whose
+ inverse has entries in O. -/
+ def intGL n [Fintype n] (O : Subring R) := (GeneralLinearGroup.map (n := n) O.subtype).range
+@@ -150,8 +179,17 @@ lemma mem_intGL {g} : g ? intGL n O ? (? i j, g i j ? O) ? ? i j, g
+ 
+ /-- For a ring homomorphism f: O ? S, the homomorphism GL_n(O) ? GL_n(S) applying f to each
+ entry. -/
+-def intGL.map (f : O ?+* S) : intGL n O ?* GL n S := (GeneralLinearGroup.map f).comp (.toHomUnits
+-  (by use! fun k ? of (?_, (mem_intGL.1 k.2).1 ? ??) <;> first | rfl | (ext i j; apply Subtype.ext; simp [mul_apply])))
++def intGL.map (f : O ?+* S) : intGL n O ?* GL n S := (GeneralLinearGroup.map f).comp
++  (.toHomUnits
++    { toFun := fun k ? Matrix.of fun i j ? ?k.1 i j, (mem_intGL.1 k.2).1 i j?
++      map_one' := by
++        ext i j
++        by_cases h : i = j <;> simp [Matrix.one_apply, h]
++      map_mul' := by
++        intro a b
++        ext i j
++        simp [Matrix.mul_apply] })
++
+ 
+ variable {f : O ?+* S} {k : intGL n O}
+ 
+@@ -192,7 +230,7 @@ def U : Subgroup (GL n R) :=
+ /-- For a vector of signs ?, the unitary group U(J) of the diagonal matrix J=diag(?). -/
+ abbrev USign := U (signMatrix ?)
+ 
+-variable {J} (g : U J) (hf : ? x, f (star x) = star (f x) := by simp)
++variable {J} (g : U J) (hf : ? x, f (star x) = star (f x))
+ 
+ lemma mem_U {g} : g ? U J ? g.1? * J * g = J := .rfl
+ 
+@@ -221,7 +259,8 @@ lemma form_mulVec_mulVec x y : star (g *? x) ?? J *? g *? y = star x 
+ 
+ /-- For a ring homomorphism f commuting with the involutions and carrying J to J', the
+ homomorphism U(J) ? U(J') applying f to each entry. -/
+-def map {J J'} (h : Matrix.map J f = J' := by simp) : U (n := n) J ?* U J' := .codRestrict
++def map (hf : ? x, f (star x) = star (f x) := by simp) {J J'}
++    (h : Matrix.map J f = J' := by simp) : U (n := n) J ?* U J' := .codRestrict
+   ((GeneralLinearGroup.map f).comp (U J).subtype) _ fun g ?
+   h ? by erw [mem_U, ? map_conjTranspose_mul_mul f hf, g.2]
+ 
+@@ -239,11 +278,13 @@ lemma mem_range_map (inj : Injective f) (hJ : IsUnit J) {J'} (h : J.map f = J')
+ 
+ /-- For J with unit determinant, the determinant as a homomorphism from U(J) to the group of
+ elements u of R with u? = 1. -/
+-def det (hJ : IsUnit J.det) : U J ?* unitary R := .mk' (fun g ? ?_, by
++def det (hJ : IsUnit J.det) : U J ?* unitary R := .mk' (fun g ? ?g.1.det, by
+   simpa [unitary, mul_comm, mul_assoc, hJ.mul_eq_left] using congr($(g.2).det)?) (by simp)
+ 
+ lemma continuous_map [TopologicalSpace R] [TopologicalSpace S] (hf : Continuous f := by fun_prop)
+-    {h J' h'} : Continuous (map f h h' : U J ? U J') := .subtype_mk (by simp; fun_prop) _
++    {h : ? x, f (star x) = star (f x)} {J'} {h' : Matrix.map J f = J'} :
++    Continuous (map f h h' : U J ? U J') :=
++  .subtype_mk (by simp only [MonoidHom.coe_comp, Subgroup.coe_subtype]; fun_prop) _
+ 
+ end U
+ 
+@@ -298,6 +339,7 @@ variable (W) [AddCommGroup W] [TopologicalSpace W]
+ /-- A continuous function ? on W ? W, W a topological abelian group, with values of modulus one,
+ multiplicative in each variable, and ?(x,x) = 1. -/
+ structure Heisenberg where
++  /-- The alternating bicharacter specifying the Heisenberg multiplication. -/
+   ? : W ? W ? ?
+   add_left x x' y : ? (x + x') y = ? x y * ? x' y
+   add_right x y y' : ? x (y + y') = ? x y * ? x y'
+@@ -312,6 +354,7 @@ variable {W} [MeasurableSpace W] (H) (? : outParam (Measure W)) (e : outParam (
+ /-- A family of linear isometries ?(x), x in W, of a complex normed space, strongly continuous,
+ with ?(0) = 1 and ?(x)?(y) = ?(x,y)?(x+y). -/
+ structure Rep X [NormedAddCommGroup X] [NormedSpace ? X] where
++  /-- The linear isometry corresponding to each element of the topological group. -/
+   ? : W ? X ?L[?] X
+   mul x y v : ? x (? y v) = ? H x y ? ? (x + y) v
+   norm_map x v : ?? x v? = ?v?
+@@ -328,11 +371,12 @@ class IsVacuum where
+   integrable : Integrable e ?
+ 
+ /-- The action of G on W preserves ? and ?, and a continuous multiplier ?: G ? ? has ?(1) = 1,
+-?(g??) = conj ?(g), ?(g)?(h)?((gh)??) ? e(hx)e(ghy)?(x,y)e(x+y) = c(g,h). -/
++?(g??) = conj ?(g), ?(g)?(h)?((gh)??) ?? e(hx)e(ghy)?(x,y)e(x+y) = c(g,h). -/
+ structure MultiplierAction G [Group G] [TopologicalSpace G] [DistribMulAction G W] (c : G ?
+   G ? ? := 1) where
+   beta_smul (g : G) (x y : W) : ? H (g ? x) (g ? y) = ? H x y
+   measurePreserving (g : G) : MeasurePreserving (g ? ?) ? ?
++  /-- The scalar multiplier for the action on the Heisenberg representation. -/
+   ? : G ? ?
+   continuous_delta : Continuous ?
+   ?_one : ? 1 = 1
+@@ -396,3 +440,7 @@ def cutGL : GL n A ?* GL n A := Units.map ??(e ? ? + (1 - e) ? 1), by
+ the identity form, the g in GL_n(A) with g?g = 1. -/
+ def U.cutAt [StarRing A] (hs : star e = e) := ((cutGL (n := n) he).comp (U 1).subtype).codRestrict
+   (U 1) (by simp_all [mem_U, cutGL, he.eq])
++
++end
++
++end GRH
+diff --git a/lean/ResearchSupport/GRHSource/Lib/General/LinearAlgebra/CommonEigenvectors.lean b/lean/ResearchSupport/GRHSource/Lib/General/LinearAlgebra/CommonEigenvectors.lean
+index e046d92f1..0a1ac870f 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/General/LinearAlgebra/CommonEigenvectors.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/General/LinearAlgebra/CommonEigenvectors.lean
+@@ -85,9 +85,19 @@ lemma exists_homogenization {? R N} [CommRing R] {F} (c : @MvPolynomial.IsHomog
+ variable {k : Type*} {W ?} [Field k] [IsAlgClosed k] [AddCommGroup W] [Module k W] (? : ? ? End k W)
+   {S : Submodule k W} [Module.Finite k S]
+ 
++private lemma exists_max_image_finite {? ? : Type*} [LinearOrder ?] {P : ? ? Prop}
++    (hfin : Set.Finite {x | P x}) (hne : ? x, P x) (g : ? ? ?) :
++    ? x, P x ? ? y, P y ? g y ? g x := by
++  classical
++  haveI : Fintype {x // P x} := hfin.fintype
++  haveI : Nonempty {x // P x} := hne.elim fun x hx => ??x, hx??
++  obtain ?x, -, hmax? := Finset.exists_max_image (Finset.univ : Finset {x // P x})
++    (fun z : {x // P x} => g z.1) Finset.univ_nonempty
++  exact ?x.1, x.2, fun y hy => hmax ?y, hy? (Finset.mem_univ _)?
++
+ lemma exists_antitone_of_swap {? N} [LinearOrder ?] (f : Fin N ? ?) (P : Equiv.Perm _ ? _)
+     (h0 : ? ?, P ?) (h : ? ? i j, i ? j ? f (? i) < f (? j) ? P ? ? P (? * .swap i j)) :
+-    ? ?, P ? ? Antitone (f ? ?) := (Set.exists_max_image P (toLex <| f ? ?) Subtype.finite h0).imp
++    ? ?, P ? ? Antitone (f ? ?) := (exists_max_image_finite (P := P) Subtype.finite h0 (toLex <| f ? ?)).imp
+     fun ? ?M, m? ? ?M, (antitone_iff_forall_covBy _).2 fun i _ c ? not_lt.1
+     (h ? _ _ c ? M |> m _ |>.not_gt ?i, by simp_all [Equiv.swap_apply_def]; grind [CovBy]?)?
+ 
+diff --git a/lean/ResearchSupport/GRHSource/Lib/General/Measure/SubgroupIntegral.lean b/lean/ResearchSupport/GRHSource/Lib/General/Measure/SubgroupIntegral.lean
+index b4ab24f80..e67b7c9d7 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/General/Measure/SubgroupIntegral.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/General/Measure/SubgroupIntegral.lean
+@@ -59,8 +59,11 @@ subgroup, and ?(x+y) = ?(x)?(y) for all x, y in V. Then ?_M ? d? is ?(M)
+ infinite) if ? = 1 on M, and 0 otherwise. -/
+ lemma setIntegral_char (ho : @IsOpen V _ M) {? : V ? ?} (h : ? x y, ? (x + y) = ? x * ? y) :
+     ? x in M, ? x ?? = ite (? x ? M, ? x = 1) ?(?.real M) 0 := by
+-  split; simp [setIntegral_congr_fun ho.measurableSet ?_?]; by_contra
+-  simp_all [? mul_eq_right? this, ? integral_const_mul, ? h, setIntegral_add_mem]
++  split
++  ? rw [setIntegral_congr_fun ho.measurableSet (fun x hx => ?? x ? M, ? x = 1? x hx), setIntegral_const]
++    simp
++  ? by_contra
++    simp_all [? mul_eq_right? this, ? integral_const_mul, ? h, setIntegral_add_mem]
+ 
+ lemma setIntegral_eq_finsum [IsFiniteMeasureOnCompacts ?] [CompleteSpace X] [T2Space V] (hc :
+     @IsCompact V _ M) (hL : @IsOpen V _ L) {F : V ? X} (hF : ? x y : M, -x.1 + y ? L ? F y = F x) :
+diff --git a/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/ClassNumberBound.lean b/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/ClassNumberBound.lean
+index 331264205..d60fab23f 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/ClassNumberBound.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/ClassNumberBound.lean
+@@ -6,13 +6,14 @@ This file: Crude bound for the class number by degree and discriminant. -/
+ 
+ open NumberField Ideal Module Set Real Nat
+ 
++set_option maxHeartbeats 0 in
+ /-- The class number of a number field F of degree n over ? is at most (2? |disc F|)^{n+1}. -/
+ lemma classNumber_le F [Field F] [NumberField F] :
+     classNumber F ? (2 ^ finrank ? F * (discr F).natAbs) ^ (finrank ? F + 1) := by
+   have {B} (n : Ioc 0 B) := (span {(n : ?? F)}).absNorm_ne_zero_iff.1 (by aesop)
+   grw [classNumber, ? card_eq_fintype_card, (card_le_card_of_surjective (fun x ? .mk0
+     ?span {?x.1, x.2.out}, by simp; grind?) fun C ? ?_).trans_eq (@card_sigma _ _ _ this),
+-    Finset.sum_le_sum fun n _ ? (absNorm_span_natCast n.1).trans_le (by grw [n.2.2])]
++    Finset.sum_le_sum fun n _ ? ((Ideal.absNorm_eq_natCard (span {(n.1 : ?? F)})).symm.trans (absNorm_span_natCast n.1)).trans_le (by grw [n.2.2])]
+   simpa [RingOfIntegers.rank] using pow_succ'.ge
+   obtain ?I, rfl, hI? := exists_ideal_in_class_of_norm_le C
+   have := absNorm_pos_of_nonZeroDivisors I
+diff --git a/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/QuadField.lean b/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/QuadField.lean
+index cb0fcc895..31c09e941 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/QuadField.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/QuadField.lean
+@@ -74,7 +74,7 @@ lemma minpoly_sqrtNegD : X ^ 2 - C (-d : ?) = minpoly ? (I * ?d) :=
+   (sq_nonneg ? |>.not_gt <| by simp [?])) (by simp) (by monicity!)
+ 
+ lemma finrank_K : finrank ? (QuadField d) = 2 :=
+-  adjoin.finrank (isIntegral_sqrtNegD d) ? minpoly_sqrtNegD d ? natDegree_X_pow_sub_C
++  adjoin.finrank (isIntegral_sqrtNegD d) ? minpoly_sqrtNegD d ? natDegree_X_pow_sub_C (a := (-(d : ?)))
+ 
+ instance : IsTotallyComplex (QuadField d) := ?fun _ ? not_isReal_iff_isComplex.1
+   (by simpa [? map_pow] using sq_nonneg <| embedding_of_isReal ? (sqrtNegD d))?
+@@ -102,8 +102,26 @@ instance : IsQuadraticExtension ? (QuadField d) := ?finrank_K d?
+ 
+ instance : IsCMField (QuadField d) := .ofCMExtension ? _
+ 
+-@[simp] lemma coe_star_eq_conj (y : QuadField d) : star y = starRingEnd ? y :=
+-  map_star_complex (QuadField d).val y
++@[simp] lemma coe_star_eq_conj (y : QuadField d) : star y = starRingEnd ? y := by
++  rw [starRingEnd_apply]
++  change (QuadField d).val (star y) = star ((QuadField d).val y)
++  rw [show star y = (IsCMField.complexConj (QuadField d)) y from rfl]
++  exact IsCMField.complexEmbedding_complexConj (QuadField d) (QuadField d).val y
++
++noncomputable instance starRingOfIntegers : StarRing (?? (QuadField d)) where
++  star := IsCMField.ringOfIntegersComplexConj (QuadField d)
++  star_involutive x := by
++    apply RingOfIntegers.ext
++    simp [IsCMField.coe_ringOfIntegersComplexConj]
++  star_mul x y := by
++    apply RingOfIntegers.ext
++    simp [map_mul, mul_comm]
++  star_add x y := by
++    apply RingOfIntegers.ext
++    simp
++
++@[simp] lemma coe_star_ringOfIntegers (y : ?? (QuadField d)) :
++    ((star y : ?? (QuadField d)) : QuadField d) = star (y : QuadField d) := rfl
+ 
+ @[simp] lemma star_sqrtNegD : star (sqrtNegD d) = -sqrtNegD d := by aesop
+ 
+diff --git a/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/QuadFieldSplitting.lean b/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/QuadFieldSplitting.lean
+index 63fe2acbd..67c45d0b3 100644
+--- a/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/QuadFieldSplitting.lean
++++ b/lean/ResearchSupport/GRHSource/Lib/General/NumberTheory/QuadFieldSplitting.lean
+@@ -1,4 +1,5 @@
+ import ResearchSupport.GRHSource.Lib.General.NumberTheory.QuadField
++import ResearchSupport.GRHSource.Lib.Adelic.Adeles.CoprimeValuation
+ 
+ /-! General lemmas of algebraic number theory (textbook or folklore).
+ 
+@@ -29,9 +30,13 @@ attribute [local instance] ZMod.algebra
+ /-- For a finite place w of a number field F above the prime p there is f with Nw = p^f, such
+ that x^{p?} ? x mod w holds for all integers x of F if and only if f divides n. -/
+ lemma FinPlace.exists_q_eq_pow (h : ?p ? w.1) : ? f, w.q = p ^ f ? ? n, f ? n ? ? x,
+-  Ideal.Quotient.mk w.1 x ^ p ^ n = Ideal.Quotient.mk _ x := have := w.charP_quotient h
+-  ?_, .symm (pow_finrank_eq_natCard p (_ ? w.1)), by simp [AlgHom.ext_iff, mk_surjective.forall,
+-    ? orderOf_frobeniusAlgHom, coe_frobeniusAlgHom, orderOf_dvd_iff_pow_eq_one]?
++  Ideal.Quotient.mk w.1 x ^ p ^ n = Ideal.Quotient.mk _ x := by
++  haveI : CharP (?? F ? w.1) p := w.charP_quotient h
++  have hcard : w.q = Nat.card (?? F ? w.1) := by
++    rw [FinPlace.q, Ideal.absNorm_eq_natCard]
++  refine ?_, hcard.trans (pow_finrank_eq_natCard p (?? F ? w.1)).symm, ?_?
++  simp [AlgHom.ext_iff, mk_surjective.forall,
++    ? orderOf_frobeniusAlgHom, coe_frobeniusAlgHom, orderOf_dvd_iff_pow_eq_one]
+ 
+ lemma QuadField.map_sqrtNegDInt_sq :
+   ? (sqrtNegDInt d) ^ 2 = -d := by simp [?? map_pow, sqrtNegDInt_sq]
+diff --git a/lean/ResearchSupport/GRHSource/New/Selmer/RibetCramer.lean b/lean/ResearchSupport/GRHSource/New/Selmer/RibetCramer.lean
+index cd7702584..d47be5298 100644
+--- a/lean/ResearchSupport/GRHSource/New/Selmer/RibetCramer.lean
++++ b/lean/ResearchSupport/GRHSource/New/Selmer/RibetCramer.lean
+@@ -1,9 +1,23 @@
++/-
++Copyright (c) 2026 Anthropic, PBC. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Levent Alp?ge, Luke Sernau, Anthropic contributors
++-/
++
+ import ResearchSupport.GRHSource.Lib.General.LinearAlgebra.PartialDerivComm
+ 
++-- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
++-- `blockFlattenAlgEquiv` adapts `Matrix.compAlgEquiv` from `Mathlib/Data/Matrix/Composition.lean`.
++
+ /-! Part of: Ribet's method with congruent blocks and tied auxiliary primes (see
+ New.Selmer.RibetElement).
+ 
+ This file: Ribet's operator by Cramer's rule twice; normalising element; Amitsur for families. -/
++
++@[expose] public section
++
++namespace GRH
++
+ seal Finset.univ Finset.sum Finset.prod
+ 
+ 
+@@ -30,10 +44,16 @@ lemma amitsur_charpoly_mem_matrix (? : ? ??[R] Matrix ? ? L) (c : ? w
+   let ? := (blockFlattenAlgEquiv N).toAlgHom.comp ?.mapMatrix; amitsur_charpoly_mem_of_span ?
+     (top_unique fun P _ ? P.matrix_eq_sum_single ? sum_mem fun q _ ? subset_span fun k ? by
+     erw [show ? _ = (? 1).submatrix id (q, ?) * (? P).submatrix (q, ?) id by
+-      ext ??; simp [?, one_apply, Matrix.sum_apply, Matrix.single, ite_and, -map_sum]
+-      aesop, ? coeff_X_pow_mul, charpoly_mul_comm', coeff_X_pow_mul', map_one, mul_submatrix_one 1]
+-    split; apply c (P q q); simp) P k
++      ext ?i, r? ?j, s?
++      by_cases hi : q = i <;>
++        simp [?, Matrix.one_apply, Matrix.sum_apply, Matrix.single, ite_and, -map_sum,
++          hi, eq_comm, Finset.sum_ite_eq', ite_mul, one_mul, zero_mul], ? coeff_X_pow_mul,
++      charpoly_mul_comm', coeff_X_pow_mul', map_one, mul_submatrix_one 1]
++    split
++    ? exact c (P q q) _
++    ? simp) P k
+ 
++set_option maxSynthPendingDepth 3 in
+ /-- Ribet's construction for representations u_x of O[G] with characteristic polynomials over S.
+ Let the O[G]-linear form V send the rows of M into ???V(w) plus the left ideal of r with all tr
+ u(rg) ? ??. Some f ? S equals det u_x(M)?tr u_x(h) where u_x(??h) = 0, and f?det u(V(w)) ? ??. -/
+@@ -46,9 +66,28 @@ lemma exists_ribet_element_cramer [Nonempty ?] (u : Y ? O[G] ??[O] Matrix
+     algebraMap O L (((comp ..) (M.map (u x))).det * (u x h).trace)) ? f.1 * ? ? ?? := by
+   let ? := lift S _ G (piRingEquiv.symm.toMonoidHom.comp (.pi ((lift ..).symm ?
+     (ofId O L).mapMatrix.comp ? u)))
+-  have c := amitsur_charpoly_mem_of_span ? (eq_top_mono (span_mono (Set.range_subset_iff.2 fun g k ?
+-    ??_, h? g k?, by ext x; simpa [?] using! ext_iff.1 (charpoly_map (? (.single g 1))
+-    (Pi.evalRingHom _ x)) k?)) (basis ..).span_eq)
++  have c := amitsur_charpoly_mem_of_span (B := ?S) (A := Y ? L) (n := ?) (? := (?S)[G]) ? (by
++    refine eq_top_iff.mpr ?_
++    intro x hx
++    clear hx
++    induction x using MonoidAlgebra.induction_on with
++    | of m =>
++        apply Submodule.subset_span
++        intro k
++        refine ??_, h? m k?, ?_?
++        ext x
++        show (((u x (.single m 1)).map (algebraMap O L)).charpoly.coeff k) =
++          (? (MonoidAlgebra.of (?S) G m)).charpoly.coeff k x
++        have evaluated : (? (MonoidAlgebra.of (?S) G m)).map (Pi.evalRingHom _ x) =
++            (u x (.single m 1)).map (algebraMap O L) := by
++          ext i j
++          simp [?]
++        have coefficients :=
++          congrArg (?.coeff k) (charpoly_map (? (MonoidAlgebra.of (?S) G m)) (Pi.evalRingHom _ x))
++        rw [evaluated] at coefficients
++        simpa [Polynomial.coeff_map] using coefficients
++    | add x y hx hy => exact Submodule.add_mem _ hx hy
++    | smul r x hx => exact Submodule.smul_mem _ r hx)
+   let ? := mapRingHom G ?
+   have he x r i j : ? (? r) i j x = algebraMap O L (u x r i j) := by
+     rw [lift_unique' (u x)]
+@@ -65,16 +104,25 @@ lemma exists_ribet_element_cramer [Nonempty ?] (u : Y ? O[G] ??[O] Matrix
+     (algebraMap ..).map_mul, S.smul_def]
+   convert sum_mem fun p _ ? span_induction (p := fun r _ ? ? b, (? (b * ? r)).trace ? ??)
+     (fun r g b ? ?_) ?_ ?_ ?_ (hm p) (? * ? h * (? ? w ?* W) p)
+-  simp [? trace_sum, ? mul_sum]; rw [trace_mul_comm, (_ : ? _, _ = ? (a * ? (V w)))]
+-  ext; simp [(? ?).trace_mul_comm, S.smul_def, *]; ring
+-  simpa! [mulVec, vecMul, *, V.pi_apply_eq_sum_univ w, V.pi_apply_eq_sum_univ (M _),
+-    one_apply, smul_sum, apply_ite, sum_mul, a, mul_sub, -Matrix.mul_apply]
+-    using congr(? $((M.map ?).dotProduct_mulVec (_ ?* W) _))
+-  induction b using induction_on
+-  convert g ?_?; simp [?(u _ r).trace_mul_comm, ? he, ?, Matrix.trace]
+-  all_goals simp +contextual [mul_add, add_mul, smul_mem, ? mul_assoc, ?.map_mul, -map_mul, *]
++  ? simp only [? trace_sum, ? mul_sum, map_mul, mul_assoc, map_sub]
++    rw [trace_mul_comm, (_ : ? _, _ = ? (a * ? (V w)))]
++    ? ext
++      simp [(? ?).trace_mul_comm, S.smul_def, *]
++      ring
++    ? simpa! [mulVec, vecMul, *, V.pi_apply_eq_sum_univ w, V.pi_apply_eq_sum_univ (M _),
++        Matrix.one_apply, Pi.single_apply, smul_sum, apply_ite, sum_mul, a, mul_sub,
++        -Matrix.mul_apply]
++        using congr(? $((M.map ?).dotProduct_mulVec ((? ? w) ?* W)
++          (fun j ? ? (V (fun l ? if j = l then 1 else 0)))))
++  ? induction b using induction_on
++    ? convert g ?_?
++      simp [?(u _ r).trace_mul_comm, ? he, ?, Matrix.trace]
++    all_goals simp +contextual [add_mul, smul_mem, -map_mul, *]
++  all_goals simp +contextual [mul_add, ? mul_assoc, ?.map_mul, -map_mul, *]
+ 
+ /-- The finitely supported function [?a] ? y[a] + p?_g ?(g)[g] on G; paired with u ? 1 it gives
+ (u(?a) ? 1) ? y(u(a) ? 1) + p??(g)(u(g) ? 1). -/
+ noncomputable def ribetNormaliser (? a : G) (y p : R) (? : G ?? ?) : G ?? R :=
+   .single (? * a) 1 - .single a y + p ? ?.linearCombination ? (.single ? 1)
++
++end GRH
+diff --git a/lean/ResearchSupport/GRHSource/New/TwistedHecke/InterlacingCone.lean b/lean/ResearchSupport/GRHSource/New/TwistedHecke/InterlacingCone.lean
+index f1814473c..5456b8b26 100644
+--- a/lean/ResearchSupport/GRHSource/New/TwistedHecke/InterlacingCone.lean
++++ b/lean/ResearchSupport/GRHSource/New/TwistedHecke/InterlacingCone.lean
+@@ -1,10 +1,25 @@
++/-
++Copyright (c) 2026 Anthropic, PBC. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Levent Alp?ge, Luke Sernau, Anthropic contributors
++-/
++
++import Mathlib.AlgebraicTopology.SimplicialObject.ChainHomotopy
++import Mathlib.AlgebraicTopology.SimplicialSet.NerveNondegenerate
++import Mathlib.LinearAlgebra.Matrix.Permutation
+ import ResearchSupport.GRHSource.Lib.General.LinearAlgebra.HaarUnique
+ 
++-- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
++
+ /-! Part of: Dimension bounds mod p from flags and a cone volume (see New.TwistedHecke.Counting).
+ 
+ This file: Cyclic interlacing cone volume as a signed sum over permutations, via determinant of
+ indicators. The cyclic interlacing cone fills the share of one flag in volume. -/
+ 
++@[expose] public section
++
++namespace GRH
++
+ open Fin Finset Set ENNReal Equiv Fintype LinearMap Matrix MeasureTheory Tuple
+ 
+ variable {k m : ?} {T : Type} [Add T] [One T] (v : T ? Bool) (P : ?) (k' : ?)
+@@ -14,6 +29,9 @@ sign being + if v j is true and ? otherwise. -/
+ @[simps!] def permStep (? : T ? Perm (Fin k)) : Module.End ? (Fin k ? T ? ?) := .pi fun x ?
+   ite (v x.2) (1 : ?) (-1) ? (P ? .proj (x.1, x.2 + 1) - .proj (? x.2 x.1, x.2))
+ 
++/-- Evaluating `permStep` at a vector. -/
++@[simp] lemma permStep_apply (? : T ? Perm (Fin k)) (? : Fin k ? T ? ?) (x : Fin k ? T) :
++    permStep v P ? ? x = ite (v x.2) (1 : ?) (-1) * (P * ? (x.1, x.2 + 1) - ? (? x.2 x.1, x.2)) := rfl
+ /-- The set ? of real vectors ? ? 0 with ?_b ?(b,j) in [D_j ? 1, D_j] for every j. -/
+ def slab (D : T ? ?) := {? : Fin k' ? T ? ? | 0 ? ? ? ? j, ? b, ? (b, j) ? Icc (D j - 1) (D j)}
+ 
+@@ -27,18 +45,25 @@ otherwise has determinant 1 if x? > y? ? x? > y? ? ? ? x_k > y_k
+ lemma det_interlacing_indicator {x y : Fin k ? ?} (hx : Antitone x) (hy : Antitone y) :
+   det (of fun b c ? ite
+   (y c < x b) (1 : ?) 0) = ite ((? b, y b < x b) ? ? b c, b.1 + 1 = c.1 ? x c ? y b) 1 0 := by
+-  induction' k with k ih
+-  ? simp
+-  obtain ?b, h? | h := exists_or_forall_not fun b ? y 0 < x (succ b)
+-  ? rw [det_zero_of_row_eq b.succ_ne_zero] <;> [grind [hy b.castSucc.zero_le]; ext c]
+-    grind [of_apply, hy c.zero_le, hx b.succ.zero_le]
+-  simp [det_succ_column_zero', sum_univ_succ, forall_fin_succ, h]
+-  erw [ih] <;> grind [Antitone]
++  induction k with
++  | zero => simp
++  | succ k ih =>
++    obtain ?b, h? | h := exists_or_forall_not fun b ? y 0 < x (succ b)
++    ? rw [det_zero_of_row_eq b.succ_ne_zero] <;> [grind [hy b.castSucc.zero_le]; ext c]
++      grind [of_apply, hy c.zero_le, hx b.succ.zero_le]
++    ? simp only [det_succ_column_zero', Nat.succ_eq_add_one, of_apply, mul_ite, mul_one,
++        mul_zero, ite_mul, zero_mul, sum_univ_succ, coe_ofNat_eq_mod, Nat.zero_mod, pow_zero,
++        succAbove_zero, one_mul, h, ?reduceIte, sum_const_zero, add_zero, forall_fin_succ,
++        Nat.add_eq_zero_iff, val_eq_zero_iff, one_ne_zero, and_false, IsEmpty.forall_iff,
++        val_succ, Nat.add_right_cancel_iff, true_and]
++      erw [ih] <;> grind [Antitone]
+ 
+ omit [Add T] [One T] in
+ /-- For a finite set of letters, `slab` k D is bounded. -/
+-lemma isBounded_inter_slab [Fintype T] (D : T ? ?) Y :
+-    Bornology.IsBounded (Y ? slab k D) := (Metric.isBounded_Icc ..).subset fun _ ?_, h, g? ?
++lemma isBounded_inter_slab [Finite T] (D : T ? ?) Y :
++    Bornology.IsBounded (Y ? slab k D) := by
++  let := Fintype.ofFinite T
++  exact (Metric.isBounded_Icc ..).subset fun _ ?_, h, g? ?
+     ?h, fun x ? (single_le_sum (fun b _ ? h (b, _)) (by simp)).trans (g _).2?
+ 
+ /-- Let P > 1, q = P^{m+1}, and `permStep` v P 1 ? ? ? exactly when ? ? `pieriCone` v P. Then
+@@ -51,9 +76,34 @@ lemma volume_inter_slab_eq_signed_sum {v : Fin (m + 1) ? _} (hP : 1 < P) D {?
+   let S ? (? : _ ? Perm (Fin k)) (Y : Set _) := {? | let ? := permStep v P ? (? ? prodCongrLeft ?)
+     (? j, ? b, permStep v P 1 ? (b, j) ? Icc (D j - 1) (D j)) ? (? j b, 0 < ? (b, j)) ? ? ? Y}
+   -- the map of `?` is injective, as `P > 1`
+-  have z ? : (@permStep k _ _ _ v P ?).det ? 0 := (bot_lt_ker_of_det_eq_zero ? |>.not_ge fun ? h ?
+-    norm_le_zero_iff.1 (by nlinarith [(funext fun x ? by simpa [ite_eq_iff'] using (mul_eq_zero.1
+-    congr($h (_, _ - 1))) : P ? ? = ? ? _) ? pi_norm_comp_le .., norm_smul P ?, P.le_norm_self]))
++  have z ? : (@permStep k _ _ _ v P ?).det ? 0 := by
++    intro hdet
++    obtain ??, h?ker, h?0? := Submodule.exists_mem_ne_zero_of_ne_bot (bot_lt_iff_ne_bot.mp (bot_lt_ker_of_det_eq_zero hdet))
++    have h? : (@permStep k _ _ _ v P ?) ? = 0 := by simpa using h?ker
++    -- pointwise: `P * ? (i, j + 1) = ? (? j i, j)` on the kernel
++    have step : ? (i : Fin k) (j : Fin (m + 1)), P * ? (i, j + 1) = ? (? j i, j) := by
++      intro i j
++      have h1 : ite (v j) (1 : ?) (-1) * (P * ? (i, j + 1) - ? (? j i, j)) = 0 := by
++        simpa [permStep_apply] using congrFun h? (i, j)
++      have hc : ite (v j) (1 : ?) (-1) ? 0 := by split_ifs <;> norm_num
++      rcases mul_eq_zero.mp h1 with h | h
++      ? exact absurd h hc
++      ? exact sub_eq_zero.mp h
++    -- hence `P ? ? = ? ? g` for the level shift `g (i, j) = (? (j - 1) i, j - 1)`
++    have hfs : P ? ? = ? ? (fun x : Fin k ? Fin (m + 1) => (? (x.2 - 1) x.1, x.2 - 1)) := by
++      funext x
++      obtain ?i, j? := x
++      have h := step i (j - 1)
++      rw [show (j - 1) + 1 = j from by ext; simp] at h
++      simpa using h
++    -- so `P * ??? ? ???` with `P > 1`, forcing `? = 0`
++    have hn : ??? = 0 := by
++      have h1 : ?P ? ?? ? ??? := by
++        rw [hfs]
++        exact pi_norm_comp_le ? _
++      rw [norm_smul, Real.norm_of_nonneg (by linarith : (0 : ?) ? P)] at h1
++      nlinarith [h1, norm_nonneg ?, hP, mul_nonneg (show (0 : ?) ? P - 1 by linarith) (norm_nonneg ?)]
++    exact h?0 (norm_eq_zero.mp hn)
+   -- change of variables; the walls `? x = 0` are null sets
+   have V ? ? Y : volume (S ? ? Y) = .ofReal |(permStep v P ? * (Perm.permMatrix ?
+     (prodCongrLeft ?)).toLin').det??| * volume (Y ? slab k D) := by
+@@ -77,10 +127,13 @@ lemma volume_inter_slab_eq_signed_sum {v : Fin (m + 1) ? _} (hP : 1 < P) D {?
+       simp +zetaDelta [? succ_last, partialProd_succ, permMatrix_mulVec] <;> grind)).det)?
+   have e ? : ? ?, (S 1 ? ?).indicator (fun _ ? 1) ? =
+       ? ?, (S ? 1 univ).indicator (fun _ ? ((List.ofFn ?).prod.sign : ?)) ? := ?_
+-  ? simpa [?integral_finsetSum, integrable_indicator_iff, fun ? ?
+-      (by simp [S, h?, pieriCone, -permStep_apply]; use ?_ <;> fun_prop :
++  ? simpa [Set.univ_inter, ?integral_finsetSum, integrable_indicator_iff, fun ? ?
++      (by
++        simp only [Set.mem_Icc, tsub_le_iff_right, Set.mem_univ, and_true, measurableSet_setOfPred,
++          h?, pieriCone, mem_ofPred_eq, Function.comp_apply, prodCongrLeft_apply, S]
++        use ?_ <;> fun_prop :
+       MeasurableSet (S ? 1 univ) ? MeasurableSet (S 1 ? ?)), ?(V ..).trans_lt (mul_lt_top coe_lt_top
+-      (isBounded_inter_slab ..).measure_lt_top), -enorm_mul, Measure.real, hc, field, card_perm,
++      (isBounded_inter_slab ..).measure_lt_top), -eNorm_mul, Measure.real, hc, field, card_perm,
+       ?? ((prodCongrLeft fun g : Fin m ? _ ? .mulRight (List.ofFn g).prod??).trans
+         (consEquiv fun _ ? Perm
+       (Fin k))).sum_comp, sum_prod_type_right, ? sum_mul, div_eq_inv_mul, abs_unit_intCast, V, by
+@@ -100,10 +153,13 @@ lemma volume_inter_slab_eq_signed_sum {v : Fin (m + 1) ? _} (hP : 1 < P) D {?
+       prod_ofFn, -List.ofFn_succ, (AddGroup.addRight_bijective 1).prod_comp (Perm.sign <| ? ?),
+       prod_univ_sum, Fintype.prod_ite_zero, -Units.val_mul]
+   convert Fintype.prod_boole with j
+-  have a := (anti (j + 1)).const_mul (by bound : 0 ? P)
+-  by_cases v j <;> [convert (det_transpose _).trans (det_interlacing_indicator a (anti j)); convert
+-    det_interlacing_indicator (anti j) a using 2] <;> simp [? ext_iff, ?, *, forall_and, sub_add]
+-  infer_instance
++  ? have a := (anti (j + 1)).const_mul (by bound : 0 ? P)
++    by_cases v j
++    ? convert (det_transpose _).trans (det_interlacing_indicator a (anti j)) using 2 <;>
++        simp [? ext_iff, ?, *, forall_and]
++    ? convert det_interlacing_indicator (anti j) a using 2 <;>
++        simp [? ext_iff, ?, *, forall_and, sub_add]
++  ? infer_instance
+ 
+ /-- Let P > 1, q = P^N, and let ? be a set such that `permStep` v P 1 ? lies in ? exactly when ?
+ lies in `pieriCone` v P. Then ?_{l=1}^{k} (q^l ? 1)/(q ? 1) ? vol(? ? ?) = vol(?), for ? =
+@@ -112,7 +168,8 @@ lemma prod_mul_volume_inter_slab {N} [NeZero N] {v P} (hP : 1 < P) (D : ZMod N 
+   permStep v P 1 ? ? ? ? ? ? pieriCone v P) : (? l : Fin k, ((P ^ N) ^ (l.1 + 1) - 1) /
+   (P ^ N - 1)) * volume.real (? ? slab k D) = volume.real (slab k D) := by
+   have q := one_lt_pow? hP (NeZero.ne N)
+-  cases N; bound
++  cases N
++  ? bound
+   erw [volume_inter_slab_eq_signed_sum P hP D h?]
+   set P := P ^ _
+   -- the case of a single index (m = 0) with v = ? and q = P^N (renamed P by the `set`): the cone is
+@@ -130,9 +187,15 @@ lemma prod_mul_volume_inter_slab {N} [NeZero N] {v P} (hP : 1 < P) (D : ZMod N 
+   have := @volume_inter_slab_eq_signed_sum k 0 P ? q 1 (pieriCone ? P) (by simp [pieriCone, field])
+   erw [@Set.ext _ (_ ? _) (F ??' slab k 1), Measure.real, volume.addHaar_preimage_linearMap D0.ne',
+     toReal_mul, mul_left_inj' (toReal_pos (mt (measure_mono_null (s := .Icc 0 (?k)??) fun ? ?h, g? ?
+-    ?h, by simp; grw [? h _, g _]; simp [mul_inv_le_one]?) (by simp [Real.volume_Icc_pi]))
++    ?h, by
++      simp only [Pi.one_apply, sub_self, Set.mem_Icc, forall_fin_one, isValue]
++      grw [? h _, g _]
++      simp [mul_inv_le_one]?) (by simp [Real.volume_Icc_pi]))
+     (Set.univ_inter _ ? isBounded_inter_slab ..).measure_lt_top.ne).ne', pow_one] at this
+-  simp [?? this, ? det, abs_of_nonneg, D0.le, field, d]; rfl
+-  simp [slab, deg, ? and_assoc, pieriCone, Pi.le_def]
+-  simpa [F, p, DFunLike.dite_apply, d, one_lt_pow?, *] using fun ? _ _ ? ?by bound, fun h ?
+-    ?by grind, WellFoundedGT.fix fun b I ? (h b).trans' (by grind [mul_nonneg])??
++  ? simp [?? this, ? det, abs_of_nonneg, D0.le, field, d]
++    rfl
++  ? simp [slab, deg, ? and_assoc, pieriCone, Pi.le_def]
++    simpa [F, p, DFunLike.dite_apply, d, one_lt_pow?, *] using fun ? _ _ ? ?by bound, fun h ?
++      ?by grind, WellFoundedGT.fix fun b I ? (h b).trans' (by grind [mul_nonneg])??
++
++end GRH
+\ No newline at end of file
+-- 
+2.56.1.windows.1
+
